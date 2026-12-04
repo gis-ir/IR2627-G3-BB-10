@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="yq96uZMd5hTA" classes="traceable-object paragraph" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-document section" selectedCategory="detail">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[Párrafo]]></stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-04</dateProperty>
+    <stringProperty name="version" category="general"><![CDATA[1.0]]></stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author"/>
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
+    <markdownProperty name="text" category="detail"><![CDATA[A continuación se recogen los acrónimos y abreviaturas utilizados a lo largo del documento para facilitar su lectura e interpretación:
+
+- **API:** *Application Programming Interface* (Interfaz de Programación de Aplicaciones).
+
+- **CIF:** Código de Identificación Fiscal.
+
+- **CRM:** *Customer Relationship Management* (Gestión de Relaciones con Clientes).
+
+- **DNI:** Documento Nacional de Identidad.
+
+- **ESN:** *Erasmus Student Network*.
+
+- **FAQ:** *Frequently Asked Questions* (Preguntas Frecuentes).
+
+- **IA:** Inteligencia Artificial.
+
+- **IVA:** Impuesto sobre el Valor Añadido.
+
+- **KPI:** *Key Performance Indicator* (Indicador Clave de Rendimiento).
+
+- **LAMP:** entorno de software y plataforma proporcionada por ESN Internacional para el registro de estudiantes.
+
+- **MADEJA:** Metodología para el Análisis, Diseño y Evaluación de sistemas software con Justificación y Argumentación.
+
+- **NIE:** Número de Identidad de Extranjero.
+
+- **OCR:** *Optical Character Recognition* (Reconocimiento Óptico de Caracteres).
+
+- **PDF:** *Portable Document Format*.
+
+- **SIGESN:** Sistema Integral de Gestión para ESN Sevilla.
+
+- **UPO:** Universidad Pablo de Olavide.
+
+- **URL:** *Uniform Resource Locator*.
+
+- **US:** Universidad de Sevilla.]]></markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>
