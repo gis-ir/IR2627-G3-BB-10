@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="s8hL2mb6Aqxn" classes="traceable-object paragraph" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-document section" selectedCategory="detail">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[Párrafo]]></stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-04</dateProperty>
+    <stringProperty name="version" category="general"><![CDATA[1.0]]></stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author"/>
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
+    <markdownProperty name="text" category="detail"><![CDATA[A continuación se recogen las fuentes de información, materiales de referencia y ejemplos consultados durante la toma de requisitos y la elaboración de este documento, dado que **ESN Sevilla** no facilitó manuales internos ni documentos oficiales de ejemplo:
+
+- **Interacciones y comunicaciones con ESN Sevilla:** información obtenida directamente a través de las reuniones mantenidas con la organización y del canal de comunicación por WhatsApp, donde se detallaron los procesos, roles y necesidades de la asociación.
+
+- **Trabajo previo aportado por el *Web Master*:** documento de ejemplo elaborado por el *Web Master* de **ESN Sevilla** cuando cursó la asignatura, utilizado como referencia orientativa sobre el enfoque y la estructura de un proyecto de la materia.
+
+- **Proyectos de ejemplo y documentación de referencia:** ejemplos de referencia consultados por el equipo y materiales de apoyo de la asignatura, entre ellos los documentos del proyecto de ejemplo del Centro Deportivo Municipal (`ERS_centro_deportivo_IR.pdf` y `DAS_centro_deportivo_IR.pdf`) y la guía de la metodología **MADEJA**.]]></markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

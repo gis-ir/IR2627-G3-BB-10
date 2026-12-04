@@ -13,7 +13,7 @@
       <trace target="UCQb9gvj6rH8" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <markdownProperty name="description" category="detail"><![CDATA[El sistema deberá respetar la siguiente regla de negocio o restricción: si un estudiante internacional que no dispone de una ESNCard intenta inscribirse en una actividad, el sistema se lo impedirá y le enviará un mensaje en el cual le indique al usuario la necesidad de una ESNCard en estado "emitida".]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[El sistema deberá respetar la siguiente regla de negocio o restricción: si un estudiante internacional que no dispone de una ESNCard intenta inscribirse en una actividad, el sistema se lo impedirá y le mostrará un aviso en el cual le indique al usuario la necesidad de una ESNCard en estado "emitida".]]></markdownProperty>
     <enumProperty name="importance" category="priority" tooltip="importance" choices="tbd critical high medium low optional">critical</enumProperty>
     <enumProperty name="urgency" category="priority" tooltip="urgency" choices="tbd high medium low">high</enumProperty>
     <enumProperty name="status" category="priority" tooltip="status" choices="tbd draft awaiting-qa awaiting-validation validated">validated</enumProperty>
