@@ -4,5 +4,12 @@
     <stringProperty name=":Proteus-name" category="general"><![CDATA[Requisitos de integración del sistema]]></stringProperty>
     <markdownProperty name="comments" category="general"><![CDATA[]]></markdownProperty>
   </properties>
-  <children/>
+  <children>
+    <child id="CXfXp7P4qRGZ"/>
+    <child id="kP9jXXL4sjrq"/>
+    <child id="EyP5nrTdRAJK"/>
+    <child id="jNYw2ZtHKXST"/>
+    <child id="nTCgnrnjBmVc"/>
+    <child id="5ZXk9FehN3h7"/>
+  </children>
 </object>
