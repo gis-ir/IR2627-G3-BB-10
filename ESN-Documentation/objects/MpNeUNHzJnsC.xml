@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="MpNeUNHzJnsC" classes="conditional-branch" acceptedChildren="use-case-step" acceptedParents="use-case">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[Rama condicional]]></stringProperty>
+    <markdownProperty name="condition" category="general" tooltip="branch-condition"><![CDATA[es una pregunta frecuente]]></markdownProperty>
+    <enumProperty name="termination" category="general" tooltip="branch-termination" choices="resumes ok-ending failure-ending">ok-ending</enumProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children numbered="true">
+    <child id="94K8MpnJN7i3"/>
+    <child id="3EkjwHsub28p"/>
+  </children>
+</object>

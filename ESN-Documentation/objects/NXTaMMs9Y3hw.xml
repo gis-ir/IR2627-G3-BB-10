@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="NXTaMMs9Y3hw" classes="conditional-branch" acceptedChildren="use-case-step" acceptedParents="use-case">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[Rama condicional]]></stringProperty>
+    <markdownProperty name="condition" category="general" tooltip="branch-condition"><![CDATA[el chatbot no entiende la pregunta]]></markdownProperty>
+    <enumProperty name="termination" category="general" tooltip="branch-termination" choices="resumes ok-ending failure-ending">failure-ending</enumProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children numbered="true">
+    <child id="SxqdBxVJQ8Tm"/>
+    <child id="LzV4ogwQNGCA"/>
+  </children>
+</object>
