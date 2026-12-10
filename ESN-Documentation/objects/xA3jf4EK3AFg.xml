@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="xA3jf4EK3AFg" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[toInstagram]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[boolean]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[La publicación será subida a Instagram]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

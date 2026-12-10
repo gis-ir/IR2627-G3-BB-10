@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="TXxuwNYm3wzz" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[dossier]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[file]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Archivo PDF que contiene el dossier informativo enviado por la entidad]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

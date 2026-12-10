@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="4PVfjK5BFD9u" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[precio]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[float]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Coste de inscribirse en la actividad. Puede ser 0 si la actividad es gratuita, pero no puede ser nulo]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

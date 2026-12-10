@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="Qcqevs2j2W46" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[actividad]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[actividad]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Actividad relacionada con la factura que se envía]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="zxfwN3NcGabQ" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[toTikTok]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[boolean]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[La publicación será subida a TikTok]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>
