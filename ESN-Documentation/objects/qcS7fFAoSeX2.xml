@@ -13,7 +13,7 @@
       <trace target="UCQb9gvj6rH8" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <markdownProperty name="description" category="detail"><![CDATA[El sistema deberá respetar la siguiente regla de negocio o restricción: para que el pago por la inscripción en una actividad sea reembolsado se deberá cancelar como mínimo 24 horas antes de que tenga lugar.]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[El sistema deberá respetar la siguiente regla de negocio o restricción: para que el pago por la inscripción en una actividad sea reembolsado la inscripción se deberá cancelar como mínimo 24 horas antes de que tenga lugar.]]></markdownProperty>
     <enumProperty name="importance" category="priority" tooltip="importance" choices="tbd critical high medium low optional">critical</enumProperty>
     <enumProperty name="urgency" category="priority" tooltip="urgency" choices="tbd high medium low">high</enumProperty>
     <enumProperty name="status" category="priority" tooltip="status" choices="tbd draft awaiting-qa awaiting-validation validated">validated</enumProperty>
