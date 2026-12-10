@@ -2,8 +2,8 @@
 <object id="kP9jXXL4sjrq" classes="software-requirement functional-requirement" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-any">
   <properties>
     <codeProperty name=":Proteus-code" category="general" inmutable="true">
-      <prefix><![CDATA[RQF-]]></prefix>
-      <number>005</number>
+      <prefix><![CDATA[RQIS-]]></prefix>
+      <number>002</number>
       <suffix><![CDATA[]]></suffix>
     </codeProperty>
     <stringProperty name=":Proteus-name" category="general"><![CDATA[Integración con Google Drive]]></stringProperty>

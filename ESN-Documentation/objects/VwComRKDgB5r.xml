@@ -2,8 +2,8 @@
 <object id="VwComRKDgB5r" classes="software-requirement functional-requirement" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-any">
   <properties>
     <codeProperty name=":Proteus-code" category="general" inmutable="true">
-      <prefix><![CDATA[RQF-]]></prefix>
-      <number>010</number>
+      <prefix><![CDATA[REGCS-]]></prefix>
+      <number>004</number>
       <suffix><![CDATA[]]></suffix>
     </codeProperty>
     <stringProperty name=":Proteus-name" category="general"><![CDATA[Sistema de notificaciones]]></stringProperty>

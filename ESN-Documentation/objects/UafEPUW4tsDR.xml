@@ -2,8 +2,8 @@
 <object id="UafEPUW4tsDR" classes="software-requirement nonfunctional-requirement" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-any">
   <properties>
     <codeProperty name=":Proteus-code" category="general" inmutable="true">
-      <prefix><![CDATA[RQNF-]]></prefix>
-      <number>020</number>
+      <prefix><![CDATA[RT-]]></prefix>
+      <number>002</number>
       <suffix><![CDATA[]]></suffix>
     </codeProperty>
     <stringProperty name=":Proteus-name" category="general"><![CDATA[Sistema de gestión de bases de datos]]></stringProperty>

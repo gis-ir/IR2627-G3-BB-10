@@ -2,8 +2,8 @@
 <object id="EyP5nrTdRAJK" classes="software-requirement functional-requirement" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-any">
   <properties>
     <codeProperty name=":Proteus-code" category="general" inmutable="true">
-      <prefix><![CDATA[RQF-]]></prefix>
-      <number>006</number>
+      <prefix><![CDATA[RQIS-]]></prefix>
+      <number>003</number>
       <suffix><![CDATA[]]></suffix>
     </codeProperty>
     <stringProperty name=":Proteus-name" category="general"><![CDATA[Integración con APIs de redes sociales]]></stringProperty>

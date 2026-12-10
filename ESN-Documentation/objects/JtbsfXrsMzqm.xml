@@ -2,8 +2,8 @@
 <object id="JtbsfXrsMzqm" classes="software-requirement nonfunctional-requirement" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-any">
   <properties>
     <codeProperty name=":Proteus-code" category="general" inmutable="true">
-      <prefix><![CDATA[RQNF-]]></prefix>
-      <number>022</number>
+      <prefix><![CDATA[RT-]]></prefix>
+      <number>004</number>
       <suffix><![CDATA[]]></suffix>
     </codeProperty>
     <stringProperty name=":Proteus-name" category="general"><![CDATA[Ausencia de aplicación móvil nativa]]></stringProperty>

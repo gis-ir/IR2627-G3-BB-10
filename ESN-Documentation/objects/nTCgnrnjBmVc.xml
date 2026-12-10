@@ -2,8 +2,8 @@
 <object id="nTCgnrnjBmVc" classes="software-requirement functional-requirement" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-any">
   <properties>
     <codeProperty name=":Proteus-code" category="general" inmutable="true">
-      <prefix><![CDATA[RQF-]]></prefix>
-      <number>008</number>
+      <prefix><![CDATA[RQIS-]]></prefix>
+      <number>005</number>
       <suffix><![CDATA[]]></suffix>
     </codeProperty>
     <stringProperty name=":Proteus-name" category="general"><![CDATA[Integración con el asistente virtual]]></stringProperty>
