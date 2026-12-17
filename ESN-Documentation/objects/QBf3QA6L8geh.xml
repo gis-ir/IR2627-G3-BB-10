@@ -8,8 +8,8 @@
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <fileProperty name="file" category="detail" tooltip="file-info"><![CDATA[Diagrama-interfaz-de-servicios (2).png]]></fileProperty>
     <urlProperty name="url" category="detail"><![CDATA[]]></urlProperty>
-    <integerProperty name="width" category="detail" tooltip="width-info">80</integerProperty>
-    <markdownProperty name="description" category="detail"><![CDATA[Diagrama de la interfaz de servicios del sistema SIGESN, representado como un paquete único que engloba todos los servicios.]]></markdownProperty>
+    <integerProperty name="width" category="detail" tooltip="width-info">100</integerProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Diagrama de la interfaz de servicios del sistema SIGESN, con las interfaces agrupadas por subsistema y los servicios transversales (soporte, incidencias y notificaciones).]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

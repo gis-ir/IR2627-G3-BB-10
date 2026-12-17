@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="4RTNlDp7tgMe" classes="attribute" acceptedChildren=":Proteus-none" acceptedParents="entity-class association">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[fechaSuceso]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[DateTime]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Fecha y hora en la que se produjo la incidencia.]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

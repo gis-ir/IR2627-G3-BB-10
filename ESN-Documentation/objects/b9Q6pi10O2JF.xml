@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="b9Q6pi10O2JF" classes="enum-value" acceptedChildren=":Proteus-none" acceptedParents="enumeration">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[PENDIENTE_DE_VALIDACIÓN]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[La factura se ha subido y el tesorero todavía no la ha revisado.]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>
