@@ -15,7 +15,10 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema generará una notificación específica pidiendo a la entidad interesada que subsane un error en el formulario enviado para convertirse en partner de ESN]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[Los datos del formulario deben ser incorrectos]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se crea una notificación para la entidad informando de dicho error cometido en el formulario.]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="ek5Tys4fRzR6" traceType=":Proteus-dependency"/>
+      <trace target="yGbP95pwYxiJ" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children>

@@ -15,7 +15,9 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema registra una conversación, y por tanto, una pregunta, como resuelta, dentro del sistema]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[La conversación a la que pertenece la pregunta debe estar sin resolver]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[La conversación se registra como resuelta dentro del sistema]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="4ViJ7mHHLc2F" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children>

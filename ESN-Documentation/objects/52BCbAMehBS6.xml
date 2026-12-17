@@ -15,7 +15,9 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema transfiere la conversación entre un estudiante y el bot, a todos los voluntarios, para que, cualquiera que este disponible, responda a la pregunta realizada]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[El bot no fue capaz de entender la pregunta que le realizaron]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se transfiere la conversación entre el estudiante y el bot a todos los voluntarios existentes que puedan encargarse de responder]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="9X5eUQ7adxHZ" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children/>

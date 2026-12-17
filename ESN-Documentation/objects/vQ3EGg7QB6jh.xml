@@ -15,7 +15,9 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema permite a un estudiante valorar una actividad finalizada en la que ha participado. Desde la pestaña correspondiente, se selecciona esta función y se deja la valoración. Posteriormente la valoración se guarda en el sistema, y es visible desde el panel de gestión de los voluntarios encargados de las actividades]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[La actividad que se esta valorando debe existir en el sistema, debe estar finalizada, y el estudiante debe haber participado en ella (es decir, tiene que estar inscrito y haber asistido)]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se crea una valoración para una actividad y se guarda en el sistema, asociando la valoración del estudiante a la actividad]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="JgwY7sEsgwJq" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children>

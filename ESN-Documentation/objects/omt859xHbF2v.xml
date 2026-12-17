@@ -15,7 +15,9 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema obtiene la pregunta que realiza un estudiante al bot, crea el mensaje, lo envía, y devuelve la respuesta que procesa el bot, en base a la pregunta que se ha realizado]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se devuelve la respuesta correspondiente a la pregunta realizada por el estudiante]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="4ViJ7mHHLc2F" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children>

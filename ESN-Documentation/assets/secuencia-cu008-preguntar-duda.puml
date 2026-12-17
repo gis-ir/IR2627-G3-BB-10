@@ -1,0 +1,38 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+title Preguntar duda al Chatbot [CU-008]
+actor "Estudiante\ninternacional" as est
+participant "Widget del\nasistente virtual" as widget
+participant "Servicio de\nsoporte" as sop
+participant "Asistente virtual\n(equipo propio)" as bot
+database "Repositorio\nde datos" as repo
+est -> widget : abre el chat
+widget -> sop : consultarFAQ()
+sop --> widget : preguntas frecuentes de acceso rápido
+alt elige una pregunta frecuente
+  est -> widget : selecciona una pregunta frecuente
+  widget -> sop : preguntarDuda(pregunta)
+  sop -> repo : guardar consulta y actualizar frecuencias
+  sop --> widget : respuesta automática
+else escribe su propia pregunta
+  est -> widget : escribe la duda
+  widget -> sop : preguntarDuda(pregunta)
+  sop -> bot : consulta [API REST, RQIS-005]
+  bot --> sop : intención detectada y respuesta
+  opt el asistente no entiende la pregunta
+    sop --> widget : pide reformular la pregunta
+    est -> widget : reformula la pregunta
+    widget -> sop : preguntarDuda(pregunta)
+    sop -> bot : consulta
+    bot --> sop : respuesta
+  end
+  sop -> repo : guardar mensajes de la conversación
+  sop --> widget : respuesta
+end
+est -> widget : marca la duda como resuelta
+widget -> sop : marcarPreguntaResuelta(idConversación)
+sop -> repo : conversación RESUELTA
+@enduml

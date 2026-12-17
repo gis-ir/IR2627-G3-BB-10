@@ -1,0 +1,42 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+title Gestionar facturas [CU-007]
+actor "Voluntario" as vol
+actor "Tesorero" as tes
+participant "Panel de gestión\ninterna" as panel
+participant "Servicio de\ntesorería" as teso
+participant "Google Drive\n(API)" as drive
+participant "Modelo de\nIA local" as ia
+participant "Servicio de\nnotificaciones" as noti
+database "Repositorio\nde datos" as repo
+vol -> panel : sube la factura en PDF
+panel -> teso : enviarFactura(actividad, servicio, factura)
+teso -> teso : comprobar formato PDF (RT-005) y tamaño (máx. 10 MB)
+alt el fichero supera 10 MB
+  teso --> panel : error de tamaño
+else fichero válido
+  teso -> drive : archivar el PDF en la carpeta de tesorería [RQIS-002]
+  drive --> teso : enlace del documento
+  teso -> ia : extraer datos fiscales [RQIS-006]
+  ia --> teso : datos y grado de confianza
+  teso -> teso : comprobar duplicados (REGN-013)
+  alt factura duplicada
+    teso -> noti : enviarNotificación(tesorero, factura bloqueada)
+  else
+    teso -> repo : guardar factura (PENDIENTE_DE_VALIDACIÓN)
+    tes -> panel : revisa los datos extraídos
+    opt los datos no son correctos
+      tes -> panel : corrige los datos
+      panel -> teso : corregirDatos(idFactura)
+      teso -> repo : actualizar datos fiscales
+    end
+    tes -> panel : valida la factura
+    panel -> teso : validarFactura(idFactura)
+    teso -> repo : factura VALIDADA e indicadores de gasto actualizados
+    teso --> panel : factura registrada
+  end
+end
+@enduml

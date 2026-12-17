@@ -1,6 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<object id="mjs9roPYfVFe" classes="traceable-object figure" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-any">
+<object id="mjs9roPYfVFe" classes="model-element mockup" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-any">
   <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix><![CDATA[MOCK-]]></prefix>
+      <number>003</number>
+      <suffix><![CDATA[]]></suffix>
+    </codeProperty>
     <stringProperty name=":Proteus-name" category="general"><![CDATA[Detalle de actividad e inscripción]]></stringProperty>
     <dateProperty name=":Proteus-date" category="general">2026-12-17</dateProperty>
     <stringProperty name="version" category="general"><![CDATA[1.0]]></stringProperty>
@@ -8,11 +13,17 @@
       <trace target="R3mZZ4EkmxTa" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <fileProperty name="file" category="detail" tooltip="file-info"><![CDATA[captura_03_detalle_actividad.png]]></fileProperty>
-    <urlProperty name="url" category="detail"><![CDATA[]]></urlProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Captura de la pantalla «Detalle de actividad e inscripción» del prototipo funcional de SIGESN.]]></markdownProperty>
+    <fileProperty name="diagram" category="detail" tooltip="file-info"><![CDATA[captura_03_detalle_actividad.png]]></fileProperty>
     <integerProperty name="width" category="detail" tooltip="width-info">90</integerProperty>
-    <markdownProperty name="description" category="detail"><![CDATA[Detalle de actividad e inscripción]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="invd63SUZZiX" traceType=":Proteus-dependency"/>
+      <trace target="viXYi92Unnam" traceType=":Proteus-dependency"/>
+      <trace target="a9Gb2mBQZABu" traceType=":Proteus-dependency"/>
+      <trace target="3hhFUtWGsJRd" traceType=":Proteus-dependency"/>
+      <trace target="aYcPhsGSBhTv" traceType=":Proteus-dependency"/>
+      <trace target="6z36SDVfbhiq" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children/>

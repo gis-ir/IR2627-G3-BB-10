@@ -1,0 +1,39 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+title Inscribirse en una actividad [CU-001]
+actor "Estudiante\ninternacional" as est
+participant "Portal web" as portal
+participant "Servicio de actividades\ny usuarios" as act
+participant "Servicio de\nnotificaciones" as noti
+database "Repositorio\nde datos" as repo
+est -> portal : selecciona una actividad
+portal -> act : consultarDetallesActividad(idActividad)
+act -> repo : leer actividad e inscripciones
+repo --> act : actividad
+act --> portal : detalle, precio y plazas libres
+est -> portal : solicita inscribirse
+portal -> act : inscribirseEnActividad(idActividad)
+act -> act : comprobar REGN-001, REGN-003 y REGN-007\n(ESNCard emitida, plazas, inscripciones abiertas)
+alt no se cumple alguna regla
+  act --> portal : motivo del rechazo
+  portal --> est : informa de que no puede inscribirse
+else reglas cumplidas
+  act -> repo : registrar inscripción
+  opt la actividad no es gratuita (REGN-006)
+    ref over est, portal, act : CU-003 Realizar pago
+  end
+  alt pago rechazado
+    act -> repo : anular inscripción
+    act --> portal : pago rechazado
+    portal --> est : informa del rechazo del pago
+  else pago correcto o actividad gratuita
+    act -> repo : inscripción CONFIRMADA y plazas actualizadas
+    act -> noti : enviarNotificación(estudiante, inscripción confirmada)
+    act --> portal : inscripción confirmada
+    portal --> est : confirmación de la inscripción
+  end
+end
+@enduml

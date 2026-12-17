@@ -15,7 +15,9 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema permite, a un voluntario, eliminar una publicación que el sistema no haya subido todavía a las redes sociales, para evitar que dicha publicación sea subida]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[La publicación debe existir dentro del sistema, y debe estar pendiente de ser subida]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[La publicación queda eliminada del sistema, y no será subida a las redes sociales de ESN]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="PsTQxakNvhgF" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children>

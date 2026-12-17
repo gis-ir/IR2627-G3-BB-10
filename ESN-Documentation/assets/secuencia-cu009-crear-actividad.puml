@@ -1,0 +1,24 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+title Crear actividad [CU-009]
+actor "Coordinador de\nactividades" as coo
+participant "Panel de gestión\ninterna" as panel
+participant "Servicio de actividades\ny usuarios" as act
+database "Repositorio\nde datos" as repo
+coo -> panel : elige «Nueva actividad»
+panel --> coo : formulario de creación
+coo -> panel : introduce los datos y confirma
+panel -> act : crearActividad(nombre, tipoActividad, fecha, hora,\nlugar, duración, precio, aforo, descripción)
+act -> act : validar campos obligatorios y fecha posterior a la actual
+alt falta algún campo obligatorio
+  act --> panel : campos obligatorios sin rellenar
+  panel --> coo : muestra el aviso
+else datos correctos
+  act -> repo : guardar actividad (pendiente)
+  act --> panel : actividad creada
+  panel --> coo : actividad publicada en el catálogo
+end
+@enduml

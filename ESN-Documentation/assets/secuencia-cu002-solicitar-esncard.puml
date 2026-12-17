@@ -1,0 +1,31 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+title Solicitar ESNCard [CU-002]
+actor "Estudiante\ninternacional" as est
+participant "Área privada\ndel estudiante" as area
+participant "Servicio de actividades\ny usuarios" as act
+participant "Servicio de\nnotificaciones" as noti
+database "Repositorio\nde datos" as repo
+participant "Panel de gestión\ninterna" as panel
+actor "Voluntario" as vol
+est -> area : solicita una ESNCard
+area -> act : solicitarESNCard(idEstudiante)
+act -> repo : crear ESNCard (SOLICITADA)
+ref over est, area, act : CU-003 Realizar pago
+alt pago rechazado
+  act --> area : ESNCard pendiente de pago
+  area --> est : informa del rechazo del pago
+else pago correcto
+  act -> repo : ESNCard PAGADA, pendiente de emisión
+  act --> area : solicitud pagada
+  vol -> panel : emite la ESNCard física
+  panel -> act : emitirESNCard(idESNCard, númeroTarjeta)
+  act -> act : comprobar REGN-005 y calcular caducidad (REGN-004)
+  act -> repo : ESNCard EMITIDA con número,\nfecha de emisión y de caducidad
+  act -> noti : enviarNotificación(estudiante, ESNCard emitida)
+  act --> panel : ESNCard emitida
+end
+@enduml
