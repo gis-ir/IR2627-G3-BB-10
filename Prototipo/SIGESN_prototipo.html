@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGESN · Prototipo funcional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mag:#E6007E; --mag-d:#C2006A; --mag-l:#FDE6F2;
+  --navy:#1B1D5C; --navy-l:#E8E9F5;
+  --cyan:#00A3E0; --cyan-l:#E3F5FC;
+  --green:#5FA82E; --green-l:#EAF6E1;
+  --orange:#EE7623; --orange-l:#FDEFE4;
+  --red:#D92D3A; --red-l:#FCE8EA;
+  --bg:#F5F7FB; --card:#fff; --text:#1F2433; --muted:#6B7280; --border:#E4E7EF;
+  --r:14px; --sh:0 4px 18px rgba(27,29,92,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.5}
+h1,h2,h3,h4{font-family:Montserrat,Inter,system-ui,sans-serif;color:var(--navy);margin:0 0 .5em;line-height:1.2}
+h1{font-size:2.6rem;font-weight:800} h2{font-size:1.6rem;font-weight:800} h3{font-size:1.15rem;font-weight:700} h4{font-size:1rem;font-weight:700}
+a{color:var(--mag)}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)} .small{font-size:.86rem} .center{text-align:center}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap} .between{justify-content:space-between}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .gL{grid-template-columns:1.3fr 1fr} .gR{grid-template-columns:1fr 1.4fr}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr} h1{font-size:1.9rem}}
+@media(max-width:900px){.gL{grid-template-columns:1fr}}
+@media(max-width:1200px){.gR{grid-template-columns:1fr}}
+
+/* banner prototipo */
+.proto-bar{background:var(--navy);color:#fff;font-size:.8rem;text-align:center;padding:5px 10px}
+.proto-bar b{color:#fff}
+
+/* header */
+header.top{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
+.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.mark{width:38px;height:38px;border-radius:11px;background:conic-gradient(from 30deg,var(--mag),var(--orange),var(--green),var(--cyan),var(--navy),var(--mag));display:grid;place-items:center}
+.mark span{width:24px;height:24px;border-radius:7px;background:#fff;display:grid;place-items:center;font:800 14px Montserrat,sans-serif;color:var(--navy)}
+.brand-t{font:800 1.15rem Montserrat,sans-serif;color:var(--navy);line-height:1}
+.brand-t small{display:block;font:600 .7rem Inter,sans-serif;color:var(--muted);letter-spacing:.02em;margin-top:3px}
+nav.main{display:flex;gap:4px;margin-left:auto;align-items:center}
+nav.main a{color:var(--text);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+nav.main a:hover,nav.main a.on{background:var(--navy-l);color:var(--navy)}
+.lang{display:flex;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-left:6px}
+.lang button{border:0;background:#fff;padding:6px 9px;font-weight:700;font-size:.8rem;color:var(--muted);cursor:pointer}
+.lang button.on{background:var(--navy);color:#fff}
+.bell{position:relative;border:0;background:none;font-size:1.25rem;cursor:pointer;padding:6px}
+.bell i{position:absolute;top:0;right:0;background:var(--mag);color:#fff;font-style:normal;font-size:.65rem;font-weight:700;border-radius:99px;padding:1px 5px}
+.burger{display:none;margin-left:auto;border:0;background:none;font-size:1.5rem;cursor:pointer}
+@media(max-width:1180px){
+  .burger{display:block}
+  nav.main{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px 20px;border-bottom:1px solid var(--border);margin:0;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  .top .wrap{position:relative}
+  nav.main.open{display:flex}
+  .lang{align-self:flex-start;margin:6px 0}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:10px 20px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem;transition:.15s}
+.btn.p{background:var(--mag);color:#fff} .btn.p:hover{background:var(--mag-d)}
+.btn.n{background:var(--navy);color:#fff} .btn.n:hover{filter:brightness(1.2)}
+.btn.o{background:#fff;color:var(--navy);border:1.5px solid var(--border)} .btn.o:hover{border-color:var(--navy)}
+.btn.g{background:var(--green);color:#fff} .btn.r{background:var(--red);color:#fff} .btn.y{background:var(--orange);color:#fff}
+.btn.sm{padding:6px 13px;font-size:.84rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.card.flat{box-shadow:none}
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:.76rem;font-weight:700;white-space:nowrap}
+.pill.mag{background:var(--mag-l);color:var(--mag-d)} .pill.navy{background:var(--navy-l);color:var(--navy)}
+.pill.green{background:var(--green-l);color:#3F7A18} .pill.orange{background:var(--orange-l);color:#B3540F}
+.pill.red{background:var(--red-l);color:var(--red)} .pill.cyan{background:var(--cyan-l);color:#0077A8} .pill.grey{background:#EEF0F4;color:#555}
+
+/* hero */
+.hero{background:linear-gradient(120deg,#EAF4FF 0%,#FFF 55%,#FDEAF4 100%);padding:64px 0 56px;text-align:center;border-bottom:1px solid var(--border)}
+.hero p{font-size:1.2rem;color:var(--muted);margin:0 0 26px}
+.section{padding:40px 0}
+
+/* activity cards */
+.act{overflow:hidden;padding:0;display:flex;flex-direction:column;cursor:pointer;transition:.15s}
+.act:hover{transform:translateY(-3px)}
+.act .img{height:130px;display:grid;place-items:center;font-size:3.2rem;position:relative}
+.act .img .pill{position:absolute;top:12px;left:12px}
+.act .body{padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:6px}
+.act .meta{color:var(--muted);font-size:.88rem}
+.act .price{color:var(--cyan);font-weight:700}
+.t-VIAJE{background:linear-gradient(135deg,#BDE6FA,#E3F5FC)} .t-TALLER{background:linear-gradient(135deg,#FFD9BF,#FDEFE4)}
+.t-ACTIVIDAD_DEPORTIVA{background:linear-gradient(135deg,#CDEBB6,#EAF6E1)} .t-TOUR{background:linear-gradient(135deg,#D7D8F0,#EEF0FA)}
+.t-ACTIVIDAD_SOLIDARIA{background:linear-gradient(135deg,#C6EDE2,#E8F8F3)} .t-PICNIC{background:linear-gradient(135deg,#F3E7B5,#FBF6E2)}
+.t-FIESTA{background:linear-gradient(135deg,#F8C4E0,#FDE6F2)}
+.bar{height:7px;background:#EEF0F4;border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:var(--green)}
+.bar.full i{background:var(--red)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1.5px solid var(--border);background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;cursor:pointer;font-size:.88rem}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* detail */
+.detail-hero{height:200px;border-radius:var(--r);display:grid;place-items:center;font-size:5rem;margin-bottom:20px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.facts div{background:var(--bg);border-radius:12px;padding:12px}
+.facts b{display:block;font-size:.76rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:640px){.facts{grid-template-columns:1fr 1fr}}
+
+/* notices */
+.note{border-radius:12px;padding:12px 14px;font-size:.92rem;display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.note.info{background:var(--cyan-l);color:#055A80} .note.ok{background:var(--green-l);color:#2F6110}
+.note.warn{background:var(--orange-l);color:#8C410B} .note.err{background:var(--red-l);color:#A01822}
+
+/* forms */
+label.f{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px;color:var(--navy)}
+.inp{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;color:var(--text)}
+.inp:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-l)}
+.inp.low{border-color:var(--orange);background:#FFF9F3}
+textarea.inp{min-height:90px;resize:vertical}
+.check{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:.9rem}
+.drop{display:block;border:2px dashed #C8CCE0;border-radius:14px;padding:28px;text-align:center;background:#FAFBFE;cursor:pointer;transition:.15s}
+.drop.over,.drop:hover{border-color:var(--mag);background:var(--mag-l)}
+.drop input{display:none}
+
+/* tables */
+table.t{width:100%;border-collapse:collapse;font-size:.9rem}
+.t th{text-align:left;color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;padding:10px;border-bottom:1px solid var(--border)}
+.t td{padding:11px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.t tr:last-child td{border-bottom:0}
+.scroll-x{overflow-x:auto}
+
+/* panel */
+.panel{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 96px)}
+.side{background:var(--navy);color:#fff;padding:22px 14px}
+.side .who{padding:0 10px 18px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:14px}
+.side .who b{display:block;font-family:Montserrat,sans-serif}
+.side a{display:flex;align-items:center;gap:10px;color:#D6D8F2;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer;margin-bottom:2px}
+.side a:hover{background:rgba(255,255,255,.08);color:#fff}
+.side a.on{background:var(--mag);color:#fff}
+.side a .cnt{margin-left:auto;background:#fff;color:var(--mag);border-radius:99px;font-size:.72rem;padding:0 7px;font-weight:800}
+.pmain{padding:28px 32px}
+@media(max-width:900px){.panel{grid-template-columns:1fr}.side{padding:12px}.side .who{display:none}.side nav{display:flex;overflow-x:auto;gap:4px}.side a{white-space:nowrap}.pmain{padding:20px}}
+.kpi b{display:block;font:800 2rem Montserrat,sans-serif;color:var(--navy)}
+.kpi span{color:var(--muted);font-size:.88rem}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.pdf{background:#5B6070;border-radius:var(--r);padding:20px;display:grid;place-items:center}
+.paper{background:#fff;width:100%;max-width:430px;aspect-ratio:1/1.35;padding:28px;font-size:.78rem;box-shadow:0 6px 20px rgba(0,0,0,.3);font-family:Georgia,serif;color:#222}
+.paper h4{font-family:Georgia,serif;color:#222;font-size:1.05rem}
+.paper table{width:100%;border-collapse:collapse;margin-top:14px}
+.paper td{border-bottom:1px solid #ddd;padding:5px 0}
+.hl{background:#FFF3B0}
+
+/* list/detail */
+.ld{display:grid;grid-template-columns:330px 1fr;gap:18px}
+@media(max-width:900px){.ld{grid-template-columns:1fr}}
+.li{padding:13px 14px;border-radius:12px;border:1.5px solid var(--border);background:#fff;cursor:pointer;margin-bottom:8px}
+.li.on{border-color:var(--mag);background:var(--mag-l)}
+.msgs{display:flex;flex-direction:column;gap:9px;max-height:380px;overflow-y:auto;padding:4px}
+.msg{max-width:78%;padding:9px 13px;border-radius:14px;font-size:.92rem}
+.msg.st{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#F0F1F6;border-bottom-left-radius:4px}
+.msg.vol{align-self:flex-start;background:var(--green-l);border-bottom-left-radius:4px}
+.msg.sys{align-self:center;background:var(--orange-l);color:#8C410B;font-size:.8rem;border-radius:99px}
+.msg small{display:block;opacity:.65;font-size:.72rem;margin-top:2px}
+
+/* stepper */
+.steps{display:flex;gap:0;margin:18px 0}
+.step{flex:1;text-align:center;position:relative;font-size:.82rem;color:var(--muted);font-weight:600}
+.step::before{content:"";position:absolute;top:14px;left:-50%;width:100%;height:3px;background:var(--border);z-index:0}
+.step:first-child::before{display:none}
+.step i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:var(--border);color:#fff;font-style:normal;position:relative;z-index:1;font-weight:800}
+.step.done{color:var(--navy)} .step.done i,.step.done::before{background:var(--green)}
+.esncard{border-radius:18px;padding:22px;color:#fff;background:linear-gradient(130deg,var(--navy) 0%,#3A2E8C 55%,var(--mag) 100%);position:relative;overflow:hidden;min-height:190px}
+.esncard::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.08)}
+.esncard .num{font:700 1.3rem Montserrat,sans-serif;letter-spacing:.08em;margin:18px 0 8px}
+
+/* modal + toast */
+.modal-bg{position:fixed;inset:0;background:rgba(20,22,60,.45);display:grid;place-items:center;z-index:80;padding:16px}
+.modal{background:#fff;border-radius:18px;padding:24px;max-width:460px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.stars{display:flex;gap:6px;font-size:2rem;cursor:pointer;margin:8px 0}
+.stars span{color:#D3D6E2} .stars span.on{color:#F5B301}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;box-shadow:var(--sh);font-weight:600;font-size:.9rem;animation:up .25s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+
+/* chatbot */
+#neso-btn{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;background:var(--mag);color:#fff;border:0;font-size:1.7rem;cursor:pointer;box-shadow:0 8px 24px rgba(230,0,126,.4);z-index:60}
+#neso{position:fixed;right:22px;bottom:96px;width:370px;max-width:calc(100vw - 30px);height:520px;max-height:calc(100vh - 130px);background:#fff;border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,.22);z-index:61;display:none;flex-direction:column;overflow:hidden}
+#neso.open{display:flex}
+.nh{background:#1F2130;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:11px}
+.nh .av{width:38px;height:38px;border-radius:50%;background:var(--mag);display:grid;place-items:center;font-size:1.2rem}
+.nh b{display:block;font-family:Montserrat,sans-serif;font-size:.95rem}
+.nh small{color:#9FE29A;font-size:.78rem}
+.nh button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+.nb{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#FAFBFD}
+.nq{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;justify-content:center;background:#FAFBFD}
+.nq button{border:1.5px solid var(--mag);color:var(--mag);background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:.82rem;cursor:pointer}
+.nf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border)}
+.nf input{flex:1;border:1.5px solid var(--border);border-radius:99px;padding:9px 14px}
+.nf button{width:40px;height:40px;border-radius:50%;border:0;background:var(--mag);color:#fff;cursor:pointer;font-size:1rem}
+
+/* demo panel */
+#demo-btn{position:fixed;left:18px;bottom:18px;z-index:70;background:#1F2130;color:#fff;border:0;border-radius:99px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:.85rem;box-shadow:var(--sh)}
+#demo{position:fixed;left:18px;bottom:64px;z-index:70;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.2);padding:16px;width:290px;display:none;font-size:.88rem}
+#demo.open{display:block}
+#demo h4{margin-bottom:8px}
+#demo .roles{display:grid;gap:6px;margin-bottom:12px}
+#demo .roles button{text-align:left;border:1.5px solid var(--border);background:#fff;border-radius:10px;padding:7px 10px;cursor:pointer;font-weight:600}
+#demo .roles button.on{border-color:var(--mag);background:var(--mag-l)}
+
+/* trazabilidad */
+.tr{display:none;background:#FFF3B0;color:#6B5800;border:1px dashed #C9A800;border-radius:6px;font:700 .68rem/1.5 ui-monospace,Menlo,monospace;padding:0 5px;margin:0 3px;vertical-align:middle;white-space:nowrap}
+body.trace .tr{display:inline-block}
+
+footer.ft{background:var(--navy);color:#C9CBEA;padding:26px 0;font-size:.85rem;margin-top:40px}
+footer.ft b{color:#fff}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.chart-legend{display:flex;gap:14px;font-size:.82rem;color:var(--muted)}
+.chart-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* --- v2 --- */
+.modal.wide{max-width:820px}
+.modal{max-height:88vh;overflow-y:auto}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:14px}
+.gateway{max-width:560px;margin:0 auto}
+.gw-head{background:#22252F;color:#fff;border-radius:16px 16px 0 0;padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:700}
+.gw-head small{margin-left:auto;color:#9FE29A;font-weight:600}
+.gw-body{background:#fff;border:1px solid var(--border);border-top:0;border-radius:0 0 16px 16px;padding:20px}
+.field-err{color:var(--red);font-size:.82rem;margin-top:4px}
+.inp.bad{border-color:var(--red);background:#FFF6F7}
+.cap{display:inline-flex;gap:4px}
+.cap i{width:12px;height:12px;border-radius:50%;background:#DADDE8;display:inline-block}
+.cap i.on{background:var(--mag)}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--navy-l);color:var(--navy);border-radius:99px;padding:3px 6px 3px 10px;font-size:.82rem;font-weight:600;margin:2px}
+.tag button{border:0;background:#fff;border-radius:50%;width:18px;height:18px;line-height:16px;cursor:pointer;color:var(--navy);font-weight:700;padding:0}
+.timeline{border-left:3px solid var(--border);margin:10px 0 0 6px;padding-left:16px}
+.timeline div{position:relative;margin-bottom:10px;font-size:.88rem}
+.timeline div::before{content:"";position:absolute;left:-23px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--border)}
+.timeline div.done::before{background:var(--green)}
+.timeline div.cur::before{background:var(--mag)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+.langs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
+body.vol #neso-btn,body.vol #neso{display:none !important}
+.grid>*,.ld>*,.split>*{min-width:0}
+.pmain,.side{min-width:0}
+@media(max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}.toolbar h2{font-size:1.3rem}}
+
+.drop.bad{border-color:var(--red);background:#FFF6F7}
+.langs.bad{outline:2px solid var(--red);outline-offset:4px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="proto-bar"><b>Prototipo académico</b> · SIGESN — Ingeniería de Requisitos, Universidad de Sevilla · grupo IR-G3-BB-10 · datos ficticios</div>
+<header class="top"><div class="wrap" id="hdr"></div></header>
+<main id="app"></main>
+<button id="neso-btn" title="Neso">💬</button>
+<div id="neso"></div>
+<button id="demo-btn">⚙ Demo</button>
+<div id="demo"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+
+<script>
+/* =====================================================================
+   SIGESN · Prototipo funcional
+   Grupo IR-G3-BB-10 · Ingeniería de Requisitos 2026-27 · Universidad de Sevilla
+   Archivo único, sin dependencias. Los datos son ficticios y se guardan en
+   el propio navegador (localStorage), así que los cambios se conservan al
+   cerrarlo y volver a abrirlo. Las etiquetas amarillas que aparecen con
+   «Mostrar trazabilidad» indican el código del requisito, caso de uso,
+   regla o clase de la ERS/DAS que implementa cada elemento.
+   ===================================================================== */
+
+const STORE = 'sigesn-datos-v3';   // datos de SIGESN guardados en este navegador (localStorage)
+const UI_STORE = 'sigesn-ui-v3';    // estado de la interfaz: sesión iniciada, idioma, pantalla actual
+const UI_KEYS = ['lang','user','trace','unknownStreak','myConv','route','_stars'];
+const DAY = 864e5, HOUR = 36e5;
+const ESNCARD_PRICE = 10;
+const MAX_PDF_MB = 10;           // RQNF-012
+const MAX_BUDDY = 3;             // REGN-012
+const SUBS_DAYS = 20;            // REGN-011
+
+/* ---------------- textos: zona pública y área del estudiante en ES/EN (RQNF-005) ---------------- */
+const T = {
+es:{
+ nav_acts:'Actividades', nav_partners:'Partners', nav_become:'Hazte partner', nav_login:'Iniciar sesión', nav_logout:'Cerrar sesión',
+ nav_card:'Mi ESNCard', nav_myacts:'Mis actividades', nav_panel:'Panel de gestión',
+ hero_t:'Bienvenido a Sevilla', hero_s:'Actividades, viajes y comunidad internacional', hero_b:'Ver actividades', hero_b2:'Descuentos con tu ESNCard',
+ next:'Próximas actividades', see_all:'Ver todas',
+ why1_t:'Viajes y actividades', why1:'Inscríbete y paga en un par de clics.', why2_t:'ESNCard', why2:'Solicítala online y consulta su estado y caducidad.', why3_t:'Dudas 24/7', why3:'Neso, nuestro asistente, responde a cualquier hora.',
+ cat_t:'Actividades y viajes', cat_s:'Eventos organizados por ESN Sevilla para estudiantes internacionales.', all:'Todas',
+ VIAJE:'Viaje', TALLER:'Taller', ACTIVIDAD_DEPORTIVA:'Deporte', TOUR:'Tour', ACTIVIDAD_SOLIDARIA:'Solidaria', PICNIC:'Pícnic', FIESTA:'Fiesta',
+ a_PENDIENTE:'Abierta', a_EN_CURSO:'En curso', a_FINALIZADA:'Finalizada', a_CANCELADA:'Cancelada',
+ free:'Gratis', spots:'{0} plazas libres', full:'Completo', back:'← Volver',
+ f_when:'Fecha y hora', f_where:'Lugar', f_dur:'Duración', f_price:'Precio', hours:'{0} h', occupancy:'Ocupación: {0} / {1}',
+ enroll_pay:'Inscribirse y pagar {0}', enroll_free:'Inscribirse gratis', card_needed_note:'Para inscribirte necesitas una ESNCard emitida y en vigor.',
+ login_to_enroll:'Inicia sesión como estudiante para inscribirte.',
+ m_full:'No quedan plazas disponibles para esta actividad.', m_closed:'Las inscripciones están cerradas: la actividad ya ha empezado, ha finalizado o se ha cancelado.',
+ m_already:'Ya estás inscrito en esta actividad.', m_pending:'Tu inscripción está en lista de espera hasta que completes el pago.', m_free_ok:'¡Inscripción confirmada! Te esperamos.',
+ m_nocard:'No puedes inscribirte todavía: necesitas una ESNCard en estado «emitida». Solicítala en «Mi ESNCard» y recógela en la oficina.',
+ m_expcard:'Tu ESNCard ha caducado, así que no puedes inscribirte. Renuévala en «Mi ESNCard».', go_card:'Ir a Mi ESNCard',
+ p_t:'Partners y descuentos', p_s:'Comercios y entidades que ofrecen ventajas a los titulares de la ESNCard en Sevilla.',
+ p_disc:'{0}% de descuento', p_until:'Vigente hasta {0}', p_show:'Presenta tu ESNCard', p_cta:'¿Tienes un negocio en Sevilla?',
+ p_ok:'Tu ESNCard está activa: puedes usar todos estos descuentos.', p_no:'Para usar estos descuentos necesitas una ESNCard emitida y en vigor.',
+ EMPRESA:'Empresa', 'INSTITUCIÓN':'Institución pública', UNIVERSIDAD:'Universidad',
+ fm_t:'Hazte partner de ESN Sevilla', fm_s:'Ofrece un descuento a los estudiantes internacionales de Sevilla. Rellena el formulario y el equipo de patrocinios revisará tu propuesta.',
+ fm_name:'Nombre de la entidad *', fm_type:'Tipo de partner *', fm_cif:'CIF *', fm_phone:'Teléfono de contacto *', fm_email:'Correo electrónico de contacto *', fm_disc:'Descuento para los socios (%) *',
+ fm_desc:'Propuesta de valor: ¿qué ofrecéis a los socios?', fm_file:'Dosier informativo (PDF) *', fm_drop:'Arrastra aquí el PDF o haz clic para elegirlo',
+ fm_rgpd:'Acepto el tratamiento de mis datos conforme al RGPD. *', fm_send:'Enviar solicitud',
+ fm_ok_t:'¡Solicitud enviada!', fm_ok:'Hemos recibido la solicitud de {0} (ref. {1}). El equipo de patrocinios la revisará y te contestará por correo electrónico.',
+ e_title:'Revisa estos datos:', e_req:'Rellena los campos marcados con *.', e_mail:'El correo electrónico no tiene un formato válido (ejemplo: nombre@dominio.es).', e_disc:'El descuento debe ser un número entre 1 y 100.',
+ e_pdf:'Adjunta el dosier en formato PDF.', e_rgpd:'Debes aceptar el tratamiento de datos para continuar.', e_cif:'El CIF debe tener una letra y 8 caracteres (ejemplo: B41234567).',
+ e_phone:'El teléfono debe tener al menos 9 cifras.', e_age:'Introduce una edad entre 16 y 99 años.', e_pass:'La contraseña debe tener al menos 8 caracteres.', e_dupmail:'Ya existe una cuenta con ese correo electrónico.', e_langs:'Indica al menos un idioma.',
+ lg_t:'Iniciar sesión', lg_reg:'Crear cuenta', lg_mail:'Correo electrónico', lg_pass:'Contraseña', lg_btn:'Entrar', lg_bad:'El correo o la contraseña no son correctos. Revísalos e inténtalo de nuevo.',
+ lg_demo:'Cuentas de demostración', lg_demo_s:'Haz clic en una cuenta para entrar directamente con ese rol (contraseña: demo1234).',
+ rg_name:'Nombre y apellidos *', rg_phone:'Teléfono *', rg_age:'Edad *', rg_doc:'Número de pasaporte *', rg_country:'País de origen *', rg_prog:'Programa de movilidad *', rg_months:'Duración (meses) *', rg_langs:'Idiomas que hablas *',
+ rg_pass_hint:'Mínimo 8 caracteres. Se guarda cifrada, nunca en texto plano.', rg_btn:'Crear cuenta de estudiante',
+ need_role:'Esta sección solo está disponible para: {0}. Inicia sesión con una cuenta autorizada.',
+ r_estudiante:'Estudiante internacional', r_coordinador:'Coordinador/a de actividades', r_tesorero:'Tesorero/a', r_gestor:'Gestor/a de patrocinios', r_social:'Social media manager',
+ c_t:'Mi ESNCard', c_s:'La ESNCard es tu tarjeta de socio: la necesitas para inscribirte en actividades y para usar los descuentos.',
+ c_SOLICITADA:'Solicitada', c_PAGADA:'Pagada', c_EMITIDA:'Emitida', c_CADUCADA:'Caducada',
+ c_none:'Todavía no tienes ESNCard.', c_req:'Solicitar ESNCard ({0})', c_renew:'Renovar ESNCard ({0})', c_pay:'Pagar ESNCard', c_wait:'Pago recibido. Pasa por la oficina de ESN Sevilla a recogerla: un voluntario la emitirá y se le asignará el número.',
+ c_num:'Número', c_iss:'Expedición', c_exp:'Caducidad', c_valid:'Válida 12 meses desde su emisión.', c_expired:'Tu ESNCard ha caducado y sus ventajas ya no están activas.',
+ me_t:'Mis datos', me_country:'País de origen', me_prog:'Programa', me_dur:'{0} meses', me_lang:'Idiomas', me_phone:'Teléfono', me_age:'Edad', me_doc:'Pasaporte', me_years:'{0} años',
+ me_buddy:'Tu buddy', me_nobuddy:'Todavía no tienes un buddy asignado. El equipo de actividades te asignará uno.',
+ ma_t:'Mis actividades', ma_s:'Tus inscripciones, pagos y valoraciones.', ma_none:'Todavía no te has inscrito en ninguna actividad.',
+ th_state:'Estado', th_pay:'Precio y pago',
+ i_LISTA_DE_ESPERA:'Lista de espera (pendiente de pago)', i_CONFIRMADA:'Confirmada', i_CANCELADA:'Cancelada',
+ pay_PENDIENTE:'Pago pendiente', pay_COMPLETADO:'Pagado', pay_RECHAZADO:'Pago rechazado', pay_REEMBOLSADO:'Reembolsado',
+ b_pay:'Pagar ahora', b_cancel:'Cancelar', b_rate:'Valorar', attended:'Asistencia registrada',
+ cx_t:'¿Cancelar la inscripción?', cx_ref:'Faltan más de 24 horas para la actividad: se te reembolsarán {0}.', cx_noref:'Faltan menos de 24 horas para la actividad: la inscripción se cancelará sin reembolso.',
+ cx_ok:'Inscripción cancelada.', cx_ok_ref:'Inscripción cancelada. Reembolso de {0} en curso.',
+ confirm:'Confirmar', close:'Cerrar', cancel_b:'Volver',
+ rt_t:'Valorar «{0}»', rt_c:'Comentario (opcional)', rt_send:'Publicar valoración', rt_ok:'¡Gracias por tu valoración!', rt_pick:'Elige una puntuación de 1 a 5 estrellas.',
+ co_brand:'PagoSeguro', co_ext:'Pasarela de pago externa', co_secure:'🔒 Conexión segura', co_merchant:'Comercio', co_concept:'Concepto', co_amount:'Importe', co_method:'Método de pago',
+ TARJETA_CRÉDITO:'Tarjeta de crédito', BIZUM:'Bizum', TRANSFERENCIA:'Transferencia', EFECTIVO_EN_OFICINA:'Efectivo en la oficina',
+ co_cardn:'Número de tarjeta', co_exp:'Caducidad (MM/AA)', co_cvv:'CVV', co_phone:'Teléfono asociado a Bizum',
+ co_iban:'Realiza la transferencia a ES00 0000 0000 0000 0000 0000 indicando la referencia {0}.', co_cash:'Paga en la oficina de ESN Sevilla indicando la referencia {0}.',
+ co_proto:'En el prototipo la transferencia y el efectivo se confirman al instante.', co_pay:'Pagar {0}', co_fail:'Simular pago rechazado', co_back:'← Cancelar y volver a SIGESN',
+ e_card:'El número de tarjeta debe tener 16 cifras.', e_exp:'La caducidad debe tener el formato MM/AA y la tarjeta no puede estar caducada.', e_cvv:'El CVV son las 3 cifras que aparecen en el reverso de la tarjeta.', e_bizum:'Introduce un móvil español de 9 cifras asociado a Bizum.',
+ co_ok_t:'Pago completado', co_ok:'Hemos recibido {0}. Se ha emitido la factura {1}.', co_fail_t:'Pago rechazado', co_fail_s:'El banco ha rechazado el pago y no se te ha cobrado nada. Tu inscripción se ha cancelado; puedes volver a intentarlo.',
+ co_fail_card:'El banco ha rechazado el pago y no se te ha cobrado nada. Tu solicitud de ESNCard sigue pendiente de pago.',
+ co_full_t:'Plazas agotadas', co_full:'Lo sentimos: las plazas se han agotado mientras completabas el pago. No se te ha cobrado nada.',
+ co_go_acts:'Ver mis actividades', co_go_card:'Ver mi ESNCard', esncard_concept:'ESNCard (12 meses)',
+ nt_t:'Notificaciones', nt_none:'No tienes notificaciones.',
+ bot_name:'Neso · Asistente ESN', bot_on:'En línea', bot_ph:'Escribe tu duda…',
+ bot_hi:'¡Hola! Soy Neso, el asistente de ESN Sevilla. ¿En qué puedo ayudarte?',
+ q1:'¿Cómo consigo mi ESNCard?', q2:'Próximos viajes', q3:'¿Qué es un buddy?', q4:'Horario de la oficina',
+ bot_card:'Puedes solicitar la ESNCard en «Mi ESNCard». Cuesta 10 €, es válida 12 meses y la necesitas para inscribirte en las actividades. Después del pago la recoges en la oficina.',
+ bot_trips:'Estos son los próximos viajes con plazas: {0}. Puedes inscribirte desde «Actividades».', bot_notrips:'Ahora mismo no hay viajes con plazas libres.',
+ bot_buddy:'Un buddy es un voluntario local que te acompaña durante tus primeras semanas en Sevilla. Cada buddy tiene como máximo 3 estudiantes asignados.',
+ bot_office:'La oficina está abierta de lunes a jueves de 17:00 a 20:00.', bot_pay:'Puedes pagar con tarjeta, Bizum, transferencia o en efectivo en la oficina. Si cancelas con más de 24 h de antelación te devolvemos el dinero.',
+ bot_hello:'¡Hola! Pregúntame lo que quieras sobre ESN Sevilla.', bot_thanks:'¡De nada! Si tienes otra duda, aquí estoy.',
+ bot_unk:'No te he entendido bien. ¿Puedes reformular la pregunta?',
+ bot_esc:'No he podido resolver tu duda, así que la he derivado al equipo de voluntarios. Te responderán en este mismo chat.',
+ bot_esc_badge:'Conversación derivada a un voluntario', bot_wait:'Un voluntario leerá tu mensaje.', vol:'Voluntario/a',
+ ft:'Prototipo de la interfaz de usuario de SIGESN (Sistema Integral de Gestión para ESN Sevilla). Proyecto de Ingeniería de Requisitos — ETSII, Universidad de Sevilla.'
+},
+en:{
+ nav_acts:'Activities', nav_partners:'Partners', nav_become:'Become a partner', nav_login:'Log in', nav_logout:'Log out',
+ nav_card:'My ESNCard', nav_myacts:'My activities', nav_panel:'Management panel',
+ hero_t:'Welcome to Seville', hero_s:'Activities, trips and an international community', hero_b:'See activities', hero_b2:'Discounts with your ESNCard',
+ next:'Upcoming activities', see_all:'See all',
+ why1_t:'Trips and activities', why1:'Sign up and pay in a couple of clicks.', why2_t:'ESNCard', why2:'Request it online and check its status and expiry date.', why3_t:'Help 24/7', why3:'Neso, our assistant, answers at any time.',
+ cat_t:'Activities and trips', cat_s:'Events organised by ESN Sevilla for international students.', all:'All',
+ VIAJE:'Trip', TALLER:'Workshop', ACTIVIDAD_DEPORTIVA:'Sport', TOUR:'Tour', ACTIVIDAD_SOLIDARIA:'Volunteering', PICNIC:'Picnic', FIESTA:'Party',
+ a_PENDIENTE:'Open', a_EN_CURSO:'In progress', a_FINALIZADA:'Finished', a_CANCELADA:'Cancelled',
+ free:'Free', spots:'{0} spots left', full:'Full', back:'← Back',
+ f_when:'Date and time', f_where:'Place', f_dur:'Duration', f_price:'Price', hours:'{0} h', occupancy:'Occupancy: {0} / {1}',
+ enroll_pay:'Sign up and pay {0}', enroll_free:'Sign up for free', card_needed_note:'To sign up you need an issued, valid ESNCard.',
+ login_to_enroll:'Log in as a student to sign up.',
+ m_full:'There are no spots left for this activity.', m_closed:'Registration is closed: the activity has already started, finished or been cancelled.',
+ m_already:'You are already signed up for this activity.', m_pending:'Your registration is on the waiting list until you complete the payment.', m_free_ok:'Registration confirmed! See you there.',
+ m_nocard:'You can’t sign up yet: you need an ESNCard with status «issued». Request it in «My ESNCard» and pick it up at the office.',
+ m_expcard:'Your ESNCard has expired, so you can’t sign up. Renew it in «My ESNCard».', go_card:'Go to My ESNCard',
+ p_t:'Partners and discounts', p_s:'Shops and organisations offering benefits to ESNCard holders in Seville.',
+ p_disc:'{0}% off', p_until:'Valid until {0}', p_show:'Show your ESNCard', p_cta:'Do you run a business in Seville?',
+ p_ok:'Your ESNCard is active: you can use all these discounts.', p_no:'You need an issued, valid ESNCard to use these discounts.',
+ EMPRESA:'Company', 'INSTITUCIÓN':'Public institution', UNIVERSIDAD:'University',
+ fm_t:'Become an ESN Sevilla partner', fm_s:'Offer a discount to Seville’s international students. Fill in the form and our sponsorship team will review your proposal.',
+ fm_name:'Organisation name *', fm_type:'Partner type *', fm_cif:'Tax ID (CIF) *', fm_phone:'Contact phone *', fm_email:'Contact email *', fm_disc:'Discount for members (%) *',
+ fm_desc:'Value proposition: what do you offer members?', fm_file:'Information pack (PDF) *', fm_drop:'Drop the PDF here or click to choose it',
+ fm_rgpd:'I accept the processing of my data under the GDPR. *', fm_send:'Send request',
+ fm_ok_t:'Request sent!', fm_ok:'We have received the request from {0} (ref. {1}). The sponsorship team will review it and reply by email.',
+ e_title:'Please check:', e_req:'Fill in the fields marked with *.', e_mail:'The email address is not valid (example: name@domain.com).', e_disc:'The discount must be a number between 1 and 100.',
+ e_pdf:'Attach the information pack as a PDF.', e_rgpd:'You must accept the data processing to continue.', e_cif:'The CIF must have a letter and 8 characters (example: B41234567).',
+ e_phone:'The phone number must have at least 9 digits.', e_age:'Enter an age between 16 and 99.', e_pass:'The password must be at least 8 characters long.', e_dupmail:'There is already an account with that email.', e_langs:'Select at least one language.',
+ lg_t:'Log in', lg_reg:'Create account', lg_mail:'Email', lg_pass:'Password', lg_btn:'Log in', lg_bad:'The email or password is not correct. Check them and try again.',
+ lg_demo:'Demo accounts', lg_demo_s:'Click an account to log in directly with that role (password: demo1234).',
+ rg_name:'Full name *', rg_phone:'Phone *', rg_age:'Age *', rg_doc:'Passport number *', rg_country:'Country of origin *', rg_prog:'Mobility programme *', rg_months:'Length (months) *', rg_langs:'Languages you speak *',
+ rg_pass_hint:'At least 8 characters. Stored encrypted, never as plain text.', rg_btn:'Create student account',
+ need_role:'This section is only available to: {0}. Log in with an authorised account.',
+ r_estudiante:'International student', r_coordinador:'Activities coordinator', r_tesorero:'Treasurer', r_gestor:'Sponsorship manager', r_social:'Social media manager',
+ c_t:'My ESNCard', c_s:'The ESNCard is your membership card: you need it to sign up for activities and to use the discounts.',
+ c_SOLICITADA:'Requested', c_PAGADA:'Paid', c_EMITIDA:'Issued', c_CADUCADA:'Expired',
+ c_none:'You don’t have an ESNCard yet.', c_req:'Request ESNCard ({0})', c_renew:'Renew ESNCard ({0})', c_pay:'Pay for ESNCard', c_wait:'Payment received. Pick it up at the ESN Sevilla office: a volunteer will issue it and assign its number.',
+ c_num:'Number', c_iss:'Issued', c_exp:'Expires', c_valid:'Valid for 12 months from issue.', c_expired:'Your ESNCard has expired and its benefits are no longer active.',
+ me_t:'My details', me_country:'Country of origin', me_prog:'Programme', me_dur:'{0} months', me_lang:'Languages', me_phone:'Phone', me_age:'Age', me_doc:'Passport', me_years:'{0} years',
+ me_buddy:'Your buddy', me_nobuddy:'You don’t have a buddy yet. The activities team will assign you one.',
+ ma_t:'My activities', ma_s:'Your registrations, payments and reviews.', ma_none:'You haven’t signed up for any activity yet.',
+ th_state:'Status', th_pay:'Price and payment',
+ i_LISTA_DE_ESPERA:'Waiting list (payment pending)', i_CONFIRMADA:'Confirmed', i_CANCELADA:'Cancelled',
+ pay_PENDIENTE:'Payment pending', pay_COMPLETADO:'Paid', pay_RECHAZADO:'Payment declined', pay_REEMBOLSADO:'Refunded',
+ b_pay:'Pay now', b_cancel:'Cancel', b_rate:'Review', attended:'Attendance recorded',
+ cx_t:'Cancel registration?', cx_ref:'There are more than 24 hours left: you will be refunded {0}.', cx_noref:'There are less than 24 hours left: the registration will be cancelled without a refund.',
+ cx_ok:'Registration cancelled.', cx_ok_ref:'Registration cancelled. Refund of {0} in progress.',
+ confirm:'Confirm', close:'Close', cancel_b:'Back',
+ rt_t:'Review «{0}»', rt_c:'Comment (optional)', rt_send:'Post review', rt_ok:'Thanks for your review!', rt_pick:'Choose a rating from 1 to 5 stars.',
+ co_brand:'PagoSeguro', co_ext:'External payment gateway', co_secure:'🔒 Secure connection', co_merchant:'Merchant', co_concept:'Item', co_amount:'Amount', co_method:'Payment method',
+ TARJETA_CRÉDITO:'Credit card', BIZUM:'Bizum', TRANSFERENCIA:'Bank transfer', EFECTIVO_EN_OFICINA:'Cash at the office',
+ co_cardn:'Card number', co_exp:'Expiry (MM/YY)', co_cvv:'CVV', co_phone:'Phone linked to Bizum',
+ co_iban:'Transfer the amount to ES00 0000 0000 0000 0000 0000 with reference {0}.', co_cash:'Pay at the ESN Sevilla office quoting reference {0}.',
+ co_proto:'In the prototype, bank transfers and cash are confirmed instantly.', co_pay:'Pay {0}', co_fail:'Simulate declined payment', co_back:'← Cancel and go back to SIGESN',
+ e_card:'The card number must have 16 digits.', e_exp:'The expiry must be MM/YY and the card cannot be expired.', e_cvv:'The CVV is the 3 digits on the back of the card.', e_bizum:'Enter a 9-digit Spanish mobile number linked to Bizum.',
+ co_ok_t:'Payment completed', co_ok:'We have received {0}. Invoice {1} has been issued.', co_fail_t:'Payment declined', co_fail_s:'The bank declined the payment and you have not been charged. Your registration has been cancelled; you can try again.',
+ co_fail_card:'The bank declined the payment and you have not been charged. Your ESNCard request is still pending payment.',
+ co_full_t:'No spots left', co_full:'Sorry: the spots ran out while you were paying. You have not been charged.',
+ co_go_acts:'See my activities', co_go_card:'See my ESNCard', esncard_concept:'ESNCard (12 months)',
+ nt_t:'Notifications', nt_none:'You have no notifications.',
+ bot_name:'Neso · ESN Assistant', bot_on:'Online', bot_ph:'Type your question…',
+ bot_hi:'Hi! I’m Neso, the ESN Sevilla assistant. How can I help you?',
+ q1:'How do I get my ESNCard?', q2:'Upcoming trips', q3:'What is a buddy?', q4:'Office hours',
+ bot_card:'You can request the ESNCard in «My ESNCard». It costs €10, is valid for 12 months and you need it to sign up for activities. After paying, pick it up at the office.',
+ bot_trips:'These are the next trips with free spots: {0}. You can sign up from «Activities».', bot_notrips:'There are no trips with free spots right now.',
+ bot_buddy:'A buddy is a local volunteer who helps you during your first weeks in Seville. Each buddy has at most 3 students.',
+ bot_office:'The office is open Monday to Thursday from 17:00 to 20:00.', bot_pay:'You can pay by card, Bizum, bank transfer or cash at the office. If you cancel more than 24 hours in advance we refund you.',
+ bot_hello:'Hi! Ask me anything about ESN Sevilla.', bot_thanks:'You’re welcome! I’m here if you have another question.',
+ bot_unk:'I didn’t quite understand. Could you rephrase your question?',
+ bot_esc:'I couldn’t solve your question, so I’ve passed it on to the volunteer team. They will answer you in this same chat.',
+ bot_esc_badge:'Conversation passed on to a volunteer', bot_wait:'A volunteer will read your message.', vol:'Volunteer',
+ ft:'User interface prototype of SIGESN (Integrated Management System for ESN Sevilla). Requirements Engineering project — ETSII, University of Seville.'
+}};
+
+/* ---------------- utilidades de fecha y aleatoriedad reproducible ---------------- */
+function at(offDays, h, m){ const x=new Date(); x.setDate(x.getDate()+offDays); x.setHours(h, m||0, 0, 0); return x.toISOString(); }
+function hoursAgo(h){ return new Date(Date.now()-h*HOUR).toISOString(); }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function rng(seedN){ let a=seedN; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+/* ---------------- datos de ejemplo ---------------- */
+/* SHA-256 (FIPS 180-4) para guardar solo la huella de las contraseñas, con sal propia de cada usuario (RQNF-018) */
+function sha256(str){
+  const K=[], H=[], P=[]; for(let n=2; P.length<64; n++){ if(P.every(p=>n%p)) P.push(n); }
+  P.forEach((p,i)=>{ K[i]=(Math.pow(p,1/3)%1)*4294967296|0; if(i<8) H[i]=(Math.pow(p,1/2)%1)*4294967296|0; });
+  const by=new TextEncoder().encode(str), l=by.length, nb=(l+9+63)>>6, w=new Uint32Array(nb*16), W=new Uint32Array(64);
+  for(let i=0;i<l;i++) w[i>>2]|=by[i]<<(24-(i&3)*8);
+  w[l>>2]|=0x80<<(24-(l&3)*8); w[nb*16-1]=l*8;
+  const r=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let b=0;b<nb;b++){
+    for(let t=0;t<64;t++){ if(t<16) W[t]=w[b*16+t]; else { const x=W[t-15], y=W[t-2]; W[t]=W[t-16]+(r(x,7)^r(x,18)^(x>>>3))+W[t-7]+(r(y,17)^r(y,19)^(y>>>10)); } }
+    let [a,c,d,e,f,g,h,k]=H;
+    for(let t=0;t<64;t++){
+      const t1=(k+(r(f,6)^r(f,11)^r(f,25))+((f&g)^(~f&h))+K[t]+W[t])|0, t2=((r(a,2)^r(a,13)^r(a,22))+((a&c)^(a&d)^(c&d)))|0;
+      k=h; h=g; g=f; f=(e+t1)|0; e=d; d=c; c=a; a=(t1+t2)|0;
+    }
+    [a,c,d,e,f,g,h,k].forEach((x,i)=>{ H[i]=(H[i]+x)|0; });
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+function setPass(u, pass){ u.sal=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join(''); u.hash=sha256(u.sal+':'+pass); delete u.pass; }
+function passOk(u, pass){ return !!u && !!u.hash && sha256(u.sal+':'+String(pass||''))===u.hash; }
+function seed(){
+  const R=rng(20261127);
+  const FIRST=['Lena','Marco','Chloé','Jakub','Aino','Pietro','Inès','Lukas','Maja','Hugo','Elif','Noah','Giulia','Matteo','Clara','Oskar','Zoé','Tiago','Ana','Felix','Nora','Luca','Alba','Mila','Jonas','Sara','Emil','Iris','Théo','Ines'];
+  const LAST=['Schmidt','Bianchi','Dubois','Nowak','Virtanen','Rossi','Lefebvre','Bauer','Jensen','Martin','Yılmaz','de Vries','Conti','Ricci','Fischer','Lindqvist','Moreau','Silva','Novak','Wagner','Horvat','Kowalska','Costa','Meyer','Hansen','Greco','Lambert','Peeters','Popescu','Ferrari'];
+  const PAIS=['Alemania','Italia','Francia','Polonia','Finlandia','Países Bajos','Portugal','Suecia','Bélgica','Austria','Turquía','Chequia','Rumanía','Irlanda'];
+  const pick=a=>a[Math.floor(R()*a.length)];
+  const nowH=new Date().getHours();
+  const S={
+    v:3, creado:new Date().toISOString(), lang:'es', user:null, trace:false, unknownStreak:0, myConv:null, seq:600,
+    users:[
+      {id:'u1', role:'estudiante', nombre:'Anna Müller', email:'anna@demo.es', pass:'demo1234', telefono:'+49 151 2345 6789', edad:22, documento:'C01X00T47', pais:'Alemania', programa:'Erasmus+', duracion:10, idiomas:['Alemán','Inglés','Español'], buddyId:'B2'},
+      {id:'u2', role:'estudiante', nombre:'Tomás Lefèvre', email:'tomas@demo.es', pass:'demo1234', telefono:'+33 6 12 34 56 78', edad:21, documento:'18FR45621', pais:'Francia', programa:'Erasmus+', duracion:5, idiomas:['Francés','Español'], buddyId:null},
+      {id:'u3', role:'estudiante', nombre:'Sofia Rossi', email:'sofia@demo.es', pass:'demo1234', telefono:'+39 333 123 4567', edad:23, documento:'YA1234567', pais:'Italia', programa:'Erasmus+', duracion:10, idiomas:['Italiano','Inglés'], buddyId:'B1'},
+      {id:'u4', role:'estudiante', nombre:'Jan Kowalski', email:'jan@demo.es', pass:'demo1234', telefono:'+48 501 234 567', edad:24, documento:'EA9876543', pais:'Polonia', programa:'Erasmus+', duracion:5, idiomas:['Polaco','Inglés'], buddyId:'B1'},
+      {id:'u5', role:'estudiante', nombre:'Emma Johansson', email:'emma@demo.es', pass:'demo1234', telefono:'+46 70 123 45 67', edad:22, documento:'98765432', pais:'Suecia', programa:'Erasmus+', duracion:10, idiomas:['Sueco','Inglés','Español'], buddyId:'B1'},
+      {id:'u6', role:'estudiante', nombre:'Lucas Martin', email:'lucas@demo.es', pass:'demo1234', telefono:'+33 7 98 76 54 32', edad:20, documento:'21FR98765', pais:'Francia', programa:'Convenio bilateral', duracion:5, idiomas:['Francés','Inglés'], buddyId:null},
+      {id:'u7', role:'estudiante', nombre:'Aiko Tanaka', email:'aiko@demo.es', pass:'demo1234', telefono:'+81 90 1234 5678', edad:21, documento:'TR1234567', pais:'Japón', programa:'Convenio bilateral', duracion:10, idiomas:['Japonés','Inglés'], buddyId:null},
+      {id:'v1', role:'coordinador', nombre:'Lucía Romero', email:'lucia@demo.es', pass:'demo1234', telefono:'600 111 222', edad:24, documento:'12345678Z', idiomas:['Español','Inglés']},
+      {id:'v2', role:'tesorero', nombre:'Pablo Ortega', email:'pablo@demo.es', pass:'demo1234', telefono:'600 333 444', edad:23, documento:'87654321X', idiomas:['Español']},
+      {id:'v3', role:'gestor', nombre:'Marta Vidal', email:'marta@demo.es', pass:'demo1234', telefono:'600 555 666', edad:25, documento:'11223344B', idiomas:['Español','Italiano']},
+      {id:'v4', role:'social', nombre:'Daniel Navarro', email:'daniel@demo.es', pass:'demo1234', telefono:'600 777 888', edad:22, documento:'55667788Z', idiomas:['Español','Inglés']}
+    ],
+    buddies:[
+      {id:'B1', nombre:'Javier Ruiz', email:'javier.ruiz@demo.es', telefono:'600 100 101', edad:23, documento:'48291736Q', idiomas:['Español','Inglés','Italiano'], alta:at(-70,10)},
+      {id:'B2', nombre:'Carmen López', email:'carmen.lopez@demo.es', telefono:'600 100 102', edad:24, documento:'51730284H', idiomas:['Español','Inglés','Alemán'], alta:at(-70,10)},
+      {id:'B3', nombre:'Álvaro Gil', email:'alvaro.gil@demo.es', telefono:'600 100 103', edad:22, documento:'30958172B', idiomas:['Español','Francés'], alta:at(-40,10)}
+    ],
+    acts:[
+      {id:'A1', nombre:'Tour Triana y Alcázar', tipo:'TOUR', fecha:at(3,17), lugar:'Puente de Triana', duracion:3, precio:10, aforo:30, estado:'PENDIENTE', desc:'Recorrido guiado por el barrio de Triana y visita a los jardines del Real Alcázar.', target:18},
+      {id:'A2', nombre:'Viaje a Granada', tipo:'VIAJE', fecha:at(10,8), lugar:'Estación de autobuses Plaza de Armas', duracion:14, precio:35, aforo:50, estado:'PENDIENTE', desc:'Excursión de un día: autobús de ida y vuelta, visita a la Alhambra y tiempo libre por el Albaicín.', target:41},
+      {id:'A3', nombre:'Taller de cocina: paella', tipo:'TALLER', fecha:at(5,19), lugar:'Oficina de ESN Sevilla', duracion:2, precio:5, aforo:20, estado:'PENDIENTE', desc:'Aprende a cocinar una paella con voluntarios del equipo de actividades.', target:20},
+      {id:'A4', nombre:'Partido de fútbol internacional', tipo:'ACTIVIDAD_DEPORTIVA', fecha:at(2,18), lugar:'Parque del Alamillo', duracion:2, precio:0, aforo:22, estado:'PENDIENTE', desc:'Partido amistoso entre estudiantes internacionales y voluntarios.', target:12},
+      {id:'A5', nombre:'Limpieza solidaria del río', tipo:'ACTIVIDAD_SOLIDARIA', fecha:at(7,10), lugar:'Muelle de la Sal', duracion:3, precio:0, aforo:40, estado:'PENDIENTE', desc:'Jornada de voluntariado ambiental en la orilla del Guadalquivir.', target:15},
+      {id:'A6', nombre:'Fiesta de fin de mes', tipo:'FIESTA', fecha:at(1,23), lugar:'Sala El Patio', duracion:4, precio:8, aforo:150, estado:'PENDIENTE', desc:'La fiesta mensual de ESN Sevilla. Incluye una consumición.', target:97},
+      {id:'A7', nombre:'Pícnic en el Parque de María Luisa', tipo:'PICNIC', fecha:at(-6,12), lugar:'Parque de María Luisa', duracion:3, precio:0, aforo:30, estado:'PENDIENTE', desc:'Pícnic internacional: cada uno trae un plato típico de su país.', target:26},
+      {id:'A8', nombre:'Viaje a Cádiz', tipo:'VIAJE', fecha:at(4,8), lugar:'Estación de autobuses Plaza de Armas', duracion:12, precio:25, aforo:50, estado:'CANCELADA', desc:'Cancelado por previsión de temporal.', target:0},
+      {id:'A9', nombre:'Ruta de tapas por Santa Cruz', tipo:'TOUR', fecha:hoursAgo(1), lugar:'Plaza Virgen de los Reyes', duracion:3, precio:12, aforo:25, estado:'PENDIENTE', desc:'Ruta por los bares típicos del barrio de Santa Cruz.', target:25}
+    ],
+    insc:[
+      {id:'I1', userId:'u1', actId:'A7', fecha:at(-12,10), estado:'CONFIRMADA', asistencia:true},
+      {id:'I2', userId:'u1', actId:'A8', fecha:at(-9,10), estado:'CANCELADA', asistencia:false}
+    ],
+    pagos:[
+      {id:'PG1', ref:{t:'insc', id:'I2'}, userId:'u1', concepto:'Viaje a Cádiz', importe:25, iva:21, metodo:'BIZUM', estado:'REEMBOLSADO', fecha:at(-9,10), factura:'ESN-F-2026-0211', fechaFactura:at(-9,10)},
+      {id:'PG2', ref:{t:'card', id:'K1'}, userId:'u1', concepto:'ESNCard (12 meses)', importe:10, iva:21, metodo:'TARJETA_CRÉDITO', estado:'COMPLETADO', fecha:at(-61,12), factura:'ESN-F-2026-0118', fechaFactura:at(-61,12)}
+    ],
+    cards:[
+      {id:'K1', userId:'u1', estado:'EMITIDA', numero:'ESN-SEV-26-0418-37', fechaPago:at(-61,12), expedicion:at(-60,18), caducidad:at(305,18)},
+      {id:'K3', userId:'u3', estado:'EMITIDA', numero:'ESN-SEV-26-0422-11', expedicion:at(-55,18), caducidad:at(310,18)},
+      {id:'K4', userId:'u4', estado:'EMITIDA', numero:'ESN-SEV-26-0431-52', expedicion:at(-50,18), caducidad:at(315,18)},
+      {id:'K5', userId:'u5', estado:'EMITIDA', numero:'ESN-SEV-26-0436-08', expedicion:at(-48,18), caducidad:at(317,18)},
+      {id:'K7', userId:'u7', estado:'PAGADA', fechaPago:at(-1,11)}
+    ],
+    vals:[{id:'V1', userId:'u3', actId:'A7', puntuacion:5, comentario:'¡Muy buen ambiente!'}],
+    notifs:[{id:'N1', userId:'u1', fecha:at(-2,9), texto:{es:'Se ha cancelado «Viaje a Cádiz». Te hemos reembolsado 25,00 €.', en:'«Viaje a Cádiz» was cancelled. We have refunded you €25.00.'}, leida:false}],
+    servicios:[
+      {id:'S1', actId:'A2', concepto:'Autocar Sevilla–Granada (ida y vuelta)', tipo:'Transporte', proveedor:'Autocares Bética S.L.', cif:'B41234567', pref:'AB-2026-', iva:10, total:1650, estado:'CONFIRMADO', reserva:at(-15,10)},
+      {id:'S2', actId:'A3', concepto:'Ingredientes taller de paella', tipo:'Material', proveedor:'Distribuciones Mercado Triana S.L.', cif:'B41987654', pref:'MT-', iva:10, total:96.8, estado:'CONFIRMADO', reserva:at(-4,10)},
+      {id:'S3', actId:'A6', concepto:'Alquiler de sala para la fiesta', tipo:'Alquiler', proveedor:'Eventos El Patio S.L.', cif:'B90111222', pref:'EP/26/', iva:21, total:726, estado:'RESERVADO', reserva:at(-10,10)},
+      {id:'S4', actId:'A1', concepto:'Servicio de guía turístico', tipo:'Guía', proveedor:'Guías Hispalis S.Coop.', cif:'F41555666', pref:'GH-', iva:21, total:181.5, estado:'CONFIRMADO', reserva:at(-7,10)}
+    ],
+    facturas:[
+      {id:'F1', servId:'S1', concepto:'Autocar Sevilla–Granada (ida y vuelta)', num:'AB-2026-0412', fecha:at(-3,0).slice(0,10), cif:'B41234567', proveedor:'Autocares Bética S.L.', iva:10, total:1650, estado:'VALIDADA', subidaPor:'v1', drive:'Tesorería/2026/Noviembre/AB-2026-0412.pdf', conf:{}},
+      {id:'F2', servId:'S4', concepto:'Servicio de guía turístico', num:'GH-0087', fecha:at(-1,0).slice(0,10), cif:'F41555866', proveedor:'Guías Hispalis S.Coop.', iva:10, total:181.5, estado:'PENDIENTE', subidaPor:'v1', drive:'Tesorería/2026/Noviembre/GH-0087.pdf', conf:{cif:62, iva:58}, real:{cif:'F41555666', iva:21}, tiempo:3.4},
+      {id:'F3', servId:'S2', concepto:'Material de cocina', num:'MT-1190', fecha:at(-20,0).slice(0,10), cif:'B41987654', proveedor:'Distribuciones Mercado Triana S.L.', iva:21, total:48.4, estado:'VALIDADA', subidaPor:'v1', drive:'Tesorería/2026/Noviembre/MT-1190.pdf', conf:{}}
+    ],
+    solicitudes:[
+      {id:'SP1', nombre:'Bicicletas Guadalquivir', tipo:'EMPRESA', cif:'B41777888', tel:'954 000 111', email:'info@bicisguadalquivir.example', descuento:12, desc:'Alquiler de bicicletas por horas y rutas guiadas.', dosier:'dosier_bicicletas.pdf', fecha:at(-2,11), estado:'ENVIADA'},
+      {id:'SP2', nombre:'Academia de Idiomas Giralda', tipo:'EMPRESA', cif:'', tel:'954 000 222', email:'hola@academiagiralda.example', descuento:20, desc:'Cursos intensivos de español para extranjeros.', dosier:'presentacion_giralda.pdf', fecha:at(-15,9), estado:'PENDIENTE_DE_SUBSANACIÓN', subsFecha:at(-8,9), subsMotivo:'Falta el CIF de la empresa en el dosier.'},
+      {id:'SP3', nombre:'Servicio de Deportes UPO', tipo:'UNIVERSIDAD', cif:'Q9150016E', tel:'954 000 333', email:'deportes@upo.example', descuento:25, desc:'Acceso a instalaciones deportivas universitarias.', dosier:'convenio_deportes.pdf', fecha:at(-20,12), estado:'APROBADA', pagado:false},
+      {id:'SP4', nombre:'Hamburguesería La Alameda', tipo:'EMPRESA', cif:'B41999000', tel:'954 000 444', email:'contacto@laalameda.example', descuento:5, desc:'Menú estudiante.', dosier:'menu.pdf', fecha:at(-30,12), estado:'RECHAZADA'}
+    ],
+    partners:[
+      {id:'P1', nombre:'Café La Triana', tipo:'EMPRESA', tel:'954 100 200', email:'hola@cafelatriana.example', descuento:10, desc:'Desayunos y meriendas junto al río.', inicio:at(-90,0), fin:at(275,0), icon:'☕'},
+      {id:'P2', nombre:'Gimnasio Hispalis Fit', tipo:'EMPRESA', tel:'954 100 300', email:'info@hispalisfit.example', descuento:15, desc:'Cuota mensual sin matrícula.', inicio:at(-60,0), fin:at(300,0), icon:'🏋️'},
+      {id:'P3', nombre:'Librería El Arenal', tipo:'EMPRESA', tel:'954 100 400', email:'libros@elarenal.example', descuento:10, desc:'Libros y material de estudio.', inicio:at(-30,0), fin:at(200,0), icon:'📚'},
+      {id:'P4', nombre:'Museo de la Ciudad', tipo:'INSTITUCIÓN', tel:'954 100 500', email:'museo@ciudad.example', descuento:50, desc:'Entrada reducida todos los días.', inicio:at(-120,0), fin:at(240,0), icon:'🏛️'},
+      {id:'P5', nombre:'Hostal Puerta Real', tipo:'EMPRESA', tel:'954 100 600', email:'reservas@puertareal.example', descuento:15, desc:'Alojamiento para familiares y amigos.', inicio:at(-200,0), fin:at(-3,0), icon:'🛏️'}
+    ],
+    convs:[
+      {id:'C1', code:'CONV-0102', userId:'u2', nombre:'Tomás Lefèvre', estado:'DERIVADA', fecha:hoursAgo(2), msgs:[
+        {de:'st', txt:'¿Puedo pasar mi inscripción del viaje a Granada a un amigo?', t:hoursAgo(2.05)},
+        {de:'bot', txt:'No te he entendido bien. ¿Puedes reformular la pregunta?', t:hoursAgo(2.04)},
+        {de:'st', txt:'Quiero que otra persona vaya en mi lugar al viaje', t:hoursAgo(2.02)},
+        {de:'bot', txt:'No he podido resolver tu duda, así que la he derivado al equipo de voluntarios. Te responderán en este mismo chat.', t:hoursAgo(2.01)},
+        {de:'sys', txt:'Conversación derivada a un voluntario (2 intentos sin identificar la intención)', t:hoursAgo(2)}]},
+      {id:'C0', code:'CONV-0101', userId:'u3', nombre:'Sofia Rossi', estado:'BOT', fecha:hoursAgo(26), msgs:[
+        {de:'st', txt:'¿Cuánto cuesta la ESNCard?', t:hoursAgo(26)},
+        {de:'bot', txt:'Puedes solicitar la ESNCard en «Mi ESNCard». Cuesta 10 €, es válida 12 meses y la necesitas para inscribirte en las actividades. Después del pago la recoges en la oficina.', t:hoursAgo(26)}]}
+    ],
+    incidencias:[
+      {id:'INC-0001', tipo:'ACCIDENTE', detalle:'Durante el pícnic una estudiante sufrió una reacción alérgica leve. Se avisó al 112 por precaución.', implicado:{t:'estudiante', id:'u5', nombre:'Emma Johansson'}, fecha:at(-6,13,20), estado:'RESUELTA', solucion:'Atendida en el lugar por los servicios sanitarios. A partir de ahora las fichas de actividad con comida incluyen aviso de alérgenos.', autor:'Lucía Romero'},
+      {id:'INC-0002', tipo:'PARTNER', detalle:'Café La Triana no aplicó el descuento del 10 % a dos estudiantes con ESNCard válida.', implicado:{t:'partner', id:'P1', nombre:'Café La Triana'}, fecha:at(-2,17,45), estado:'EN_REVISION', solucion:'', autor:'Marta Vidal'},
+      {id:'INC-0003', tipo:'EVENTO', detalle:'La Ruta de tapas empezó con 30 minutos de retraso porque el guía no llegó a tiempo.', implicado:null, fecha:hoursAgo(0.5), estado:'ABIERTA', solucion:'', autor:'Lucía Romero'}
+    ],
+    log:[],
+    social:{
+      plataformas:{Instagram:{seg:4820, crec:3.4, serie:[310,280,420,390,510,640,470]}, TikTok:{seg:2150, crec:7.9, serie:[180,260,240,330,410,520,600]}, X:{seg:960, crec:-0.8, serie:[60,55,72,48,66,58,51]}},
+      posts:[{id:'PO1', texto:'¡Últimas plazas para el viaje a Granada! 🏰', plats:['Instagram','TikTok'], fecha:at(1,12), actId:'A2'}]
+    },
+    route:{name:'home'}
+  };
+  // inscripciones del resto de estudiantes para que los listados y el aforo sean reales
+  let n=1000;
+  S.acts.forEach(a=>{
+    const real=S.insc.filter(i=>i.actId===a.id && i.estado==='CONFIRMADA').length;
+    for(let k=real;k<a.target;k++){
+      S.insc.push({id:'G'+(n++), userId:null, nombre:pick(FIRST)+' '+pick(LAST), pais:pick(PAIS), actId:a.id, fecha:new Date(new Date(a.fecha).getTime()-(2+R()*12)*DAY).toISOString(), estado:'CONFIRMADA', asistencia:a.id==='A7'?R()>0.1:false, pagado:a.precio>0});
+    }
+    delete a.target;
+  });
+  // valoraciones del pícnic de otros asistentes (para que el coordinador vea datos reales)
+  const COM=['Me encantó probar platos de otros países.','Bien organizado, aunque faltó sombra.','Repetiría sin duda.','Un poco largo, pero muy divertido.','Genial para hacer amigos.','La comida estaba buenísima.','Faltaron mesas para todos.','Muy buena idea, gracias a los voluntarios.'];
+  S.insc.filter(i=>i.actId==='A7'&&i.asistencia&&!i.userId).slice(0,8).forEach((i,k)=>S.vals.push({id:'VG'+k, userId:null, nombre:i.nombre, actId:'A7', puntuacion:[5,4,5,4,5,5,3,4][k], comentario:COM[k]}));
+  // registro de operaciones inicial (RQNF-016)
+  const L=(h,u,rol,op,det)=>S.log.push({id:'L'+(n++), fecha:hoursAgo(h), usuario:u, rol, op, detalle:det});
+  L(50,'Pablo Ortega','Tesorero/a','Validar factura','AB-2026-0412 · Autocares Bética S.L.');
+  L(30,'Marta Vidal','Gestor/a de patrocinios','Registrar incidencia','INC-0002 · Conflicto con partner');
+  L(24,'Lucía Romero','Coordinador/a de actividades','Subir factura','GH-0087 · Guías Hispalis S.Coop.');
+  L(2,'Sistema','—','Derivar conversación','CONV-0102 → bandeja de voluntarios (REGN-014)');
+  L(0.5,'Lucía Romero','Coordinador/a de actividades','Registrar incidencia','INC-0003 · Incidencia en evento');
+  S.users.forEach(u=>{ setPass(u, u.pass); });   // las contraseñas nunca se guardan en texto plano (RQNF-018)
+  return S;
+}
+
+/* ---------------- estado ---------------- */
+let S;
+/* ---------------- persistencia ----------------
+   Los datos se guardan en el navegador (localStorage) después de cada operación,
+   así que no se pierden al cerrar la pestaña o el navegador. Solo se crean los
+   datos de ejemplo la primera vez (o con «Volver a los datos de ejemplo»).
+   El estado de la interfaz (sesión, idioma, pantalla) se guarda aparte. */
+function dataPart(src){ const s=src||S, d={}; Object.keys(s).forEach(k=>{ if(!UI_KEYS.includes(k)) d[k]=s[k]; }); return d; }
+function uiPart(){ const u={}; UI_KEYS.forEach(k=>{ if(S[k]!==undefined) u[k]=S[k]; }); return u; }
+const UI_DEFAULTS={lang:'es', user:null, trace:false, unknownStreak:0, myConv:null, route:{name:'home'}};
+function applyData(d){ const ui=uiPart(); S=Object.assign({}, UI_DEFAULTS, d, ui); if(S.user && !S.users.find(u=>u.id===S.user)) S.user=null; }
+function save(){
+  try{ localStorage.setItem(UI_STORE, JSON.stringify(uiPart())); localStorage.setItem(STORE, JSON.stringify(dataPart())); }
+  catch(e){ toast('No se han podido guardar los datos en este navegador (almacenamiento lleno o desactivado).'); }
+}
+function boot(){
+  const getJ=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
+  const ui=getJ(UI_STORE)||{}; let data=getJ(STORE); if(!(data && data.v===3)) data=dataPart(seed());
+  const keep={}; UI_KEYS.forEach(k=>{ if(ui[k]!==undefined) keep[k]=ui[k]; });
+  S=Object.assign({}, UI_DEFAULTS, data, keep);
+  if(S.user && !S.users.find(u=>u.id===S.user)) S.user=null;
+  save(); render();
+}
+
+/* ---------------- utilidades ---------------- */
+function t(k,...a){ let s=(T[S.lang]&&T[S.lang][k]!=null)?T[S.lang][k]:(T.es[k]!=null?T.es[k]:k); a.forEach((v,i)=>{ s=s.split('{'+i+'}').join(v); }); return s; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function loc(){ return S.lang==='en'?'en-GB':'es-ES'; }
+function fd(iso,time){ const d=new Date(iso.length===10?iso+'T12:00':iso); const o={day:'numeric',month:'short',year:'numeric'}; if(time){o.hour='2-digit';o.minute='2-digit';} return d.toLocaleString(loc(),o); }
+function fdl(iso){ return new Date(iso).toLocaleString(loc(),{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}); }
+function eur(n){ return Number(n).toLocaleString(loc(),{style:'currency',currency:'EUR'}); }
+function nid(p){ S.seq++; return p+S.seq; }
+function me(){ return S.user ? S.users.find(u=>u.id===S.user) : null; }
+function isVol(u){ u=u===undefined?me():u; return !!u && ['coordinador','tesorero','gestor','social'].includes(u.role); }
+function act(i){ return S.acts.find(a=>a.id===i); }
+function tr(code){ return `<span class="tr">${code}</span>`; }
+function toast(msg){ const box=document.getElementById('toast'); while(box.children.length>=3) box.firstChild.remove(); const el=document.createElement('div'); el.className='toast'; el.textContent=msg; box.appendChild(el); setTimeout(()=>el.remove(),2800); }
+const ICON={VIAJE:'🚌',TALLER:'🍳',ACTIVIDAD_DEPORTIVA:'⚽',TOUR:'🏛️',ACTIVIDAD_SOLIDARIA:'🤝',PICNIC:'🧺',FIESTA:'🎉'};
+function notify(userId, es, en){ if(userId) S.notifs.unshift({id:nid('N'), userId, fecha:new Date().toISOString(), texto:{es, en:en||es}, leida:false}); }
+function roleName(r){ return T.es['r_'+r]||'—'; }
+/* RQNF-016 / RQNF-009: registro de quién hace cada operación y cuándo */
+function logOp(op, detalle, who){ const u=who||me(); S.log.unshift({id:nid('L'), fecha:new Date().toISOString(), usuario:u?u.nombre:'Visitante', rol:u?roleName(u.role):'—', op, detalle}); }
+/* RQNF-015: exportación de registros en JSON */
+function downloadJSON(name, data){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000); logOp('Exportar JSON', name); save(); toast('Descargado '+name);
+}
+
+/* ---------------- reglas de negocio ---------------- */
+function estado(a){ // estado real según la fecha (ENUM-001)
+  if(a.estado==='CANCELADA') return 'CANCELADA';
+  const s=new Date(a.fecha).getTime(), e=s+a.duracion*HOUR, now=Date.now();
+  return now<s?'PENDIENTE':now<e?'EN_CURSO':'FINALIZADA';
+}
+function inscritos(a){ return S.insc.filter(i=>i.actId===a.id && i.estado==='CONFIRMADA').length; }
+function libres(a){ return Math.max(a.aforo-inscritos(a),0); }
+function abierta(a){ return estado(a)==='PENDIENTE'; }                                        // REGN-007
+function cardOf(uid){ const l=S.cards.filter(c=>c.userId===uid); return l[l.length-1]; } // la más reciente (las tarjetas se guardan en orden de creación)
+function cardState(c){ if(!c) return null; if(c.estado==='EMITIDA' && new Date(c.caducidad)<new Date()) return 'CADUCADA'; return c.estado; } // REGN-004
+function cardOk(uid){ return cardState(cardOf(uid))==='EMITIDA'; }                             // REGN-015
+function partnerActivo(p){ const n=new Date(); return new Date(p.inicio)<=n && n<=new Date(p.fin); } // REGN-010
+function pagoDe(t,i){ return S.pagos.find(p=>p.ref.t===t && p.ref.id===i); }
+function diasHabiles(desde, hasta){ let n=0; const d=new Date(desde); d.setHours(0,0,0,0); const h=new Date(hasta); h.setHours(0,0,0,0); while(d<h){ d.setDate(d.getDate()+1); const w=d.getDay(); if(w!==0&&w!==6) n++; } return n; }
+function duplicada(f, excludeId){ return S.facturas.find(x=>x.id!==excludeId && x.cif===f.cif && x.num===f.num && x.fecha===f.fecha); } // REGN-013
+function buddyLoad(bid){ return S.users.filter(u=>u.buddyId===bid).length; }                // REGN-012
+function nextFactura(){ return 'ESN-F-2026-'+String(S.seq).padStart(4,'0'); }
+function valName(v){ if(v.userId){ const u=S.users.find(x=>x.id===v.userId); return u?u.nombre:'—'; } return v.nombre; }
+function valsOf(aid){ return S.vals.filter(v=>v.actId===aid); }
+function media(l){ return l.length? l.reduce((s,v)=>s+v.puntuacion,0)/l.length : 0; }
+function comunes(s,b){ return (s.idiomas||[]).filter(x=>(b.idiomas||[]).includes(x)); } // REGN-016
+function insName(i){ if(i.userId){ const u=S.users.find(x=>x.id===i.userId); return u?u.nombre:'—'; } return i.nombre; }
+function insPais(i){ if(i.userId){ const u=S.users.find(x=>x.id===i.userId); return u?u.pais:'—'; } return i.pais; }
+// Revisiones automáticas: plazos de subsanación (REGN-011) y recordatorios 24 h antes de cada actividad (REGCS-005)
+function autoChecks(){
+  const now=Date.now(); let changed=false;
+  S.insc.forEach(i=>{ if(!i.userId || i.estado!=='CONFIRMADA' || i.recordado) return; const a=act(i.actId); if(!a || estado(a)!=='PENDIENTE') return;
+    const h=(new Date(a.fecha).getTime()-now)/HOUR;
+    if(h<=24){ i.recordado=true; changed=true; notify(i.userId, `Recordatorio: «${a.nombre}» empieza el ${fdl(a.fecha)} en ${a.lugar}.`, `Reminder: «${a.nombre}» starts on ${new Date(a.fecha).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} at ${a.lugar}.`); } });
+  S.solicitudes.forEach(s=>{ if(s.estado==='PENDIENTE_DE_SUBSANACIÓN' && diasHabiles(s.subsFecha,new Date())>=SUBS_DAYS){ s.estado='RECHAZADA'; logOp('Rechazo automático', s.nombre+' · plazo de subsanación vencido (REGN-011)', {nombre:'Sistema', role:''}); } });
+  if(changed) save();
+}
+
+/* ---------------- navegación y control de acceso (RQNF-017) ---------------- */
+const VOL=['coordinador','tesorero','gestor','social'];
+const ROLE_ROUTES = { card:['estudiante'], myacts:['estudiante'], checkout:['estudiante'],
+  panel:VOL, upload:VOL, support:VOL, social:['social'], incidents:VOL, log:VOL,
+  buddies:['coordinador'], newact:['coordinador'], treasury:['tesorero'], invoice:['tesorero'], sponsors:['gestor'] };
+const PANEL_ROUTES=['panel','upload','treasury','invoice','sponsors','support','social','incidents','log','buddies','newact'];
+function go(name, p){ S.route=Object.assign({name}, p||{}); save(); render(); window.scrollTo(0,0); }
+
+/* ================================================================
+   CABECERA
+   ================================================================ */
+function header(){
+  const u=me(), r=S.route.name;
+  const unread = u ? S.notifs.filter(n=>n.userId===u.id && !n.leida).length : 0;
+  let links = `<a data-go="catalog" class="${r==='catalog'||r==='activity'?'on':''}">${t('nav_acts')}</a>
+    <a data-go="partners" class="${r==='partners'?'on':''}">${t('nav_partners')}</a>
+    <a data-go="become" class="${r==='become'?'on':''}">${t('nav_become')}</a>`;
+  if(u && u.role==='estudiante') links += `<a data-go="card" class="${r==='card'?'on':''}">${t('nav_card')}</a><a data-go="myacts" class="${r==='myacts'?'on':''}">${t('nav_myacts')}</a>`;
+  if(isVol(u)) links += `<a data-go="panel" class="${PANEL_ROUTES.includes(r)?'on':''}">${t('nav_panel')}</a>`;
+  const right = u
+    ? `${u.role==='estudiante'?`<button class="bell" data-act="notifs" title="${t('nt_t')}">🔔${unread?`<i>${unread}</i>`:''}</button>`:''}
+       <span class="small muted" style="padding:0 4px">${esc(u.nombre.split(' ')[0])}</span><a data-act="logout">${t('nav_logout')}</a>`
+    : `<a class="btn p sm" data-go="login" style="color:#fff">${t('nav_login')}</a>`;
+  document.getElementById('hdr').innerHTML = `
+    <a class="brand" data-go="home"><div class="mark"><span>S</span></div><div class="brand-t">SIGESN<small>ESN Sevilla</small></div></a>
+    <button class="burger" data-act="burger" aria-label="Menú">☰</button>
+    <nav class="main" id="mainnav">${links}
+      ${tr('RQNF-005')}<div class="lang"><button class="${S.lang==='es'?'on':''}" data-act="lang" data-v="es">ES</button><button class="${S.lang==='en'?'on':''}" data-act="lang" data-v="en">EN</button></div>
+      ${right}
+    </nav>`;
+}
+
+/* ================================================================
+   ZONA PÚBLICA
+   ================================================================ */
+function stPill(a){ const e=estado(a); return `<span class="pill ${e==='PENDIENTE'?'green':e==='CANCELADA'?'red':e==='EN_CURSO'?'orange':'grey'}">${t('a_'+e)}</span>`; }
+function actCard(a){
+  const l=libres(a), e=estado(a), full=l===0, occ=inscritos(a);
+  const st = e!=='PENDIENTE' ? stPill(a) : full ? `<span class="pill red">${t('full')}</span>` : `<span class="pill green">${t('spots',l)}</span>`;
+  return `<div class="card act" data-go="activity" data-id="${a.id}">
+    <div class="img t-${a.tipo}">${ICON[a.tipo]}<span class="pill navy">${t(a.tipo)}</span></div>
+    <div class="body"><h3 style="margin:0">${esc(a.nombre)}</h3>
+      <div class="meta">${fd(a.fecha,true)} · <span class="price">${a.precio?eur(a.precio):t('free')}</span></div>
+      <div class="bar ${full?'full':''}"><i style="width:${Math.min(100,occ/a.aforo*100)}%"></i></div>
+      <div>${st}</div></div></div>`;
+}
+function vHome(){
+  const prox=S.acts.filter(abierta).sort((a,b)=>new Date(a.fecha)-new Date(b.fecha)).slice(0,3);
+  return `<section class="hero"><div class="wrap">
+    <h1>${t('hero_t')}</h1><p>${t('hero_s')}</p>
+    <div class="row" style="justify-content:center"><button class="btn p" data-go="catalog">${t('hero_b')}</button><button class="btn o" data-go="partners">${t('hero_b2')}</button></div>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="row between" style="margin-bottom:16px"><h2 style="margin:0">${t('next')}</h2><a data-go="catalog" style="cursor:pointer;font-weight:700">${t('see_all')} →</a></div>
+    <div class="grid g3">${prox.map(actCard).join('')}</div>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card flat"><h3>🎒 ${t('why1_t')}</h3><p class="muted" style="margin:0">${t('why1')}</p></div>
+      <div class="card flat"><h3>💳 ${t('why2_t')}</h3><p class="muted" style="margin:0">${t('why2')}</p></div>
+      <div class="card flat"><h3>💬 ${t('why3_t')}</h3><p class="muted" style="margin:0">${t('why3')} ${tr('REGCS-003')}</p></div>
+    </div>
+  </div></section>`;
+}
+function vCatalog(){
+  const f=S.route.filtro||'ALL';
+  const tipos=['ALL','VIAJE','TALLER','ACTIVIDAD_DEPORTIVA','TOUR','ACTIVIDAD_SOLIDARIA','PICNIC','FIESTA'];
+  const ord={PENDIENTE:0,EN_CURSO:1,FINALIZADA:2,CANCELADA:3};
+  const list=S.acts.filter(a=>f==='ALL'||a.tipo===f).sort((a,b)=>ord[estado(a)]-ord[estado(b)]||new Date(a.fecha)-new Date(b.fecha));
+  return `<section class="section"><div class="wrap">
+    <h2>${t('cat_t')} ${tr('RQG-001')}</h2><p class="muted">${t('cat_s')}</p>
+    <div class="filters">${tipos.map(x=>`<button class="chip ${f===x?'on':''}" data-act="filter" data-v="${x}">${x==='ALL'?t('all'):ICON[x]+' '+t(x)}</button>`).join('')} ${tr('ENUM-002')}</div>
+    <div class="grid g3">${list.map(actCard).join('')||`<div class="empty">—</div>`}</div>
+  </div></section>`;
+}
+function vActivity(){
+  const a=act(S.route.id); if(!a) return vCatalog();
+  const u=me(), l=libres(a), occ=inscritos(a);
+  let box='';
+  const mine = u ? S.insc.find(i=>i.userId===u.id && i.actId===a.id && i.estado!=='CANCELADA') : null;
+  const cs = u && u.role==='estudiante' ? cardState(cardOf(u.id)) : null;
+  if(mine && mine.estado==='CONFIRMADA') box=`<div class="note ok">✅ ${t('m_already')}</div><button class="btn o" data-go="myacts">${t('nav_myacts')}</button>`;
+  else if(!abierta(a)) box=`<div class="note err">⛔ ${t('m_closed')} ${tr('REGN-007')}</div>`;
+  else if(mine) box=`<div class="note warn">⏳ ${t('m_pending')} ${tr('REGN-001')}</div><button class="btn p" data-go="checkout" data-t="insc" data-id="${mine.id}">${t('b_pay')}</button>`;
+  else if(l===0) box=`<div class="note err">🚫 ${t('m_full')} ${tr('REGN-003')}</div>`;
+  else if(!u || u.role!=='estudiante') box=`<div class="note info">🔐 ${t('login_to_enroll')}</div><button class="btn p" data-go="login" data-back="${a.id}">${t('nav_login')}</button>`;
+  else if(cs!=='EMITIDA') box=`<div class="note err">💳 ${cs==='CADUCADA'?t('m_expcard'):t('m_nocard')} ${tr('REGN-015')}</div><button class="btn n" data-go="card">${t('go_card')}</button>`;
+  else box=`<button class="btn p" data-act="enroll" data-id="${a.id}">${a.precio?t('enroll_pay',eur(a.precio)):t('enroll_free')}</button> ${tr('CU-001')} ${a.precio?tr('REGN-001'):tr('REGN-006')}`;
+  return `<section class="section"><div class="wrap" style="max-width:860px">
+    <a data-go="catalog" style="cursor:pointer;font-weight:600">${t('back')}</a>
+    <div class="detail-hero t-${a.tipo}" style="margin-top:14px">${ICON[a.tipo]}</div>
+    <div class="row between"><h1 style="font-size:2rem;margin:0">${esc(a.nombre)}</h1><span class="pill navy">${t(a.tipo)}</span></div>
+    <p class="muted" style="font-size:1.05rem">${esc(a.desc)}</p>
+    <div class="facts">
+      <div><b>${t('f_when')}</b>${fdl(a.fecha)}</div><div><b>${t('f_where')}</b>${esc(a.lugar)}</div>
+      <div><b>${t('f_dur')}</b>${t('hours',a.duracion)}</div><div><b>${t('f_price')}</b><span style="color:var(--cyan);font-weight:700">${a.precio?eur(a.precio):t('free')}</span></div>
+    </div>
+    <div class="small muted" style="margin-bottom:6px">${t('occupancy',occ,a.aforo)} · ${stPill(a)} ${tr('ENUM-001')}</div>
+    <div class="bar ${l===0?'full':''}" style="margin-bottom:18px"><i style="width:${Math.min(100,occ/a.aforo*100)}%"></i></div>
+    <div class="card flat">${box}<p class="small muted" style="margin:12px 0 0">💳 ${t('card_needed_note')}</p></div>
+  </div></section>`;
+}
+function vPartners(){
+  const u=me(); const cs=u&&u.role==='estudiante'?cardState(cardOf(u.id)):null;
+  const list=S.partners.filter(partnerActivo);
+  const note = u && u.role==='estudiante' ? (cs==='EMITIDA'?`<div class="note ok">💳 ${t('p_ok')}</div>`:`<div class="note info">💳 ${t('p_no')} <a data-go="card" style="cursor:pointer;font-weight:700">${t('nav_card')} →</a></div>`) : '';
+  return `<section class="section"><div class="wrap">
+    <h2>${t('p_t')} ${tr('REGN-010')}</h2><p class="muted">${t('p_s')}</p>${note}
+    <div class="grid g3" style="margin-top:14px">${list.map(p=>`<div class="card">
+      <div class="row"><div style="font-size:2rem">${p.icon||'🤝'}</div><div><h3 style="margin:0">${esc(p.nombre)}</h3><span class="pill navy">${t(p.tipo)}</span></div></div>
+      <p class="muted" style="margin:10px 0">${esc(p.desc)}</p>
+      <div class="row between"><span class="pill mag" style="font-size:.9rem">${t('p_disc',p.descuento)}</span><span class="small muted">${t('p_until',fd(p.fin))}</span></div>
+      <div class="small muted" style="margin-top:8px">🎫 ${t('p_show')}</div></div>`).join('')}</div>
+    <div class="card flat center" style="margin-top:26px"><h3>${t('p_cta')}</h3><button class="btn n" data-go="become">${t('nav_become')} →</button></div>
+  </div></section>`;
+}
+function errBox(list){ return list&&list.length?`<div class="note err">⚠️ <div><b>${t('e_title')}</b><br>${list.map(esc).join('<br>')}</div></div>`:''; }
+function vBecome(){
+  if(S.route.done) return `<section class="section"><div class="wrap" style="max-width:640px"><div class="card center">
+    <div style="font-size:3rem">📨</div><h2>${t('fm_ok_t')}</h2><p class="muted">${t('fm_ok',esc(S.route.done.n),S.route.done.ref)}</p>
+    <button class="btn o" data-go="home">${t('back')}</button></div></div></section>`;
+  const v=S.route.v||{}, bad=S.route.bad||[];
+  const c=k=>bad.includes(k)?'bad':'';
+  return `<section class="section"><div class="wrap" style="max-width:760px">
+    <h2>${t('fm_t')} ${tr('REGCS-002')} ${tr('RQF-001')} ${tr('CU-006')}</h2><p class="muted">${t('fm_s')}</p>
+    <form class="card" data-form="become" novalidate>
+      ${errBox(S.route.errs)} ${S.route.errs?tr('RQNF-006'):''}
+      <div class="grid g2" style="gap:0 16px">
+        <div><label class="f">${t('fm_name')}</label><input class="inp ${c('nombre')}" name="nombre" value="${esc(v.nombre||'')}"></div>
+        <div><label class="f">${t('fm_type')} ${tr('ENUM-008')}</label><select class="inp" name="tipo">${['EMPRESA','INSTITUCIÓN','UNIVERSIDAD'].map(x=>`<option value="${x}" ${v.tipo===x?'selected':''}>${t(x)}</option>`).join('')}</select></div>
+        <div><label class="f">${t('fm_cif')}</label><input class="inp ${c('cif')}" name="cif" value="${esc(v.cif||'')}" placeholder="B41234567"></div>
+        <div><label class="f">${t('fm_disc')}</label><input class="inp ${c('descuento')}" name="descuento" type="number" min="1" max="100" value="${esc(v.descuento||'')}"></div>
+        <div><label class="f">${t('fm_phone')}</label><input class="inp ${c('tel')}" name="tel" value="${esc(v.tel||'')}"></div>
+        <div><label class="f">${t('fm_email')}</label><input class="inp ${c('email')}" name="email" type="email" value="${esc(v.email||'')}"></div>
+      </div>
+      <label class="f">${t('fm_desc')}</label><textarea class="inp" name="desc">${esc(v.desc||'')}</textarea>
+      <label class="f">${t('fm_file')}</label>
+      <label class="drop ${c('dosier')}" data-drop="dosier"><input type="file" name="dosier" accept="application/pdf,.pdf"><div style="font-size:1.8rem">📄</div><div class="fname">${v.dosier?'<b>'+esc(v.dosier)+'</b>':t('fm_drop')}</div></label>
+      <label class="check"><input type="checkbox" name="rgpd" ${v.rgpd?'checked':''}> <span>${t('fm_rgpd')} ${tr('RQNF-019')}</span></label>
+      <div style="margin-top:18px"><button class="btn p" type="submit">${t('fm_send')}</button></div>
+    </form></div></section>`;
+}
+function vLogin(){
+  const tab=S.route.tab||'login', v=S.route.v||{}, bad=S.route.bad||[], c=k=>bad.includes(k)?'bad':'';
+  const demo=S.users.filter(u=>['u1','u2','v1','v2','v3','v4'].includes(u.id));
+  const LANGS=['Español','Inglés','Francés','Alemán','Italiano','Portugués','Polaco','Otro'];
+  return `<section class="section"><div class="wrap" style="max-width:1000px"><div class="grid g2">
+    <div class="card">
+      <div class="row" style="margin-bottom:10px"><button class="chip ${tab==='login'?'on':''}" data-act="ltab" data-v="login">${t('lg_t')}</button><button class="chip ${tab==='reg'?'on':''}" data-act="ltab" data-v="reg">${t('lg_reg')}</button></div>
+      ${S.route.msg?`<div class="note warn">🔐 ${S.route.msg} ${tr('RQNF-017')}</div>`:''}
+      ${errBox(S.route.errs)}
+      ${tab==='login'?`<form data-form="login" novalidate>
+        <label class="f">${t('lg_mail')}</label><input class="inp" name="email" value="${esc(v.email||'anna@demo.es')}" autocomplete="username">
+        <label class="f">${t('lg_pass')}</label><input class="inp" name="pass" type="password" value="demo1234" autocomplete="current-password">
+        <div style="margin-top:16px"><button class="btn p" type="submit">${t('lg_btn')}</button></div></form>`
+      :`<form data-form="register" novalidate>
+        <label class="f">${t('rg_name')}</label><input class="inp ${c('nombre')}" name="nombre" value="${esc(v.nombre||'')}">
+        <div class="grid g2" style="gap:0 12px">
+          <div><label class="f">${t('lg_mail')} *</label><input class="inp ${c('email')}" name="email" type="email" value="${esc(v.email||'')}"></div>
+          <div><label class="f">${t('rg_phone')}</label><input class="inp ${c('telefono')}" name="telefono" value="${esc(v.telefono||'')}"></div>
+          <div><label class="f">${t('rg_age')}</label><input class="inp ${c('edad')}" name="edad" type="number" min="16" max="99" value="${esc(v.edad||'')}"></div>
+          <div><label class="f">${t('rg_doc')}</label><input class="inp ${c('documento')}" name="documento" value="${esc(v.documento||'')}"></div>
+          <div><label class="f">${t('rg_country')}</label><input class="inp ${c('pais')}" name="pais" value="${esc(v.pais||'')}"></div>
+          <div><label class="f">${t('rg_months')}</label><input class="inp" name="duracion" type="number" min="1" max="12" value="${esc(v.duracion||5)}"></div>
+        </div>
+        <label class="f">${t('rg_prog')}</label><select class="inp" name="programa">${['Erasmus+','Erasmus Mundus','Convenio bilateral','Free mover'].map(x=>`<option ${v.programa===x?'selected':''}>${x}</option>`).join('')}</select>
+        <label class="f">${t('rg_langs')}</label><div class="langs ${c('idiomas')}">${LANGS.map(x=>`<label class="row small" style="gap:5px"><input type="checkbox" name="idiomas" value="${x}" ${(v.idiomas||[]).includes(x)?'checked':''}> ${x}</label>`).join('')}</div>
+        <label class="f">${t('lg_pass')} *</label><input class="inp ${c('pass')}" name="pass" type="password" autocomplete="new-password"><div class="small muted">🔒 ${t('rg_pass_hint')} ${tr('RQNF-018')}</div>
+        <label class="check"><input type="checkbox" name="rgpd" ${v.rgpd?'checked':''}> <span>${t('fm_rgpd')} ${tr('RQNF-019')}</span></label>
+        <div style="margin-top:16px"><button class="btn p" type="submit">${t('rg_btn')}</button></div> ${tr('RQI-001')}</form>`}
+    </div>
+    <div class="card flat"><h3>${t('lg_demo')}</h3><p class="muted small">${t('lg_demo_s')}</p>
+      ${demo.map(u=>`<div class="li" data-act="loginas" data-id="${u.id}"><b>${esc(u.nombre)}</b><div class="small muted">${t('r_'+u.role)}${u.role==='estudiante'?' · ESNCard: '+(cardState(cardOf(u.id))?t('c_'+cardState(cardOf(u.id))):'—'):''}</div></div>`).join('')}
+    </div></div></div></section>`;
+}
+
+/* ================================================================
+   ÁREA PRIVADA DEL ESTUDIANTE
+   ================================================================ */
+function vCard(){
+  const u=me(), c=cardOf(u.id), cs=cardState(c);
+  const steps=['SOLICITADA','PAGADA','EMITIDA'], idx=c?steps.indexOf(c.estado):-1;
+  const bd=S.buddies.find(b=>b.id===u.buddyId);
+  let main;
+  if(!c) main=`<div class="note info">💳 ${t('c_none')}</div><button class="btn p" data-act="reqcard">${t('c_req',eur(ESNCARD_PRICE))}</button>`;
+  else {
+    const visual = `<div class="esncard"><div class="row between"><b style="font-family:Montserrat">ESNCard</b><span class="pill" style="background:rgba(255,255,255,.2);color:#fff">${t('c_'+cs)}</span></div>
+      <div class="num">${c.numero||'•••• •••• ••••'}</div><div>${esc(u.nombre)}</div>
+      <div class="row small" style="margin-top:10px;opacity:.85"><span>${t('c_iss')}: ${c.expedicion?fd(c.expedicion):'—'}</span><span>${t('c_exp')}: ${c.caducidad?fd(c.caducidad):'—'}</span></div></div>`;
+    let action='';
+    if(c.estado==='SOLICITADA') action=`<button class="btn p" data-go="checkout" data-t="card" data-id="${c.id}" style="margin-top:14px">${t('c_pay')}</button>`;
+    if(c.estado==='PAGADA') action=`<div class="note warn">🏢 ${t('c_wait')} ${tr('REGN-005')}</div>`;
+    if(cs==='EMITIDA') action=`<div class="note ok">✅ ${t('c_valid')} ${tr('REGN-004')}</div>`;
+    if(cs==='CADUCADA') action=`<div class="note err">⌛ ${t('c_expired')} ${tr('REGN-004')}</div><button class="btn p" data-act="reqcard">${t('c_renew',eur(ESNCARD_PRICE))}</button>`;
+    main = visual + `<div class="steps">${steps.map((s,i)=>`<div class="step ${i<=idx?'done':''}"><i>${i<=idx?'✓':i+1}</i>${t('c_'+s)}</div>`).join('')}</div>${tr('ENUM-004')}` + action;
+  }
+  return `<section class="section"><div class="wrap"><div class="grid gL">
+    <div class="card"><h2>${t('c_t')} ${tr('CU-002')} ${tr('ENT-007')}</h2><p class="muted">${t('c_s')}</p>${main}</div>
+    <div>
+    <div class="card flat"><h3>${t('me_t')} ${tr('ENT-002')}</h3>
+      <p><b>${esc(u.nombre)}</b><br><span class="muted">${esc(u.email)}</span></p>
+      <table class="t">
+      <tr><td class="muted">${t('me_phone')}</td><td>${esc(u.telefono||'—')}</td></tr>
+      <tr><td class="muted">${t('me_age')}</td><td>${u.edad?t('me_years',u.edad):'—'}</td></tr>
+      <tr><td class="muted">${t('me_doc')}</td><td>${esc(u.documento||'—')}</td></tr>
+      <tr><td class="muted">${t('me_country')}</td><td>${esc(u.pais||'—')}</td></tr>
+      <tr><td class="muted">${t('me_prog')}</td><td>${esc(u.programa||'—')}</td></tr>
+      <tr><td class="muted">${t('f_dur')}</td><td>${t('me_dur',u.duracion||'—')}</td></tr>
+      <tr><td class="muted">${t('me_lang')}</td><td>${esc((u.idiomas||[]).join(', ')||'—')}</td></tr></table></div>
+    <div class="card flat" style="margin-top:16px"><h3>🤝 ${t('me_buddy')} ${tr('REGN-012')}</h3>
+      ${bd?`<p style="margin:0"><b>${esc(bd.nombre)}</b><br><span class="small muted">${esc(bd.idiomas.join(', '))}</span></p>`:`<p class="muted small" style="margin:0">${t('me_nobuddy')}</p>`}</div>
+    </div>
+  </div></div></section>`;
+}
+function vMyActs(){
+  const u=me(); const list=S.insc.filter(i=>i.userId===u.id).sort((a,b)=>new Date(act(b.actId).fecha)-new Date(act(a.actId).fecha));
+  const rows=list.map(i=>{ const a=act(i.actId), p=pagoDe('insc',i.id), v=S.vals.find(x=>x.userId===u.id&&x.actId===a.id), e=estado(a);
+    const ic={LISTA_DE_ESPERA:'orange',CONFIRMADA:'green',CANCELADA:'red'}[i.estado];
+    let btns='';
+    if(i.estado==='LISTA_DE_ESPERA' && abierta(a)) btns+=`<button class="btn p sm" data-go="checkout" data-t="insc" data-id="${i.id}">${t('b_pay')}</button> `;
+    if(i.estado!=='CANCELADA' && abierta(a)) btns+=`<button class="btn o sm" data-act="cancelinsc" data-id="${i.id}">${t('b_cancel')}</button>`;
+    if(v) btns+=`<span title="${esc(v.comentario)}" style="color:#F5B301">${'★'.repeat(v.puntuacion)}<span style="color:#D3D6E2">${'★'.repeat(5-v.puntuacion)}</span></span>`;
+    else if(i.estado==='CONFIRMADA' && e==='FINALIZADA' && i.asistencia) btns+=`<button class="btn n sm" data-act="rate" data-id="${a.id}">⭐ ${t('b_rate')}</button> ${tr('REGN-009')}`;
+    return `<tr><td><div class="row" style="flex-wrap:nowrap"><span style="font-size:1.6rem">${ICON[a.tipo]}</span><div><b>${esc(a.nombre)}</b><div class="small muted">${fd(a.fecha,true)} · ${t('a_'+e)}</div></div></div></td>
+      <td><span class="pill ${ic}">${t('i_'+i.estado)}</span>${i.asistencia?`<div class="small muted">✓ ${t('attended')}</div>`:''}</td>
+      <td>${a.precio?eur(a.precio):t('free')}${p?`<div><span class="pill ${p.estado==='COMPLETADO'?'green':p.estado==='REEMBOLSADO'?'cyan':p.estado==='RECHAZADO'?'red':'orange'}">${t('pay_'+p.estado)}</span></div>`:''}</td>
+      <td style="text-align:right;white-space:nowrap">${btns}</td></tr>`; }).join('');
+  return `<section class="section"><div class="wrap">
+    <h2>${t('ma_t')} ${tr('ENT-005')} ${tr('ENT-006')}</h2><p class="muted">${t('ma_s')}</p>
+    <div class="card scroll-x">${rows?`<table class="t"><thead><tr><th>${t('nav_acts')}</th><th>${t('th_state')} ${tr('ENUM-003')}</th><th>${t('th_pay')} ${tr('ENUM-005')}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">${t('ma_none')}<br><br><button class="btn p" data-go="catalog">${t('hero_b')}</button></div>`}</div>
+  </div></section>`;
+}
+/* Pasarela de pago externa (RQIS-001, CU-003) */
+function vCheckout(){
+  const r=S.route; let concepto, importe, back;
+  if(r.t==='insc'){ const i=S.insc.find(x=>x.id===r.id); if(!i) return vMyActs(); const a=act(i.actId); concepto=a.nombre; importe=a.precio; back='myacts';
+    if(!r.result && i.estado!=='LISTA_DE_ESPERA') return vMyActs(); }
+  else { const c=S.cards.find(x=>x.id===r.id); if(!c) return vCard(); concepto=t('esncard_concept'); importe=ESNCARD_PRICE; back='card';
+    if(!r.result && c.estado!=='SOLICITADA') return vCard(); }
+  const head=`<div class="gw-head">🛡️ ${t('co_brand')} · <span style="font-weight:500">${t('co_ext')}</span><small>${t('co_secure')}</small></div>`;
+  if(r.result){ const R=r.result;
+    const title=R.ok?t('co_ok_t'):R.full?t('co_full_t'):t('co_fail_t');
+    const txt=R.ok?t('co_ok',eur(importe),R.factura)+' '+tr('ASO-008'):R.full?t('co_full')+' '+tr('REGN-003'):(r.t==='card'?t('co_fail_card'):t('co_fail_s'));
+    return `<section class="section"><div class="wrap"><div class="gateway">${head}<div class="gw-body center">
+     <div style="font-size:3rem">${R.ok?'✅':'❌'}</div><h2>${title}</h2><p class="muted">${txt}</p>
+     <button class="btn p" data-go="${back}">${back==='card'?t('co_go_card'):t('co_go_acts')}</button></div></div></div></section>`; }
+  const m=r.metodo||'TARJETA_CRÉDITO', ref='ESN-'+String(r.id).toUpperCase(), v=r.v||{}, bad=r.bad||[], c=k=>bad.includes(k)?'bad':'';
+  const fields={ 'TARJETA_CRÉDITO':`<label class="f">${t('co_cardn')}</label><input class="inp ${c('num')}" name="num" inputmode="numeric" value="${esc(v.num||'4000 1234 5678 9010')}">
+      <div class="grid g2" style="gap:0 12px"><div><label class="f">${t('co_exp')}</label><input class="inp ${c('exp')}" name="exp" value="${esc(v.exp||'12/28')}"></div><div><label class="f">${t('co_cvv')}</label><input class="inp ${c('cvv')}" name="cvv" inputmode="numeric" value="${esc(v.cvv||'123')}"></div></div>`,
+    'BIZUM':`<label class="f">${t('co_phone')}</label><input class="inp ${c('tel')}" name="tel" inputmode="tel" value="${esc(v.tel||'600 000 000')}">`,
+    'TRANSFERENCIA':`<div class="note info">🏦 ${t('co_iban',ref)}</div><p class="small muted">ℹ️ ${t('co_proto')}</p>`, 'EFECTIVO_EN_OFICINA':`<div class="note info">🏢 ${t('co_cash',ref)}</div><p class="small muted">ℹ️ ${t('co_proto')}</p>` }[m];
+  return `<section class="section"><div class="wrap"><div class="gateway">
+    <a data-go="${back}" style="cursor:pointer;font-weight:600;display:inline-block;margin-bottom:10px">${t('co_back')}</a> ${tr('CU-003')} ${tr('RQIS-001')}
+    ${head}<form class="gw-body" data-form="pay" novalidate>
+      <table class="t"><tr><td class="muted">${t('co_merchant')}</td><td><b>ESN Sevilla</b></td></tr><tr><td class="muted">${t('co_concept')}</td><td><b>${esc(concepto)}</b></td></tr><tr><td class="muted">${t('co_amount')}</td><td><b style="font-size:1.2rem">${eur(importe)}</b></td></tr></table>
+      <label class="f">${t('co_method')} ${tr('ENUM-006')}</label>
+      <div class="filters" style="margin-bottom:6px">${['TARJETA_CRÉDITO','BIZUM','TRANSFERENCIA','EFECTIVO_EN_OFICINA'].map(x=>`<button type="button" class="chip ${m===x?'on':''}" data-act="method" data-v="${x}">${t(x)}</button>`).join('')}</div>
+      ${errBox(r.errs)}
+      ${fields}
+      <div class="row" style="margin-top:14px"><button class="btn p" type="submit" name="ok" value="1">${t('co_pay',eur(importe))}</button><button class="btn o sm" type="submit" name="ok" value="0">${t('co_fail')}</button></div>
+      ${tr('RQNF-003')} ${tr('ENT-008')}
+    </form></div></div></section>`;
+}
+
+/* ================================================================
+   PANEL DE GESTIÓN INTERNA (voluntarios, según su rol)
+   ================================================================ */
+function side(){
+  const u=me(), r=S.route.name;
+  const pend=S.facturas.filter(f=>f.estado==='PENDIENTE').length, sol=S.solicitudes.filter(s=>s.estado==='ENVIADA').length,
+        conv=S.convs.filter(c=>c.estado==='DERIVADA').length, inc=S.incidencias.filter(i=>i.estado==='ABIERTA').length;
+  const items=[['panel','🏠','Panel principal'],
+    ...(u.role==='coordinador'?[['buddies','🤝','Buddy system']]:[]),
+    ['upload','📤','Subir factura PDF'],
+    ...(u.role==='tesorero'?[['treasury','🧾','Gestión de tesorería',pend]]:[]),
+    ...(u.role==='gestor'?[['sponsors','💼','Gestión de patrocinios',sol]]:[]),
+    ...(u.role==='social'?[['social','📊','Redes sociales',S.social.posts.filter(p=>new Date(p.fecha)>new Date()).length]]:[]),
+    ['support','💬','Bandeja de soporte',conv],['incidents','🚨','Incidencias',inc],['log','📜','Registro de operaciones']];
+  return `<aside class="side"><div class="who"><b>${esc(u.nombre)}</b><span class="small" style="color:#B8BAE0">${t('r_'+u.role)}</span></div><nav>
+    ${items.map(([k,i,l,c])=>`<a data-go="${k}" class="${r===k||(k==='treasury'&&r==='invoice')||(k==='panel'&&r==='newact')?'on':''}">${i} ${l}${c?`<span class="cnt">${c}</span>`:''}</a>`).join('')}</nav></aside>`;
+}
+function panelWrap(inner){ return `<div class="panel">${side()}<div class="pmain">${inner}</div></div>`; }
+
+function vPanel(){
+  const u=me();
+  const abiertas=S.acts.filter(abierta);
+  const k=[[abiertas.length,'Actividades abiertas'],[abiertas.reduce((s,a)=>s+inscritos(a),0),'Plazas ocupadas'],[S.facturas.filter(f=>f.estado==='PENDIENTE').length,'Facturas por validar'],[S.convs.filter(c=>c.estado==='DERIVADA').length,'Conversaciones por responder']];
+  const pagadas=S.cards.filter(c=>c.estado==='PAGADA');
+  const acts=S.acts.slice().sort((a,b)=>new Date(a.fecha)-new Date(b.fecha));
+  return panelWrap(`<h2>Hola, ${esc(u.nombre.split(' ')[0])} 👋</h2><p class="muted">Vista adaptada a tu rol: <b>${t('r_'+u.role)}</b> ${tr('RQNF-017')} ${tr('RQF-007')}</p>
+    <div class="grid g4">${k.map(([n,l])=>`<div class="card kpi"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="grid gR" style="margin-top:18px">
+      <div class="card"><h3>💳 ESNCards pendientes de emisión ${tr('REGN-005')}</h3>
+        ${pagadas.length?pagadas.map(c=>{const s=S.users.find(x=>x.id===c.userId);return `<div class="row between li" style="cursor:default"><div><b>${esc(s.nombre)}</b><div class="small muted">Pagada el ${fd(c.fechaPago)}</div></div><button class="btn g sm" data-act="emit" data-id="${c.id}">Emitir</button></div>`;}).join(''):'<div class="empty small">No hay ESNCards pagadas pendientes de emitir.</div>'}
+        <p class="small muted">Solo se pueden emitir las tarjetas ya pagadas. Al emitirla se le asigna el número y una caducidad de 12 meses. ${tr('REGN-004')}</p></div>
+      <div class="card scroll-x"><div class="toolbar"><h3 style="margin:0">📅 Actividades ${tr('ENT-004')}</h3>${u.role==='coordinador'?`<button class="btn p sm" data-go="newact">+ Nueva actividad</button>`:''}</div><table class="t"><thead><tr><th>Actividad</th><th>Fecha</th><th>Inscritos</th><th>Estado</th><th>Valoración</th><th></th></tr></thead><tbody>
+        ${acts.map(a=>`<tr><td>${ICON[a.tipo]} ${esc(a.nombre)}</td><td class="small">${fd(a.fecha)}</td><td>${inscritos(a)}/${a.aforo}</td><td>${stPill(a)}</td>
+        <td style="white-space:nowrap">${valsOf(a.id).length?`<span style="color:#F5B301">★</span> <b>${media(valsOf(a.id)).toLocaleString('es-ES',{maximumFractionDigits:1})}</b> <span class="small muted">(${valsOf(a.id).length})</span>`:'<span class="small muted">—</span>'}</td>
+        <td style="white-space:nowrap"><button class="btn o sm" data-act="roster" data-id="${a.id}">Inscritos</button> ${u.role==='coordinador'&&estado(a)==='FINALIZADA'?`<button class="btn o sm" data-act="ratings" data-id="${a.id}">Valoraciones</button> `:''}${abierta(a)&&u.role==='coordinador'?`<button class="btn o sm" data-act="cancelact" data-id="${a.id}">Cancelar</button>`:''}</td></tr>`).join('')}</tbody></table>
+        ${u.role==='coordinador'?`<p class="small muted">Si cancelas una actividad, el sistema reembolsa automáticamente a todos los inscritos que hayan pagado. ${tr('REGN-008')}</p>`:''}</div>
+    </div>`);
+}
+function rosterModal(aid){
+  const a=act(aid), u=me(), e=estado(a), canMark=u.role==='coordinador' && (e==='EN_CURSO'||e==='FINALIZADA');
+  const list=S.insc.filter(i=>i.actId===aid).sort((x,y)=>insName(x).localeCompare(insName(y)));
+  modal(`<div class="toolbar"><h3 style="margin:0">Inscritos · ${esc(a.nombre)} ${tr('RQF-004')} ${tr('RQF-005')}</h3><button class="btn n sm" data-act="exproster" data-id="${aid}">⬇ Exportar JSON</button></div>
+    <p class="small muted" style="margin-top:0">${inscritos(a)} confirmados de ${a.aforo} plazas · ${t('a_'+e)} ${tr('RQNF-015')}
+    ${canMark?'<br>Marca la asistencia de cada estudiante: es necesaria para que puedan valorar la actividad. '+tr('REGN-009'):e==='PENDIENTE'?'<br>La asistencia se podrá registrar cuando empiece la actividad.':''}</p>
+    <div class="scroll-x"><table class="t"><thead><tr><th>Estudiante</th><th>País</th><th>Inscripción</th><th>Estado</th><th>Asistencia</th></tr></thead><tbody>
+    ${list.map(i=>`<tr><td>${esc(insName(i))}</td><td class="small">${esc(insPais(i))}</td><td class="small">${fd(i.fecha)}</td><td><span class="pill ${i.estado==='CONFIRMADA'?'green':i.estado==='CANCELADA'?'red':'orange'}">${t('i_'+i.estado)}</span></td>
+      <td>${i.estado==='CONFIRMADA'?`<input type="checkbox" data-act="att" data-id="${i.id}" ${i.asistencia?'checked':''} ${canMark?'':'disabled'}>`:'—'}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Sin inscripciones.</td></tr>'}
+    </tbody></table></div><div style="margin-top:12px"><button class="btn o" data-act="mclose">Cerrar</button></div>`, true);
+}
+
+function ratingsModal(aid){
+  const a=act(aid), l=valsOf(aid).slice().sort((x,y)=>y.puntuacion-x.puntuacion), m=media(l);
+  const asis=S.insc.filter(i=>i.actId===aid&&i.asistencia).length;
+  const dist=[5,4,3,2,1].map(n=>[n,l.filter(v=>v.puntuacion===n).length]);
+  modal(`<h3 style="margin-bottom:4px">Valoraciones · ${esc(a.nombre)} ${tr('RQF-006')} ${tr('ENT-006')} ${tr('RQI-007')}</h3>
+    <p class="small muted" style="margin-top:0">${fd(a.fecha)} · ${l.length} valoraciones de ${asis} asistentes. Solo pueden valorar los estudiantes con asistencia registrada, una vez por actividad. ${tr('REGN-009')}</p>
+    ${l.length?`<div class="row" style="gap:26px;align-items:center;margin:10px 0 16px">
+      <div class="center"><div style="font:800 2.6rem Montserrat,sans-serif;color:var(--navy);line-height:1">${m.toLocaleString('es-ES',{maximumFractionDigits:1})}</div><div style="color:#F5B301;font-size:1.2rem">${'★'.repeat(Math.round(m))}<span style="color:#D3D6E2">${'★'.repeat(5-Math.round(m))}</span></div><div class="small muted">media</div></div>
+      <div style="flex:1;min-width:200px">${dist.map(([n,c])=>`<div class="row small" style="gap:8px;flex-wrap:nowrap;margin:3px 0"><span style="width:26px">${n}★</span><div class="bar" style="flex:1"><i style="width:${l.length?c/l.length*100:0}%;background:#F5B301"></i></div><span style="width:20px;text-align:right">${c}</span></div>`).join('')}</div></div>
+      ${l.map(v=>`<div class="li" style="cursor:default"><div class="row between"><b>${esc(valName(v))}</b><span style="color:#F5B301">${'★'.repeat(v.puntuacion)}<span style="color:#D3D6E2">${'★'.repeat(5-v.puntuacion)}</span></span></div>${v.comentario?`<div class="small" style="margin-top:4px">${esc(v.comentario)}</div>`:'<div class="small muted" style="margin-top:4px">Sin comentario.</div>'}</div>`).join('')}`
+    :`<div class="empty">Esta actividad todavía no tiene valoraciones.</div>`}
+    <div style="margin-top:12px"><button class="btn o" data-act="mclose">Cerrar</button></div>`, true);
+}
+
+/* ---------- Nueva actividad (coordinador) ---------- */
+function vNewAct(){
+  const v=S.route.v||{}, bad=S.route.bad||[], c=k=>bad.includes(k)?'bad':'';
+  const minLocal=new Date(Date.now()-new Date().getTimezoneOffset()*60000+60*60000).toISOString().slice(0,16);
+  return panelWrap(`<a data-go="panel" style="cursor:pointer;font-weight:600">← Volver al panel</a>
+    <h2 style="margin-top:10px">➕ Nueva actividad ${tr('CU-009')} ${tr('RQG-001')} ${tr('ENT-004')} ${tr('RQI-002')}</h2>
+    <p class="muted">La actividad se publicará en el catálogo con el estado «pendiente» y quedará abierta a inscripciones hasta su fecha de inicio.</p>
+    <form class="card" data-form="newact" novalidate style="max-width:820px">
+      ${errBox(S.route.errs)} ${S.route.errs?tr('RQNF-006'):''}
+      <div class="grid g2" style="gap:0 16px">
+        <div><label class="f">Nombre *</label><input class="inp ${c('nombre')}" name="nombre" value="${esc(v.nombre||'')}" placeholder="Ej.: Visita a Itálica"></div>
+        <div><label class="f">Tipo * ${tr('ENUM-002')}</label><select class="inp" name="tipo">${['VIAJE','TALLER','ACTIVIDAD_DEPORTIVA','TOUR','ACTIVIDAD_SOLIDARIA','PICNIC','FIESTA'].map(x=>`<option value="${x}" ${v.tipo===x?'selected':''}>${ICON[x]} ${T.es[x]}</option>`).join('')}</select></div>
+        <div><label class="f">Fecha y hora de inicio *</label><input class="inp ${c('fecha')}" type="datetime-local" name="fecha" min="${minLocal}" value="${esc(v.fecha||'')}"></div>
+        <div><label class="f">Lugar *</label><input class="inp ${c('lugar')}" name="lugar" value="${esc(v.lugar||'')}" placeholder="Punto de encuentro"></div>
+        <div><label class="f">Duración (horas) *</label><input class="inp ${c('duracion')}" type="number" min="1" max="72" name="duracion" value="${esc(v.duracion||'')}"></div>
+        <div><label class="f">Precio (€) * <span class="small muted">— 0 si es gratuita</span></label><input class="inp ${c('precio')}" type="number" min="0" step="0.5" name="precio" value="${esc(v.precio??'')}"></div>
+        <div><label class="f">Aforo (plazas) * ${tr('REGN-003')}</label><input class="inp ${c('aforo')}" type="number" min="1" max="500" name="aforo" value="${esc(v.aforo||'')}"></div>
+      </div>
+      <label class="f">Descripción</label><textarea class="inp" name="desc" placeholder="Qué incluye, qué hay que llevar…">${esc(v.desc||'')}</textarea>
+      <div class="row" style="margin-top:16px"><button class="btn p" type="submit">Publicar actividad</button><button class="btn o" type="button" data-go="panel">Cancelar</button></div>
+    </form>`);
+}
+
+const IDIOMAS=['Español','Inglés','Francés','Alemán','Italiano','Portugués','Polaco','Neerlandés','Sueco','Árabe','Chino','Japonés'];
+function dniOk(doc){ // prototipo: solo se comprueba el formato del DNI (8 cifras + letra) o NIE (X/Y/Z + 7 cifras + letra), no la letra de control
+  const d=String(doc||'').toUpperCase().replace(/[\s-]/g,'');
+  return {ok:/^(\d{8}|[XYZ]\d{7})[A-Z]$/.test(d), limpio:d};
+}
+function nuevoBuddyForm(){
+  const v=(S.route.nb&&S.route.nb.v)||{}, bad=(S.route.nb&&S.route.nb.bad)||[], errs=S.route.nb&&S.route.nb.errs, c=k=>bad.includes(k)?'bad':'';
+  return `<form class="card" data-form="newbuddy" novalidate><h3>➕ Nuevo buddy ${tr('ENT-018')} ${tr('RQI-001')}</h3>
+    <p class="small muted" style="margin-top:0">Da de alta a un voluntario como buddy para poder asignarle estudiantes.</p>
+    ${errBox(errs)}
+    <label class="f">Nombre y apellidos *</label><input class="inp ${c('nombre')}" name="nombre" value="${esc(v.nombre||'')}">
+    <div class="grid g2" style="gap:0 12px">
+      <div><label class="f">Correo electrónico *</label><input class="inp ${c('email')}" name="email" type="email" value="${esc(v.email||'')}"></div>
+      <div><label class="f">Teléfono *</label><input class="inp ${c('telefono')}" name="telefono" value="${esc(v.telefono||'')}"></div>
+      <div><label class="f">Edad *</label><input class="inp ${c('edad')}" name="edad" type="number" min="18" max="99" value="${esc(v.edad||'')}"></div>
+      <div><label class="f">DNI o NIE *</label><input class="inp ${c('documento')}" name="documento" value="${esc(v.documento||'')}" placeholder="12345678A"></div>
+    </div>
+    <label class="f">Idiomas que habla * ${tr('REGN-016')}</label><div class="langs ${c('idiomas')}">${IDIOMAS.map(x=>`<label class="row small" style="gap:5px"><input type="checkbox" name="idiomas" value="${x}" ${(v.idiomas||[]).includes(x)?'checked':''}> ${x}</label>`).join('')}</div>
+    <button class="btn n" type="submit" style="margin-top:14px">Dar de alta como buddy</button></form>`;
+}
+function vBuddies(){
+  const st=S.route.st||{};
+  const students=S.users.filter(u=>u.role==='estudiante');
+  const sinBuddy=students.filter(u=>!u.buddyId);
+  return panelWrap(`<h2>🤝 Buddy system ${tr('CU-011')} ${tr('REGN-012')} ${tr('ENT-018')} ${tr('ASO-001')}</h2>
+    <p class="muted">Cada buddy puede acompañar como máximo a <b>${MAX_BUDDY} estudiantes</b> internacionales.</p>
+    <div class="grid gR">
+      <div style="display:grid;gap:18px;align-content:start">
+      <form class="card" data-form="buddy" novalidate><h3>Asignar buddy</h3>
+        ${st.err?`<div class="note err">⚠️ ${esc(st.err)}</div>`:''}
+        <label class="f">Estudiante sin buddy</label><select class="inp" name="est" data-act="budest"><option value="">— Elige un estudiante —</option>${sinBuddy.map(s=>`<option value="${s.id}" ${st.est===s.id?'selected':''}>${esc(s.nombre)} · ${esc(s.pais)} · ${esc(s.idiomas.join(', '))}</option>`).join('')}</select>
+        <label class="f">Buddy</label><select class="inp" name="bud"><option value="">— Elige un buddy —</option>${S.buddies.map(b=>{const n=buddyLoad(b.id), es=S.users.find(x=>x.id===st.est), cm=es?comunes(es,b):null;
+          return `<option value="${b.id}" ${st.bud===b.id?'selected':''}>${esc(b.nombre)} · ${n}/${MAX_BUDDY}${n>=MAX_BUDDY?' (completo)':''}${cm?(cm.length?' · en común: '+cm.join(', '):' · sin idioma en común'):''}</option>`;}).join('')}</select>
+        <p class="small muted">El buddy y el estudiante deben hablar al menos un idioma en común. ${tr('REGN-016')}</p>
+        <button class="btn p" type="submit">Asignar</button></form>
+      ${nuevoBuddyForm()}
+      </div>
+      <div class="card"><h3>Buddies y estudiantes asignados (${S.buddies.length})</h3>
+        ${S.buddies.map(b=>{const n=buddyLoad(b.id);return `<div class="li" style="cursor:default"><div class="row between"><div><b>${esc(b.nombre)}</b><div class="small muted">${esc(b.idiomas.join(', '))}</div></div>
+          <div class="row" style="gap:8px"><span class="cap">${[0,1,2].map(k=>`<i class="${k<n?'on':''}"></i>`).join('')}</span><span class="small"><b>${n}/${MAX_BUDDY}</b></span>${n===0?`<button class="btn o sm" data-act="delbuddy" data-id="${b.id}" title="Dar de baja">Dar de baja</button>`:''}</div></div>
+          <div style="margin-top:6px">${students.filter(s=>s.buddyId===b.id).map(s=>`<span class="tag">${esc(s.nombre)}<button title="Quitar" data-act="unbuddy" data-id="${s.id}">×</button></span>`).join('')||'<span class="small muted">Sin estudiantes asignados.</span>'}</div></div>`;}).join('')}
+        <p class="small muted" style="margin-bottom:0">Estudiantes sin buddy: ${sinBuddy.length?sinBuddy.map(s=>esc(s.nombre)).join(', '):'ninguno'}</p></div>
+    </div>`);
+}
+
+function vUpload(){
+  const st=S.route.st||{};
+  const servs=S.servicios.filter(s=>!st.act||s.actId===st.act);
+  let res='';
+  if(st.phase==='proc') res=`<div class="card" style="margin-top:16px"><h3>Procesando factura…</h3>
+    <p>${st.s1?'✅':'⏳'} Guardando el PDF en Google Drive ${tr('RQIS-002')} ${tr('ACT-006')}</p>
+    <p>${st.s2?'✅':st.s1?'⏳':'◻️'} Extrayendo datos fiscales con el modelo de IA local ${tr('RQIS-006')} ${tr('ACT-007')}</p>
+    <p>${st.s3?'✅':st.s2?'⏳':'◻️'} Comprobando duplicados ${tr('REGN-013')}</p></div>`;
+  if(st.phase==='dup') res=`<div class="note err" style="margin-top:16px">⛔ <div><b>Factura duplicada: no se ha registrado ${tr('REGN-013')}</b><br>Ya existe una factura de <b>${esc(st.f.proveedor)}</b> (CIF ${st.f.cif}) con el nº <b>${st.f.num}</b> y fecha ${fd(st.f.fecha)}. Si crees que es un error, avisa a tesorería.</div></div>
+    <button class="btn o sm" data-act="upreset">Subir otra factura</button>`;
+  if(st.phase==='ok') res=`<div class="card" style="margin-top:16px"><div class="note ok">✅ Factura guardada en Google Drive y enviada a tesorería para su validación.</div>
+    <table class="t"><tr><td class="muted">Archivo en Drive</td><td>📁 ${esc(st.f.drive)}</td></tr><tr><td class="muted">Proveedor</td><td>${esc(st.f.proveedor)} · CIF ${st.f.cif}</td></tr>
+    <tr><td class="muted">Nº factura</td><td>${st.f.num}</td></tr><tr><td class="muted">Fecha</td><td>${fd(st.f.fecha)}</td></tr><tr><td class="muted">Total</td><td>${eur(st.f.total)} (IVA ${st.f.iva} %)</td></tr>
+    <tr><td class="muted">Tiempo de extracción</td><td>${st.f.tiempo.toLocaleString('es-ES')} s <span class="small muted">(máximo permitido: 10 s)</span> ${tr('RQNF-012')}</td></tr>
+    <tr><td class="muted">Estado</td><td><span class="pill orange">Pendiente de validación por tesorería</span></td></tr></table>
+    <button class="btn o sm" data-act="upreset" style="margin-top:10px">Subir otra factura</button></div>`;
+  return panelWrap(`<h2>📤 Subir factura PDF ${tr('REGCS-001')} ${tr('CU-007')} ${tr('RQF-003')}</h2>
+    <p class="muted">Sube los justificantes de gasto de tus actividades. El sistema los archiva en el Drive de tesorería y extrae los datos fiscales automáticamente.</p>
+    ${st.phase?res:`<form class="card" data-form="upload" novalidate>
+      ${st.err?`<div class="note err">⚠️ ${esc(st.err)} ${tr('RQNF-006')}</div>`:''}
+      <div class="grid g2" style="gap:0 16px">
+        <div><label class="f">Actividad *</label><select class="inp" name="act" data-act="upact"><option value="">— Elige la actividad —</option>${S.acts.filter(a=>S.servicios.some(s=>s.actId===a.id)).map(a=>`<option value="${a.id}" ${st.act===a.id?'selected':''}>${esc(a.nombre)}</option>`).join('')}</select></div>
+        <div><label class="f">Servicio contratado * ${tr('ENT-012')}</label><select class="inp" name="serv" data-act="upserv"><option value="">— Elige el servicio —</option>${servs.map(s=>`<option value="${s.id}" ${st.serv===s.id?'selected':''}>${esc(s.concepto)} · ${esc(s.proveedor)}</option>`).join('')}</select></div>
+      </div>
+      <label class="f">Factura (PDF, máximo ${MAX_PDF_MB} MB) *</label>
+      <label class="drop" data-drop="factura"><input type="file" name="pdf" accept="application/pdf,.pdf"><div style="font-size:2rem">🧾</div><div class="fname">${st.file?'<b>'+esc(st.file)+'</b> · '+(st.fsize/1048576).toFixed(2)+' MB':'Arrastra aquí el PDF o haz clic para elegirlo'}</div></label>
+      <p class="small muted">Consejo para la demo: el servicio «Autocar Sevilla–Granada» ya tiene su factura registrada, así que se detectará como duplicada.</p>
+      <button class="btn p" type="submit">Enviar factura</button></form>`}`);
+}
+
+function vTreasury(){
+  const tab=S.route.tab||'PENDIENTE';
+  const list=S.facturas.filter(f=>f.estado===tab);
+  const val=S.facturas.filter(f=>f.estado==='VALIDADA'), totalVal=val.reduce((s,f)=>s+f.total,0);
+  return panelWrap(`<div class="toolbar"><h2 style="margin:0">🧾 Gestión de tesorería ${tr('SUBS-003')} ${tr('RQF-003')}</h2><button class="btn n sm" data-act="expinv">⬇ Exportar registro (JSON)</button></div>
+    <p class="muted">Facturas subidas por los voluntarios y procesadas por el modelo de IA local. Revisa los datos extraídos y valídalos para registrarlos. ${tr('RQNF-015')}</p>
+    <div class="grid g3" style="margin-bottom:16px"><div class="card kpi"><b>${S.facturas.filter(f=>f.estado==='PENDIENTE').length}</b><span>Pendientes de validar</span></div>
+      <div class="card kpi"><b>${val.length}</b><span>Validadas y registradas</span></div><div class="card kpi"><b style="font-size:1.6rem">${eur(totalVal)}</b><span>Gasto registrado</span></div></div>
+    <div class="filters"><button class="chip ${tab==='PENDIENTE'?'on':''}" data-act="ttab" data-v="PENDIENTE">Pendientes</button><button class="chip ${tab==='VALIDADA'?'on':''}" data-act="ttab" data-v="VALIDADA">Registro contable</button></div>
+    <div class="card scroll-x">${list.length?`<table class="t"><thead><tr><th>Nº factura</th><th>Proveedor</th><th>CIF</th><th>Fecha</th><th>Total</th><th></th></tr></thead><tbody>
+      ${list.map(f=>`<tr><td><b>${f.num}</b></td><td>${esc(f.proveedor)}<div class="small muted">${esc(f.concepto)}</div></td><td>${f.cif}</td><td>${fd(f.fecha)}</td><td>${eur(f.total)}</td>
+      <td style="text-align:right;white-space:nowrap">${f.estado==='PENDIENTE'?`${Object.keys(f.conf||{}).length?'<span class="pill orange">Datos dudosos</span> ':''}<button class="btn n sm" data-go="invoice" data-id="${f.id}">Revisar</button>`:'<span class="pill green">Validada</span>'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No hay facturas en esta lista.</div>'}</div>`);
+}
+function vInvoice(){
+  const f=S.facturas.find(x=>x.id===S.route.id); if(!f || f.estado!=='PENDIENTE') return vTreasury();
+  const low=k=>f.conf&&f.conf[k]?'low':'', lowTxt=k=>f.conf&&f.conf[k]?`<div class="small" style="color:#B3540F">⚠️ La IA no está segura (confianza ${f.conf[k]} %): compruébalo en el PDF.</div>`:'';
+  const rc=(f.real&&f.real.cif)||f.cif, ri=(f.real&&f.real.iva)||f.iva, base=f.total/(1+ri/100);
+  return panelWrap(`<a data-go="treasury" style="cursor:pointer;font-weight:600">← Volver a tesorería</a>
+    <h2 style="margin-top:10px">Revisión de la factura ${f.num} ${tr('CU-007')}</h2>
+    ${S.route.err?`<div class="note err">⚠️ ${esc(S.route.err)} ${tr('RQNF-006')}</div>`:''}
+    <div class="split">
+      <div class="pdf"><div class="paper">
+        <div style="display:flex;justify-content:space-between"><div><h4>${esc(f.proveedor)}</h4>CIF: <span class="${low('cif')?'hl':''}">${rc}</span><br>Sevilla</div><div style="text-align:right"><b>FACTURA</b><br>Nº ${f.num}<br>${new Date(f.fecha+'T12:00').toLocaleDateString('es-ES')}</div></div>
+        <p style="margin-top:18px">Cliente: Erasmus Student Network Sevilla<br>Concepto: ${esc(f.concepto)}</p>
+        <table><tr><td>Base imponible</td><td style="text-align:right">${eur(base)}</td></tr><tr><td class="${low('iva')?'hl':''}">IVA (${ri} %)</td><td style="text-align:right">${eur(f.total-base)}</td></tr><tr><td><b>TOTAL</b></td><td style="text-align:right"><b>${eur(f.total)}</b></td></tr></table>
+        <p style="margin-top:20px;color:#777">📁 ${esc(f.drive)}</p></div></div>
+      <form class="card" data-form="invoice" novalidate>
+        <h3>Datos extraídos por la IA ${tr('ACT-007')} ${tr('ENT-014')}</h3>
+        <p class="small muted" style="margin-top:0">Extraídos en ${(f.tiempo||2.8).toLocaleString('es-ES')} s ${tr('RQNF-012')}</p>
+        <label class="f">Concepto</label><input class="inp" name="concepto" value="${esc(f.concepto)}">
+        <div class="grid g2" style="gap:0 12px"><div><label class="f">Nº de factura</label><input class="inp" name="num" value="${esc(f.num)}"></div>
+        <div><label class="f">Fecha de emisión</label><input class="inp" type="date" name="fecha" value="${f.fecha}"></div></div>
+        <label class="f">CIF del proveedor</label><input class="inp ${low('cif')}" name="cif" value="${esc(f.cif)}">${lowTxt('cif')}
+        <div class="grid g2" style="gap:0 12px"><div><label class="f">IVA (%)</label><input class="inp ${low('iva')}" type="number" name="iva" value="${f.iva}">${lowTxt('iva')}</div>
+        <div><label class="f">Total (€)</label><input class="inp" type="number" step="0.01" name="total" value="${f.total}"></div></div>
+        <p class="small muted">Base imponible calculada: <b>${eur(f.total/(1+f.iva/100))}</b></p>
+        <div class="row" style="margin-top:12px"><button class="btn o" type="submit" name="a" value="save">Guardar correcciones</button><button class="btn g" type="submit" name="a" value="validate">Validar y registrar</button></div>
+        <p class="small muted">Al validar se comprueba de nuevo que no exista otra factura con el mismo CIF, número y fecha. ${tr('REGN-013')}</p>
+      </form></div>`);
+}
+
+const SOL_PILL={ENVIADA:'cyan','PENDIENTE_DE_SUBSANACIÓN':'orange',APROBADA:'green',RECHAZADA:'red'};
+const SOL_TXT={ENVIADA:'Enviada','PENDIENTE_DE_SUBSANACIÓN':'Pendiente de subsanación',APROBADA:'Aprobada',RECHAZADA:'Rechazada'};
+function vSponsors(){
+  const f=S.route.f||'ALL';
+  const list=S.solicitudes.filter(s=>f==='ALL'||s.estado===f).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
+  const sel=S.solicitudes.find(s=>s.id===S.route.sel)||list[0];
+  let det='<div class="empty">Selecciona una solicitud.</div>';
+  if(sel){
+    let acts='';
+    if(sel.estado==='ENVIADA') acts=`<div class="row" style="margin-top:14px"><button class="btn g" data-act="sp" data-v="APROBADA" data-id="${sel.id}">Aprobar</button><button class="btn r" data-act="sp" data-v="RECHAZADA" data-id="${sel.id}">Rechazar</button></div> ${tr('RQF-001')}
+      <h4 style="margin-top:18px">Requerir subsanación ${tr('REGN-011')}</h4><select class="inp" id="tpl"><option>Falta el CIF de la empresa en el dosier.</option><option>El dosier no se puede leer correctamente.</option><option>No se indica el descuento para los socios.</option><option>Faltan los datos de contacto del responsable.</option></select>
+      <button class="btn y sm" style="margin-top:8px" data-act="subs" data-id="${sel.id}">Enviar requerimiento a la empresa</button>`;
+    if(sel.estado==='PENDIENTE_DE_SUBSANACIÓN'){ const used=diasHabiles(sel.subsFecha,new Date()), left=Math.max(SUBS_DAYS-used,0);
+      acts=`<div class="note warn">📨 <div>Requerimiento enviado el ${fd(sel.subsFecha)}: «${esc(sel.subsMotivo)}»<br>Quedan <b>${left} días hábiles</b> para que la empresa responda; si no responde, la solicitud se rechazará automáticamente. ${tr('REGN-011')}</div></div>
+      <button class="btn o sm" data-act="subsok" data-id="${sel.id}">Simular respuesta de la empresa</button> <button class="btn o sm" data-act="subsexp" data-id="${sel.id}">Simular fin del plazo</button>`; }
+    if(sel.estado==='APROBADA' && !sel.pagado) acts=`<div class="note info">ℹ️ Solicitud aprobada. El partner no aparecerá en el directorio hasta que se confirme el pago acordado y empiece su vigencia. ${tr('REGN-010')}</div>
+      <div class="grid g2" style="gap:0 12px"><div><label class="f">Inicio del acuerdo</label><input class="inp" type="date" id="sp-ini" value="${new Date().toISOString().slice(0,10)}"></div><div><label class="f">Fin del acuerdo</label><input class="inp" type="date" id="sp-fin" value="${new Date(Date.now()+365*DAY).toISOString().slice(0,10)}"></div></div>
+      <div id="sp-err"></div><button class="btn g" style="margin-top:12px" data-act="activate" data-id="${sel.id}">Confirmar pago y activar partner</button>`;
+    if(sel.estado==='APROBADA' && sel.pagado) acts=`<div class="note ok">✅ Partner registrado en el directorio público.</div>`;
+    if(sel.estado==='RECHAZADA') acts=`<div class="note err">Solicitud rechazada.</div>`;
+    det=`<div class="row between"><h3 style="margin:0">${esc(sel.nombre)}</h3><span class="pill ${SOL_PILL[sel.estado]}">${SOL_TXT[sel.estado]}</span></div>
+      <table class="t" style="margin-top:10px"><tr><td class="muted">Tipo</td><td>${t(sel.tipo)}</td></tr><tr><td class="muted">CIF</td><td>${esc(sel.cif||'— (no indicado)')}</td></tr><tr><td class="muted">Teléfono</td><td>${esc(sel.tel)}</td></tr><tr><td class="muted">Correo</td><td>${esc(sel.email)}</td></tr>
+      <tr><td class="muted">Descuento ofrecido</td><td><b>${sel.descuento} %</b></td></tr><tr><td class="muted">Propuesta</td><td>${esc(sel.desc||'—')}</td></tr><tr><td class="muted">Dosier</td><td>📄 ${esc(sel.dosier)}</td></tr><tr><td class="muted">Recibida</td><td>${fd(sel.fecha,true)}</td></tr></table>${acts}`;
+  }
+  return panelWrap(`<div class="toolbar"><h2 style="margin:0">💼 Gestión de patrocinios ${tr('SUBS-004')} ${tr('RQF-001')}</h2><button class="btn n sm" data-act="exppart">⬇ Exportar directorio de partners (JSON)</button></div>
+    <div class="filters">${['ALL','ENVIADA','PENDIENTE_DE_SUBSANACIÓN','APROBADA','RECHAZADA'].map(x=>`<button class="chip ${f===x?'on':''}" data-act="spf" data-v="${x}">${x==='ALL'?'Todas':SOL_TXT[x]} (${S.solicitudes.filter(s=>x==='ALL'||s.estado===x).length})</button>`).join('')} ${tr('ENUM-009')} ${tr('RQNF-015')}</div>
+    <div class="ld"><div>${list.map(s=>`<div class="li ${sel&&sel.id===s.id?'on':''}" data-act="spsel" data-id="${s.id}"><div class="row between"><b>${esc(s.nombre)}</b><span class="pill ${SOL_PILL[s.estado]}">${SOL_TXT[s.estado]}</span></div><div class="small muted">${t(s.tipo)} · ${s.descuento} % · ${fd(s.fecha)}</div></div>`).join('')||'<div class="empty">Sin solicitudes.</div>'}</div>
+    <div class="card">${det}</div></div>`);
+}
+
+const CV={DERIVADA:['orange','Pendiente'],RESPONDIDA:['cyan','Respondida'],RESUELTA:['green','Resuelta'],BOT:['grey','Resuelta por el bot']};
+function vSupport(){
+  const f=S.route.f||'DERIVADA';
+  const list=S.convs.filter(c=>f==='ALL'||c.estado===f).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
+  const sel=S.convs.find(c=>c.id===S.route.sel && list.includes(c))||list[0];
+  return panelWrap(`<h2>💬 Bandeja de soporte humano ${tr('CU-008')} ${tr('RQF-002')} ${tr('REGN-014')}</h2>
+    <p class="muted">Consultas que el asistente virtual no ha podido resolver tras dos intentos. Se guarda el historial completo de cada conversación. ${tr('RQI-010')}</p>
+    <div class="filters">${['DERIVADA','RESPONDIDA','RESUELTA','BOT','ALL'].map(x=>`<button class="chip ${f===x?'on':''}" data-act="cvf" data-v="${x}">${x==='ALL'?'Todas':CV[x][1]} (${S.convs.filter(c=>x==='ALL'||c.estado===x).length})</button>`).join('')}</div>
+    <div class="ld"><div>${list.length?list.map(c=>`<div class="li ${sel&&sel.id===c.id?'on':''}" data-act="cvsel" data-id="${c.id}"><div class="row between"><b>${esc(c.nombre)}</b><span class="pill ${CV[c.estado][0]}">${CV[c.estado][1]}</span></div><div class="small muted"><span class="mono">${c.code}</span> · ${esc(((c.msgs.find(m=>m.de==='st')||{}).txt||'').slice(0,60))}</div></div>`).join(''):'<div class="empty">No hay conversaciones en esta lista.</div>'}</div>
+    <div class="card">${sel?`<div class="row between"><h3 style="margin:0">${esc(sel.nombre)} <span class="mono muted">${sel.code}</span></h3><span class="small muted">${fd(sel.fecha,true)}</span></div>
+      <div class="msgs" style="margin:14px 0">${sel.msgs.map(m=>`<div class="msg ${m.de}">${esc(m.txt)}<small>${m.de==='st'?'Estudiante':m.de==='bot'?'Neso (bot)':m.de==='vol'?'Voluntario/a':''} · ${new Date(m.t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')}</div>
+      ${['DERIVADA','RESPONDIDA'].includes(sel.estado)?`<form data-form="reply" class="row" style="flex-wrap:nowrap"><input class="inp" name="txt" placeholder="Escribe tu respuesta al estudiante…" autocomplete="off"><button class="btn p" type="submit">Enviar</button></form>
+      <button class="btn o sm" style="margin-top:10px" data-act="resolve" data-id="${sel.id}">Marcar como resuelta</button>`:sel.estado==='BOT'?'<div class="note info">Esta consulta la resolvió el bot sin intervención humana.</div>':'<div class="note ok">Conversación resuelta.</div>'}`:'<div class="empty">—</div>'}</div></div>`);
+}
+
+const INC_T={EVENTO:'Incidencia en evento',PARTNER:'Conflicto con partner',ACCIDENTE:'Accidente o emergencia de estudiante'};
+const INC_S={ABIERTA:['red','Abierta'],EN_REVISION:['orange','En mediación / revisión'],RESUELTA:['green','Resuelta'],CERRADA:['grey','Cerrada con histórico']};
+const INC_FLOW=['ABIERTA','EN_REVISION','RESUELTA','CERRADA'];
+function vIncidents(){
+  const f=S.route.f||'ACTIVAS';
+  const list=S.incidencias.filter(i=>f==='ALL'||(f==='ACTIVAS'?['ABIERTA','EN_REVISION'].includes(i.estado):i.estado===f)).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
+  const isNew=S.route.nuevo, st=S.route.st||{};
+  const sel=!isNew&&(S.incidencias.find(i=>i.id===S.route.sel)||list[0]);
+  let det='<div class="empty">Selecciona una incidencia.</div>';
+  if(isNew){
+    const nowLocal=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+    det=`<form data-form="incident" novalidate><h3>Registrar nueva incidencia</h3>${st.err?`<div class="note err">⚠️ ${esc(st.err)}</div>`:''}
+      <label class="f">Tipología *</label><select class="inp" name="tipo">${Object.entries(INC_T).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+      <label class="f">Qué ha pasado *</label><textarea class="inp" name="detalle" placeholder="Describe los hechos con detalle.">${esc(st.detalle||'')}</textarea>
+      <label class="f">Persona o partner implicado (opcional)</label><select class="inp" name="impl"><option value="">— Ninguno —</option>
+        <optgroup label="Estudiantes">${S.users.filter(u=>u.role==='estudiante').map(u=>`<option value="estudiante|${u.id}">${esc(u.nombre)}</option>`).join('')}</optgroup>
+        <optgroup label="Voluntarios">${S.users.filter(u=>isVol(u)).map(u=>`<option value="voluntario|${u.id}">${esc(u.nombre)}</option>`).join('')}${S.buddies.map(b=>`<option value="voluntario|${b.id}">${esc(b.nombre)} (buddy)</option>`).join('')}</optgroup>
+        <optgroup label="Partners">${S.partners.map(p=>`<option value="partner|${p.id}">${esc(p.nombre)}</option>`).join('')}</optgroup></select>
+      <label class="f">Fecha y hora del suceso *</label><input class="inp" type="datetime-local" name="fecha" value="${st.fecha||nowLocal}">
+      <div class="row" style="margin-top:14px"><button class="btn p" type="submit">Registrar incidencia</button><button class="btn o" type="button" data-act="incnew" data-v="0">Cancelar</button></div></form>`;
+  } else if(sel){
+    const idx=INC_FLOW.indexOf(sel.estado);
+    let action='';
+    if(sel.estado==='ABIERTA') action=`<button class="btn y" data-act="incstep" data-id="${sel.id}" data-v="EN_REVISION">Pasar a mediación / revisión</button>`;
+    if(sel.estado==='EN_REVISION') action=`<label class="f">Solución aplicada *</label><textarea class="inp" id="inc-sol" placeholder="Qué se ha hecho para resolverla.">${esc(sel.solucion||'')}</textarea><div id="inc-err"></div>
+      <button class="btn g" style="margin-top:10px" data-act="incstep" data-id="${sel.id}" data-v="RESUELTA">Marcar como resuelta</button>`;
+    if(sel.estado==='RESUELTA') action=`<button class="btn n" data-act="incstep" data-id="${sel.id}" data-v="CERRADA">Cerrar y archivar en el histórico</button>`;
+    det=`<div class="row between"><h3 style="margin:0"><span class="mono">${sel.id}</span> · ${INC_T[sel.tipo]}</h3><span class="pill ${INC_S[sel.estado][0]}">${INC_S[sel.estado][1]}</span></div>
+      <table class="t" style="margin-top:10px"><tr><td class="muted">Fecha del suceso</td><td>${fd(sel.fecha,true)}</td></tr><tr><td class="muted">Registrada por</td><td>${esc(sel.autor)}</td></tr>
+      <tr><td class="muted">Implicado</td><td>${sel.implicado?esc(sel.implicado.nombre)+' <span class="small muted">('+sel.implicado.t+')</span>':'—'}</td></tr><tr><td class="muted">Qué ha pasado</td><td>${esc(sel.detalle)}</td></tr>
+      ${sel.solucion?`<tr><td class="muted">Solución</td><td>${esc(sel.solucion)}</td></tr>`:''}</table>
+      <div class="timeline">${INC_FLOW.map((s,i)=>`<div class="${i<idx?'done':i===idx?'cur':''}">${INC_S[s][1]}</div>`).join('')}</div>${action}`;
+  }
+  return panelWrap(`<div class="toolbar"><h2 style="margin:0">🚨 Incidencias ${tr('RQI-011')}</h2><button class="btn p sm" data-act="incnew" data-v="1">+ Nueva incidencia</button></div>
+    <p class="muted">Registro y seguimiento de incidencias en actividades, conflictos con partners y emergencias de estudiantes.</p>
+    <div class="filters">${[['ACTIVAS','Activas'],['ABIERTA','Abiertas'],['EN_REVISION','En revisión'],['RESUELTA','Resueltas'],['CERRADA','Cerradas'],['ALL','Todas']].map(([k,l])=>`<button class="chip ${f===k&&!isNew?'on':''}" data-act="incf" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="ld"><div>${list.map(i=>`<div class="li ${sel&&sel.id===i.id?'on':''}" data-act="incsel" data-id="${i.id}"><div class="row between"><b class="mono">${i.id}</b><span class="pill ${INC_S[i.estado][0]}">${INC_S[i.estado][1]}</span></div><div class="small"><b>${INC_T[i.tipo]}</b></div><div class="small muted">${esc(i.detalle.slice(0,70))}…</div></div>`).join('')||'<div class="empty">No hay incidencias en esta lista.</div>'}</div>
+    <div class="card">${det}</div></div>`);
+}
+
+function vLog(){
+  const q=(S.route.q||'').toLowerCase();
+  const list=S.log.filter(l=>!q||(l.usuario+' '+l.op+' '+l.detalle).toLowerCase().includes(q));
+  return panelWrap(`<div class="toolbar"><h2 style="margin:0">📜 Registro de operaciones ${tr('RQF-008')} ${tr('RQNF-016')} ${tr('RQNF-009')}</h2><button class="btn n sm" data-act="explog">⬇ Exportar JSON</button></div>
+    <p class="muted">Quién ha hecho cada operación del sistema y cuándo. El registro se conserva al menos un año.</p>
+    <input class="inp" data-act="logq" placeholder="Buscar por usuario, operación o detalle…" value="${esc(S.route.q||'')}" style="max-width:420px;margin-bottom:14px">
+    <div class="card scroll-x"><table class="t"><thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Rol</th><th>Operación</th><th>Detalle</th></tr></thead><tbody>
+    ${list.slice(0,200).map(l=>`<tr><td class="small" style="white-space:nowrap">${fd(l.fecha,true)}</td><td>${esc(l.usuario)}</td><td class="small muted">${esc(l.rol)}</td><td><b>${esc(l.op)}</b></td><td class="small">${esc(l.detalle)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Sin resultados.</td></tr>'}
+    </tbody></table></div>`);
+}
+
+function chart(pl){
+  const names=Object.keys(pl), cols={Instagram:'#E6007E',TikTok:'#1B1D5C',X:'#00A3E0'};
+  const max=Math.max(...names.flatMap(n=>pl[n].serie)), W=640,H=220,P=30, gw=(W-P)/7, bw=(gw-14)/names.length;
+  const days=[...Array(7)].map((_,i)=>new Date(Date.now()-(6-i)*DAY).toLocaleDateString('es-ES',{weekday:'short'}));
+  let bars='';
+  names.forEach((n,j)=>pl[n].serie.forEach((v,i)=>{const h=(v/max)*(H-40); bars+=`<rect x="${P+i*gw+7+j*bw}" y="${H-20-h}" width="${bw-2}" height="${h}" rx="3" fill="${cols[n]}"><title>${n}: ${v}</title></rect>`;}));
+  const grid=[0,.5,1].map(f=>`<line x1="${P}" x2="${W}" y1="${H-20-f*(H-40)}" y2="${H-20-f*(H-40)}" stroke="#E4E7EF"/><text x="0" y="${H-16-f*(H-40)}" font-size="10" fill="#6B7280">${Math.round(f*max)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${grid}${bars}${days.map((d,i)=>`<text x="${P+i*gw+gw/2}" y="${H-4}" text-anchor="middle" font-size="11" fill="#6B7280">${d}</text>`).join('')}</svg>
+   <div class="chart-legend">${names.map(n=>`<span><i style="background:${cols[n]}"></i>${n}</span>`).join('')}</div>`;
+}
+function vSocial(){
+  const pl=S.social.plataformas, err=S.route.err;
+  const minLocal=new Date(Date.now()-new Date().getTimezoneOffset()*60000+5*60000).toISOString().slice(0,16);
+  return panelWrap(`<h2>📊 Dashboard de redes sociales ${tr('RQG-006')} ${tr('SUBS-002')} ${tr('ACT-009')}</h2>
+    <p class="muted">Vista exclusiva del rol <b>Social media manager</b>. ${tr('RQNF-017')}</p>
+    <div class="grid g3">${Object.entries(pl).map(([n,p])=>`<div class="card kpi"><span>${n}</span><b>${p.seg.toLocaleString('es-ES')}</b><span>seguidores · <span style="color:${p.crec>=0?'var(--green)':'var(--red)'};font-weight:700">${p.crec>=0?'▲':'▼'} ${Math.abs(p.crec)} %</span> esta semana · ${p.serie.reduce((a,b)=>a+b,0).toLocaleString('es-ES')} interacciones</span></div>`).join('')}</div>
+    <div class="grid gL" style="margin-top:18px">
+      <div class="card"><h3>Interacciones de los últimos 7 días</h3>${chart(pl)}</div>
+      <form class="card" data-form="post" novalidate><h3>🗓️ Programar publicación</h3>
+        ${err?`<div class="note err">⚠️ ${esc(err)}</div>`:''}
+        <label class="f">Texto *</label><textarea class="inp" name="texto" placeholder="¡Nuevo evento este fin de semana!"></textarea>
+        <label class="f">Publicitar actividad (opcional)</label><select class="inp" name="act"><option value="">— Ninguna —</option>${S.acts.filter(abierta).map(a=>`<option value="${a.id}">${esc(a.nombre)}</option>`).join('')}</select>
+        <label class="f">Plataformas *</label><div class="row">${Object.keys(pl).map(n=>`<label class="row small" style="gap:5px"><input type="checkbox" name="pl" value="${n}" checked> ${n}</label>`).join('')}</div>
+        <label class="f">Fecha y hora *</label><input class="inp" type="datetime-local" name="fecha" min="${minLocal}">
+        <button class="btn p" type="submit" style="margin-top:14px">Programar publicación</button></form>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Publicaciones programadas ${tr('RQIS-003')}</h3>${S.social.posts.length?`<div class="scroll-x"><table class="t"><tbody>${S.social.posts.slice().sort((a,b)=>new Date(a.fecha)-new Date(b.fecha)).map(p=>`<tr><td>${esc(p.texto)}${p.actId&&act(p.actId)?`<div class="small muted">🔗 ${esc(act(p.actId).nombre)}</div>`:''}</td><td>${p.plats.map(x=>`<span class="pill navy">${x}</span>`).join(' ')}</td><td class="small">${fd(p.fecha,true)}</td><td>${new Date(p.fecha)<=new Date()?'<span class="pill green">Publicada</span>':'<span class="pill cyan">Programada</span>'}</td><td>${new Date(p.fecha)>new Date()?`<button class="btn o sm" data-act="delpost" data-id="${p.id}">Cancelar</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay publicaciones programadas.</div>'}</div>`);
+}
+
+/* ================================================================
+   ASISTENTE VIRTUAL «NESO» (REGCS-003, RQF-002, REGN-014)
+   ================================================================ */
+function myConv(){ return S.convs.find(c=>c.id===S.myConv); }
+function ensureConv(){ let c=myConv(); if(!c){ const u=me(); c={id:nid('C'), code:'CONV-0'+(S.seq), userId:u?u.id:null, nombre:u?u.nombre:'Visitante anónimo', estado:'BOT', fecha:new Date().toISOString(), msgs:[]}; S.convs.push(c); S.myConv=c.id; } return c; }
+function renderNeso(){
+  const c=myConv(); const msgs=c?c.msgs:[];
+  const badge = c && ['DERIVADA','RESPONDIDA'].includes(c.estado) ? `<div class="msg sys">🔁 ${t('bot_esc_badge')}</div>` : '';
+  const el=document.getElementById('neso'); const open=el.classList.contains('open');
+  el.innerHTML=`<div class="nh"><div class="av">🤖</div><div><b>${t('bot_name')} ${tr('CU-008')}</b><small>● ${t('bot_on')}</small></div><button data-act="nesoclose" aria-label="Cerrar">×</button></div>
+    <div class="nb" id="nb"><div class="msg bot">${t('bot_hi')}</div>
+      ${msgs.filter(m=>m.de!=='sys').map(m=>`<div class="msg ${m.de}">${esc(m.txt)}${m.de==='vol'?`<small>${t('vol')}</small>`:''}</div>`).join('')}${badge}</div>
+    <div class="nq">${['q1','q2','q3','q4'].map(q=>`<button data-act="quick" data-q="${q}">${t(q)}</button>`).join('')}</div>
+    <form class="nf" data-form="neso"><input name="txt" placeholder="${t('bot_ph')}" autocomplete="off" aria-label="${t('bot_ph')}"><button type="submit" aria-label="Enviar">➤</button></form>`;
+  if(open) el.classList.add('open');
+  const nb=document.getElementById('nb'); nb.scrollTop=nb.scrollHeight;
+}
+function botAnswer(q){
+  const s=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const has=(...w)=>w.some(x=>s.includes(x));
+  if(has('esncard','tarjeta','card','socio','member')) return t('bot_card');
+  if(has('viaje','trip','excursion','granada','travel')){ const v=S.acts.filter(a=>a.tipo==='VIAJE'&&abierta(a)&&libres(a)>0); return v.length?t('bot_trips',v.map(a=>`${a.nombre} (${fd(a.fecha)})`).join(', ')):t('bot_notrips'); }
+  if(has('buddy','mentor','acompan')) return t('bot_buddy');
+  if(has('horario','oficina','office','hours','abierto','open')) return t('bot_office');
+  if(has('pagar','pago','precio','pay','price','bizum','reembols','refund','cancel')) return t('bot_pay');
+  if(has('gracias','thanks','thank')) return t('bot_thanks');
+  if(/^(hola|hello|hi|hey|buenas)\b/.test(s)) return t('bot_hello');
+  return null;
+}
+function nesoAsk(q){
+  const c=ensureConv(); const now=new Date().toISOString(); c.msgs.push({de:'st', txt:q, t:now}); c.fecha=now;
+  if(['DERIVADA','RESPONDIDA'].includes(c.estado)){ c.estado='DERIVADA'; save(); renderNeso(); return; } // ya la atiende un voluntario
+  const a=botAnswer(q);
+  if(a){ S.unknownStreak=0; c.msgs.push({de:'bot', txt:a, t:now}); }
+  else { S.unknownStreak++;
+    if(S.unknownStreak>=2){ c.msgs.push({de:'bot', txt:t('bot_esc'), t:now}); c.msgs.push({de:'sys', txt:'Conversación derivada a un voluntario (2 intentos sin identificar la intención)', t:now}); c.estado='DERIVADA'; S.unknownStreak=0;
+      logOp('Derivar conversación', c.code+' → bandeja de voluntarios (REGN-014)', {nombre:'Sistema', role:''}); }
+    else c.msgs.push({de:'bot', txt:t('bot_unk'), t:now}); }
+  save(); renderNeso();
+}
+
+/* ================================================================
+   PANEL DE DEMO
+   ================================================================ */
+function renderDemo(){
+  const u=me(); const opts=[['','Visitante (sin sesión)'],['u1','Estudiante con ESNCard · Anna'],['u2','Estudiante sin ESNCard · Tomás'],['v1','Coordinadora · Lucía'],['v2','Tesorero · Pablo'],['v3','Gestora de patrocinios · Marta'],['v4','Social media manager · Daniel']];
+  const where = '💾 Los cambios se guardan en <b>este navegador</b> y se conservan al cerrarlo. Con la copia de seguridad puedes llevarlos a otro ordenador.';
+  document.getElementById('demo').innerHTML=`<h4>Modo demo</h4><div class="small muted" style="margin-bottom:8px">Cambia de rol al instante:</div>
+    <div class="roles">${opts.map(([i,l])=>`<button class="${(u?u.id:'')===i?'on':''}" data-act="demoas" data-id="${i}">${l}</button>`).join('')}</div>
+    <label class="check" style="margin-top:0"><input type="checkbox" data-act="trace" ${S.trace?'checked':''}> <span>Mostrar trazabilidad (códigos de requisitos)</span></label>
+    <div class="small" style="margin-top:12px;padding:8px 10px;background:var(--bg);border-radius:10px">${where}</div>
+    <div class="row" style="margin-top:8px;gap:6px;flex-wrap:nowrap"><button class="btn o sm" style="flex:1" data-act="backup">⬇ Copia de seguridad</button><button class="btn o sm" style="flex:1" data-act="restore">⬆ Restaurar</button></div>
+    <input type="file" id="restore-file" accept="application/json,.json" data-act="restorefile" style="display:none">
+    <button class="btn o sm" style="margin-top:8px;width:100%" data-act="reset">↺ Volver a los datos de ejemplo</button>`;
+}
+
+/* ================================================================
+   RENDER PRINCIPAL
+   ================================================================ */
+function render(){
+  autoChecks();
+  document.documentElement.lang=S.lang;
+  document.body.classList.toggle('trace', !!S.trace);
+  const u=me(), need=ROLE_ROUTES[S.route.name];
+  if(need && !(u && need.includes(u.role))) S.route={name:'login', msg:t('need_role', need.map(x=>t('r_'+x)).join(', '))};
+  document.body.classList.toggle('vol', isVol(u));
+  header();
+  const views={home:vHome,catalog:vCatalog,activity:vActivity,partners:vPartners,become:vBecome,login:vLogin,card:vCard,myacts:vMyActs,checkout:vCheckout,
+    panel:vPanel,upload:vUpload,treasury:vTreasury,invoice:vInvoice,sponsors:vSponsors,support:vSupport,social:vSocial,incidents:vIncidents,log:vLog,buddies:vBuddies,newact:vNewAct};
+  const isPanel = PANEL_ROUTES.includes(S.route.name);
+  document.getElementById('app').innerHTML=(views[S.route.name]||vHome)() + (isPanel?'':`<footer class="ft"><div class="wrap"><b>SIGESN</b> · ${t('ft')}</div></footer>`);
+  renderNeso(); renderDemo();
+}
+
+/* ---------------- modal ---------------- */
+function modal(html, wide){ document.getElementById('modal').innerHTML=`<div class="modal-bg" data-act="mclose-bg"><div class="modal ${wide?'wide':''}" role="dialog">${html}</div></div>`; }
+function mclose(){ document.getElementById('modal').innerHTML=''; }
+
+/* ================================================================
+   ACCIONES
+   ================================================================ */
+function loginAs(uid){
+  const back=S.route.name==='login'?S.route.back:null;
+  S.user=uid||null; S.unknownStreak=0;
+  const prev=S.convs.filter(c=>c.userId===(uid||null) && ['BOT','DERIVADA','RESPONDIDA'].includes(c.estado)).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha))[0]; S.myConv=prev?prev.id:null;
+  const u=me();
+  if(u) logOp('Iniciar sesión', u.email);
+  if(!u) go('home'); else if(u.role==='estudiante') go(back?'activity':'card', back?{id:back}:{}); else go('panel');
+}
+
+function validPay(m, v){
+  const errs=[], bad=[];
+  if(m==='TARJETA_CRÉDITO'){
+    if(!/^\d{16}$/.test((v.num||'').replace(/\s/g,''))){ errs.push(t('e_card')); bad.push('num'); }
+    const mm=/^(0[1-9]|1[0-2])\/(\d{2})$/.exec((v.exp||'').trim());
+    if(!mm || new Date(2000+ +mm[2], +mm[1], 0, 23, 59) < new Date()){ errs.push(t('e_exp')); bad.push('exp'); }
+    if(!/^\d{3}$/.test((v.cvv||'').trim())){ errs.push(t('e_cvv')); bad.push('cvv'); }
+  }
+  if(m==='BIZUM' && !/^[6-7]\d{8}$/.test((v.tel||'').replace(/\s/g,''))){ errs.push(t('e_bizum')); bad.push('tel'); }
+  return {errs, bad};
+}
+function payDone(ok, v){
+  const r=S.route, u=me(), m=r.metodo||'TARJETA_CRÉDITO';
+  if(ok){ const {errs,bad}=validPay(m,v); if(errs.length){ S.route.errs=errs; S.route.bad=bad; S.route.v=v; save(); render(); return; } }
+  const now=new Date().toISOString();
+  if(r.t==='insc'){
+    const i=S.insc.find(x=>x.id===r.id), a=act(i.actId);
+    if(ok && (libres(a)===0 || !abierta(a))){ i.estado='CANCELADA'; logOp('Pago no realizado', a.nombre+' · sin plazas (REGN-003)'); S.route.result={ok:false, full:true}; save(); render(); return; } // RQNF-003
+    let p=pagoDe('insc',i.id); if(!p){ p={id:nid('PG'), ref:{t:'insc',id:i.id}, userId:u.id, concepto:a.nombre, importe:a.precio, iva:21, estado:'PENDIENTE', fecha:now}; S.pagos.push(p); }
+    p.metodo=m; p.fecha=now;
+    if(ok){ p.estado='COMPLETADO'; p.factura=nextFactura(); p.fechaFactura=now; i.estado='CONFIRMADA';
+      notify(u.id, `Inscripción confirmada en «${a.nombre}». Factura ${p.factura}.`, `Registration confirmed for «${a.nombre}». Invoice ${p.factura}.`);
+      logOp('Pago de inscripción', `${a.nombre} · ${eur(p.importe)} · ${T.es[m]} · factura ${p.factura}`); }
+    else { p.estado='RECHAZADO'; i.estado='CANCELADA'; logOp('Pago rechazado', a.nombre); }
+    S.route.result={ok, factura:p.factura};
+  } else {
+    const c=S.cards.find(x=>x.id===r.id);
+    let p=pagoDe('card',c.id); if(!p){ p={id:nid('PG'), ref:{t:'card',id:c.id}, userId:u.id, concepto:'ESNCard (12 meses)', importe:ESNCARD_PRICE, iva:21, estado:'PENDIENTE', fecha:now}; S.pagos.push(p); }
+    p.metodo=m; p.fecha=now;
+    if(ok){ p.estado='COMPLETADO'; p.factura=nextFactura(); p.fechaFactura=now; c.estado='PAGADA'; c.fechaPago=now;
+      notify(u.id,'Pago de la ESNCard recibido. Recógela en la oficina.','ESNCard payment received. Pick it up at the office.');
+      logOp('Pago de ESNCard', `${eur(p.importe)} · ${T.es[m]} · factura ${p.factura}`); }
+    else { p.estado='RECHAZADO'; logOp('Pago rechazado', 'ESNCard'); }
+    S.route.result={ok, factura:p.factura};
+  }
+  delete S.route.errs; delete S.route.bad; save(); render(); window.scrollTo(0,0);
+}
+
+function cancelActivity(aid){
+  const a=act(aid); a.estado='CANCELADA';
+  let n=0;
+  S.insc.filter(i=>i.actId===aid && i.estado!=='CANCELADA').forEach(i=>{
+    const p=pagoDe('insc',i.id);
+    if(p && p.estado==='COMPLETADO'){ p.estado='REEMBOLSADO'; n++; notify(i.userId,`Se ha cancelado «${a.nombre}». Te hemos reembolsado ${eur(p.importe)}.`,`«${a.nombre}» was cancelled. We have refunded you ${eur(p.importe)}.`); }
+    else if(i.pagado && i.estado==='CONFIRMADA'){ n++; }
+    else notify(i.userId,`Se ha cancelado «${a.nombre}».`,`«${a.nombre}» was cancelled.`);
+    i.estado='CANCELADA';
+  });
+  logOp('Cancelar actividad', `${a.nombre} · ${n} reembolsos automáticos (REGN-008)`);
+  save(); render(); toast(`Actividad cancelada. Reembolsos automáticos: ${n}.`);
+}
+
+function fileInfo(box){ return {name:box.dataset.fname||'', size:+(box.dataset.fsize||0)}; }
+function setFile(box, f){
+  box.dataset.fname=f.name; box.dataset.fsize=f.size;
+  box.querySelector('.fname').innerHTML='<b>'+esc(f.name)+'</b> · '+(f.size/1048576).toFixed(2)+' MB';
+  if(box.dataset.drop==='factura'){ S.route.st=Object.assign({}, S.route.st, {file:f.name, fsize:f.size}); delete S.route.st.err; save(); }
+  if(box.dataset.drop==='dosier'){ S.route.v=Object.assign({}, S.route.v, {dosier:f.name}); save(); }
+}
+
+let lastSubmitter=null;
+document.addEventListener('click', e=>{ const b=e.target.closest('button[type=submit]'); if(b) lastSubmitter=b; }, true);
+
+document.addEventListener('click', e=>{
+  const el=e.target.closest('[data-go],[data-act]'); if(!el) return;
+  if(el.dataset.go){ e.preventDefault(); const p={}; if(el.dataset.id) p.id=el.dataset.id; if(el.dataset.t) p.t=el.dataset.t; if(el.dataset.back) p.back=el.dataset.back; return go(el.dataset.go,p); }
+  const a=el.dataset.act, d=el.dataset;
+  if(el.tagName==='SELECT' || (el.tagName==='INPUT' && el.type!=='checkbox') || (el.tagName==='INPUT' && ['trace','att'].includes(a))) return;
+  switch(a){
+    case 'burger': document.getElementById('mainnav').classList.toggle('open'); break;
+    case 'lang': S.lang=d.v; save(); render(); break;
+    case 'logout': if(me()) logOp('Cerrar sesión', me().email); loginAs(null); break;
+    case 'loginas': loginAs(d.id); break;
+    case 'ltab': S.route={name:'login', tab:d.v, back:S.route.back}; render(); break;
+    case 'filter': S.route.filtro=d.v; save(); render(); break;
+    case 'notifs': { const u=me(); const ns=S.notifs.filter(n=>n.userId===u.id);
+      modal(`<h3>🔔 ${t('nt_t')} ${tr('REGCS-004')} ${tr('RQIS-004')}</h3>${ns.length?ns.map(n=>`<div class="li" style="cursor:default"><div>${esc(n.texto[S.lang]||n.texto.es)}</div><div class="small muted">${fd(n.fecha,true)}</div></div>`).join(''):`<p class="muted">${t('nt_none')}</p>`}<button class="btn o" data-act="mclose">${t('close')}</button>`);
+      ns.forEach(n=>n.leida=true); save(); header(); break; }
+    case 'enroll': { const u=me(), ac=act(d.id);
+      if(!cardOk(u.id) || !abierta(ac) || libres(ac)===0){ render(); break; } // REGN-015 / REGN-007 / REGN-003 (comprobación de integridad, RQNF-003)
+      const i={id:nid('I'), userId:u.id, actId:ac.id, fecha:new Date().toISOString(), estado:'LISTA_DE_ESPERA', asistencia:false}; S.insc.push(i);
+      if(ac.precio===0){ i.estado='CONFIRMADA'; notify(u.id,`Inscripción confirmada en «${ac.nombre}».`,`Registration confirmed for «${ac.nombre}».`); logOp('Inscripción', ac.nombre+' · gratuita (REGN-006)'); save(); toast(t('m_free_ok')); go('myacts'); }
+      else { logOp('Inscripción', ac.nombre+' · lista de espera hasta el pago (REGN-001)'); save(); go('checkout',{t:'insc', id:i.id}); } break; }
+    case 'method': S.route.metodo=d.v; delete S.route.errs; delete S.route.bad; save(); render(); break;
+    case 'reqcard': { const u=me(); const c={id:nid('K'), userId:u.id, estado:'SOLICITADA', fechaSolicitud:new Date().toISOString()}; S.cards.push(c); logOp('Solicitar ESNCard', u.nombre); save(); go('checkout',{t:'card', id:c.id}); break; }
+    case 'cancelinsc': { const i=S.insc.find(x=>x.id===d.id), ac=act(i.actId), p=pagoDe('insc',i.id);
+      const h=(new Date(ac.fecha)-new Date())/HOUR, refund=p&&p.estado==='COMPLETADO'&&h>=24;
+      const txt = !p||p.estado!=='COMPLETADO' ? '' : (refund?t('cx_ref',eur(p.importe)):t('cx_noref'));
+      modal(`<h3>${t('cx_t')} ${tr('CU-004')}</h3><p><b>${esc(ac.nombre)}</b> · ${fd(ac.fecha,true)}</p>${txt?`<div class="note ${refund?'info':'warn'}">${txt} ${tr('REGN-002')}</div>`:''}
+        <div class="row"><button class="btn r" data-act="cxok" data-id="${i.id}">${t('confirm')}</button><button class="btn o" data-act="mclose">${t('cancel_b')}</button></div>`); break; }
+    case 'cxok': { const i=S.insc.find(x=>x.id===d.id), ac=act(i.actId), p=pagoDe('insc',i.id);
+      const refund=p&&p.estado==='COMPLETADO'&&(new Date(ac.fecha)-new Date())/HOUR>=24;
+      i.estado='CANCELADA'; if(refund) p.estado='REEMBOLSADO';
+      logOp('Cancelar inscripción', ac.nombre+(refund?' · reembolso '+eur(p.importe):''));
+      save(); mclose(); render(); toast(refund?t('cx_ok_ref',eur(p.importe)):t('cx_ok')); break; }
+    case 'rate': { const ac=act(d.id); S._stars=0;
+      modal(`<h3>${t('rt_t',esc(ac.nombre))} ${tr('CU-005')}</h3><div class="stars" id="stars">${[1,2,3,4,5].map(n=>`<span data-act="star" data-v="${n}">★</span>`).join('')}</div>
+        <div id="rt-err"></div><label class="f">${t('rt_c')}</label><textarea class="inp" id="rt-c"></textarea>
+        <div class="row" style="margin-top:14px"><button class="btn p" data-act="rtsend" data-id="${ac.id}">${t('rt_send')}</button><button class="btn o" data-act="mclose">${t('cancel_b')}</button></div>`); break; }
+    case 'star': S._stars=+d.v; document.querySelectorAll('#stars span').forEach(s=>s.classList.toggle('on', +s.dataset.v<=S._stars)); break;
+    case 'rtsend': { if(!S._stars){ document.getElementById('rt-err').innerHTML=`<div class="note err">${t('rt_pick')}</div>`; break; }
+      const u=me(); if(S.vals.some(v=>v.userId===u.id&&v.actId===d.id)){ mclose(); break; }
+      S.vals.push({id:nid('V'), userId:u.id, actId:d.id, puntuacion:S._stars, comentario:document.getElementById('rt-c').value.trim()}); logOp('Publicar valoración', act(d.id).nombre+' · '+S._stars+'★'); save(); mclose(); render(); toast(t('rt_ok')); break; }
+    case 'mclose': mclose(); break;
+    case 'mclose-bg': if(e.target===el) mclose(); break;
+    /* --- voluntarios --- */
+    case 'emit': { const c=S.cards.find(x=>x.id===d.id); if(c.estado!=='PAGADA') break; // REGN-005
+      const n=new Date(); c.estado='EMITIDA'; c.numero='ESN-SEV-26-'+String(1000+S.seq).slice(-4)+'-'+String(10+S.seq%89); c.expedicion=n.toISOString(); const cad=new Date(n); cad.setFullYear(cad.getFullYear()+1); c.caducidad=cad.toISOString();
+      const s=S.users.find(x=>x.id===c.userId);
+      notify(c.userId,`Tu ESNCard ya está emitida: ${c.numero}. Válida hasta ${cad.toLocaleDateString('es-ES')}.`,`Your ESNCard has been issued: ${c.numero}. Valid until ${cad.toLocaleDateString('en-GB')}.`);
+      logOp('Emitir ESNCard', `${s.nombre} · ${c.numero}`); save(); render(); toast('ESNCard emitida a '+s.nombre+'.'); break; }
+    case 'roster': rosterModal(d.id); break;
+    case 'ratings': ratingsModal(d.id); break;
+    case 'exproster': { const ac=act(d.id); downloadJSON(`inscritos_${ac.id}.json`, {actividad:ac.nombre, fecha:ac.fecha, aforo:ac.aforo, estado:estado(ac), exportado:new Date().toISOString(),
+        inscritos:S.insc.filter(i=>i.actId===ac.id).map(i=>({estudiante:insName(i), pais:insPais(i), fechaInscripcion:i.fecha, estado:i.estado, asistencia:!!i.asistencia}))}); break; }
+    case 'cancelact': { const ac=act(d.id); const paid=S.insc.filter(i=>i.actId===ac.id&&i.estado==='CONFIRMADA'&&(i.pagado||pagoDe('insc',i.id)?.estado==='COMPLETADO')).length;
+      modal(`<h3>¿Cancelar «${esc(ac.nombre)}»? ${tr('CU-010')}</h3><div class="note warn">Se avisará a todos los inscritos y se reembolsará automáticamente a los ${paid} que pagaron. ${tr('REGN-008')}</div>
+        <div class="row"><button class="btn r" data-act="cancelactok" data-id="${ac.id}">Cancelar actividad</button><button class="btn o" data-act="mclose">Volver</button></div>`); break; }
+    case 'cancelactok': mclose(); cancelActivity(d.id); break;
+    case 'unbuddy': { const s=S.users.find(x=>x.id===d.id); const b=S.buddies.find(x=>x.id===s.buddyId); s.buddyId=null; logOp('Quitar buddy', `${s.nombre} ← ${b?b.nombre:''}`); save(); render(); break; }
+    case 'upreset': S.route={name:'upload'}; render(); break;
+    case 'ttab': S.route={name:'treasury', tab:d.v}; render(); break;
+    case 'expinv': downloadJSON('registro_facturas.json', {exportado:new Date().toISOString(), facturas:S.facturas.map(f=>({numero:f.num, proveedor:f.proveedor, cif:f.cif, fechaEmision:f.fecha, concepto:f.concepto, iva:f.iva, total:f.total, estado:f.estado, drive:f.drive}))}); break;
+    case 'spf': S.route={name:'sponsors', f:d.v}; render(); break;
+    case 'spsel': S.route.sel=d.id; render(); break;
+    case 'exppart': downloadJSON('directorio_partners.json', {exportado:new Date().toISOString(), partners:S.partners.map(p=>({nombre:p.nombre, tipo:p.tipo, telefono:p.tel, email:p.email, descuento:p.descuento, inicio:p.inicio, fin:p.fin, activo:partnerActivo(p)}))}); break;
+    case 'sp': { const s=S.solicitudes.find(x=>x.id===d.id); s.estado=d.v; logOp(d.v==='APROBADA'?'Aprobar solicitud':'Rechazar solicitud', s.nombre); save(); render(); toast(d.v==='APROBADA'?'Solicitud aprobada. Se ha avisado a la empresa por correo.':'Solicitud rechazada. Se ha avisado a la empresa por correo.'); break; }
+    case 'subs': { const s=S.solicitudes.find(x=>x.id===d.id); s.estado='PENDIENTE_DE_SUBSANACIÓN'; s.subsFecha=new Date().toISOString(); s.subsMotivo=document.getElementById('tpl').value; logOp('Requerir subsanación', s.nombre+' · '+s.subsMotivo); save(); render(); toast('Requerimiento enviado a la empresa.'); break; }
+    case 'subsok': { const s=S.solicitudes.find(x=>x.id===d.id); s.estado='ENVIADA'; s.dosier=s.dosier.replace('.pdf','_v2.pdf'); if(!s.cif) s.cif='B41555123'; logOp('Subsanación recibida', s.nombre); save(); render(); toast('La empresa ha subsanado la solicitud.'); break; }
+    case 'subsexp': { const s=S.solicitudes.find(x=>x.id===d.id); s.subsFecha=new Date(Date.now()-30*DAY).toISOString(); save(); render(); toast('Plazo de 20 días hábiles vencido: solicitud rechazada automáticamente.'); break; }
+    case 'activate': { const s=S.solicitudes.find(x=>x.id===d.id); const ini=document.getElementById('sp-ini').value, fin=document.getElementById('sp-fin').value;
+      if(!ini||!fin||fin<=ini){ document.getElementById('sp-err').innerHTML='<div class="note err">⚠️ La fecha de fin del acuerdo debe ser posterior a la de inicio.</div>'; break; }
+      s.pagado=true; S.partners.push({id:nid('P'), nombre:s.nombre, tipo:s.tipo, tel:s.tel, email:s.email, descuento:s.descuento, desc:s.desc, inicio:new Date(ini+'T00:00').toISOString(), fin:new Date(fin+'T23:59').toISOString(), icon:'🤝'});
+      logOp('Activar partner', `${s.nombre} · ${ini} → ${fin}`);
+      save(); render(); toast(new Date(ini+'T00:00')<=new Date()?'Partner activo: ya aparece en el directorio público.':'Partner registrado: aparecerá en el directorio cuando empiece su vigencia.'); break; }
+    case 'cvf': S.route={name:'support', f:d.v}; render(); break;
+    case 'cvsel': S.route.sel=d.id; render(); break;
+    case 'resolve': { const c=S.convs.find(x=>x.id===d.id); c.estado='RESUELTA'; logOp('Resolver conversación', c.code); save(); render(); break; }
+    case 'incf': S.route={name:'incidents', f:d.v}; render(); break;
+    case 'incsel': S.route.sel=d.id; S.route.nuevo=false; render(); break;
+    case 'incnew': S.route.nuevo=d.v==='1'; S.route.st={}; render(); break;
+    case 'incstep': { const i=S.incidencias.find(x=>x.id===d.id);
+      if(d.v==='RESUELTA'){ const sol=document.getElementById('inc-sol').value.trim(); if(sol.length<10){ document.getElementById('inc-err').innerHTML='<div class="note err">⚠️ Describe la solución aplicada (al menos 10 caracteres) antes de marcarla como resuelta.</div>'; break; } i.solucion=sol; }
+      i.estado=d.v; logOp('Actualizar incidencia', `${i.id} → ${INC_S[d.v][1]}`); save(); render(); toast(`${i.id}: ${INC_S[d.v][1]}.`); break; }
+    case 'explog': downloadJSON('registro_operaciones.json', {exportado:new Date().toISOString(), operaciones:S.log}); break;
+    case 'delpost': S.social.posts=S.social.posts.filter(p=>p.id!==d.id); logOp('Eliminar publicación programada', d.id); save(); render(); break;
+    /* --- chatbot --- */
+    case 'quick': nesoAsk(t(d.q)); break;
+    case 'nesoclose': document.getElementById('neso').classList.remove('open'); break;
+    /* --- demo --- */
+    case 'demoas': document.getElementById('demo').classList.remove('open'); loginAs(d.id||null); break;
+    case 'reset': document.getElementById('demo').classList.remove('open');
+      modal(`<h3>¿Volver a los datos de ejemplo?</h3><div class="note warn">Se borrarán <b>todos los cambios guardados</b> en este navegador (usuarios, inscripciones, actividades, buddies…) y se cargarán de nuevo los datos de ejemplo. Si quieres conservarlos, descarga antes una copia de seguridad.</div>
+        <div class="row"><button class="btn r" data-act="resetok">Borrar y volver a los datos de ejemplo</button><button class="btn o" data-act="mclose">Cancelar</button></div>`); break;
+    case 'resetok': { const lang=S.lang, tr_=S.trace; S=Object.assign({}, seed(), {lang, trace:tr_}); mclose(); save(); render(); toast('Datos de ejemplo cargados de nuevo.'); break; }
+    case 'backup': downloadJSON('sigesn_copia_de_seguridad.json', dataPart()); break;
+    case 'restore': document.getElementById('restore-file').click(); break;
+    case 'delbuddy': { const b=S.buddies.find(x=>x.id===d.id); if(!b) break;
+      if(buddyLoad(b.id)>0){ S.route.st={err:`No se puede dar de baja a ${b.nombre}: todavía acompaña a ${buddyLoad(b.id)} estudiante(s). Quítale primero sus estudiantes.`}; render(); break; }
+      modal(`<h3>¿Dar de baja a ${esc(b.nombre)}?</h3><p class="muted">Dejará de aparecer como buddy disponible. Esta acción queda registrada.</p>
+        <div class="row"><button class="btn r" data-act="delbuddyok" data-id="${b.id}">Dar de baja</button><button class="btn o" data-act="mclose">Cancelar</button></div>`); break; }
+    case 'delbuddyok': { const b=S.buddies.find(x=>x.id===d.id); S.buddies=S.buddies.filter(x=>x.id!==d.id); logOp('Baja de buddy', b.nombre); mclose(); save(); render(); toast(`${b.nombre} ya no es buddy.`); break; }
+  }
+});
+document.addEventListener('change', e=>{
+  const el=e.target, a=el.dataset.act;
+  if(a==='trace'){ S.trace=el.checked; save(); render(); return; }
+  if(a==='att'){ const i=S.insc.find(x=>x.id===el.dataset.id); i.asistencia=el.checked; logOp('Registrar asistencia', `${insName(i)} · ${act(i.actId).nombre} · ${el.checked?'asistió':'no asistió'}`); save(); return; }
+  if(a==='upact'){ S.route.st=Object.assign({}, S.route.st, {act:el.value, serv:''}); delete S.route.st.err; save(); render(); return; }
+  if(a==='restorefile'){ const f=el.files[0]; if(!f) return; const rd=new FileReader();
+    rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(!d || d.v!==3 || !Array.isArray(d.users) || !Array.isArray(d.acts)) throw new Error();
+        applyData(d); logOp('Restaurar copia de seguridad', f.name); save(); document.getElementById('demo').classList.remove('open'); render(); toast('Copia de seguridad restaurada.'); }
+      catch(e){ toast('Ese archivo no es una copia de seguridad válida de SIGESN.'); } el.value=''; };
+    rd.readAsText(f); return; }
+  if(a==='budest'){ S.route.st={est:el.value}; render(); return; }
+  if(a==='upserv'){ S.route.st=Object.assign({}, S.route.st, {serv:el.value}); save(); return; }
+  if(el.type==='file'){ const f=el.files[0]; const box=el.closest('[data-drop]'); if(f && box) setFile(box,f); }
+});
+document.addEventListener('input', e=>{ if(e.target.dataset.act==='logq'){ S.route.q=e.target.value; const pos=e.target.selectionStart; render(); const n=document.querySelector('[data-act=logq]'); n.focus(); n.setSelectionRange(pos,pos); } });
+['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev, e=>{
+  const box=e.target.closest&&e.target.closest('[data-drop]'); if(!box) return;
+  e.preventDefault();
+  if(ev==='dragover') box.classList.add('over'); else box.classList.remove('over');
+  if(ev==='drop' && e.dataTransfer.files[0]) setFile(box, e.dataTransfer.files[0]);
+}));
+
+document.addEventListener('submit', e=>{
+  const fm=e.target, k=fm.dataset.form; if(!k) return; e.preventDefault();
+  const fd_=new FormData(fm), v=Object.fromEntries(fd_.entries()); const sub=e.submitter||lastSubmitter;
+  const u=me();
+  if(k==='login'){ const x=S.users.find(y=>y.email.toLowerCase()===String(v.email).trim().toLowerCase() && passOk(y, v.pass));
+    if(!x){ S.route.errs=[t('lg_bad')]; S.route.v={email:v.email}; render(); return; } delete S.route.errs; loginAs(x.id); }
+  if(k==='register'){
+    v.idiomas=fd_.getAll('idiomas'); v.rgpd=!!v.rgpd; const errs=[], bad=[];
+    const req={nombre:v.nombre,email:v.email,telefono:v.telefono,edad:v.edad,documento:v.documento,pais:v.pais,pass:v.pass};
+    Object.entries(req).forEach(([kk,val])=>{ if(!String(val||'').trim()) bad.push(kk); });
+    if(bad.length) errs.push(t('e_req'));
+    if(v.email && !/^\S+@\S+\.\S+$/.test(v.email)){ errs.push(t('e_mail')); bad.push('email'); }
+    else if(v.email && S.users.some(x=>x.email.toLowerCase()===v.email.trim().toLowerCase())){ errs.push(t('e_dupmail')); bad.push('email'); }
+    if(v.telefono && (v.telefono.replace(/\D/g,'').length<9)){ errs.push(t('e_phone')); bad.push('telefono'); }
+    if(v.edad && (+v.edad<16 || +v.edad>99)){ errs.push(t('e_age')); bad.push('edad'); }
+    if(v.pass && v.pass.length<8){ errs.push(t('e_pass')); bad.push('pass'); }
+    if(!v.idiomas.length){ errs.push(t('e_langs')); bad.push('idiomas'); }
+    if(!v.rgpd) errs.push(t('e_rgpd'));
+    if(errs.length){ const keep={...v}; delete keep.pass; S.route={name:'login', tab:'reg', v:keep, errs, bad}; render(); window.scrollTo(0,0); return; }
+    const nu={id:nid('u'), role:'estudiante', nombre:v.nombre.trim(), email:v.email.trim(), telefono:v.telefono.trim(), edad:+v.edad, documento:v.documento.trim(), pais:v.pais.trim(), programa:v.programa, duracion:+v.duracion||5, idiomas:v.idiomas, buddyId:null};
+    setPass(nu, v.pass); S.users.push(nu); logOp('Registro de estudiante', nu.email, nu); save(); loginAs(nu.id); }
+  if(k==='become'){
+    const box=fm.querySelector('[data-drop]'); const fname=fileInfo(box).name||(S.route.v&&S.route.v.dosier)||'';
+    const keep={nombre:v.nombre, tipo:v.tipo, cif:v.cif, tel:v.tel, email:v.email, descuento:v.descuento, desc:v.desc, dosier:fname, rgpd:!!v.rgpd};
+    const errs=[], bad=[];
+    ['nombre','cif','tel','email','descuento'].forEach(kk=>{ if(!String(v[kk]||'').trim()) bad.push(kk); });
+    if(bad.length) errs.push(t('e_req'));
+    if(v.cif && !/^[A-Za-z]\d{7}[A-Za-z0-9]$/.test(v.cif.trim())){ errs.push(t('e_cif')); bad.push('cif'); }
+    if(v.tel && v.tel.replace(/\D/g,'').length<9){ errs.push(t('e_phone')); bad.push('tel'); }
+    if(v.email && !/^\S+@\S+\.\S+$/.test(v.email)){ errs.push(t('e_mail')); bad.push('email'); }
+    if(v.descuento && (+v.descuento<1||+v.descuento>100)){ errs.push(t('e_disc')); bad.push('descuento'); }
+    if(!/\.pdf$/i.test(fname)){ errs.push(t('e_pdf')); bad.push('dosier'); }
+    if(!v.rgpd) errs.push(t('e_rgpd'));
+    if(errs.length){ S.route={name:'become', v:keep, errs, bad}; render(); window.scrollTo(0,0); return; }
+    const s={id:nid('SP'), nombre:v.nombre.trim(), tipo:v.tipo, cif:v.cif.trim().toUpperCase(), tel:v.tel, email:v.email, descuento:+v.descuento, desc:v.desc, dosier:fname, fecha:new Date().toISOString(), estado:'ENVIADA'};
+    S.solicitudes.push(s); logOp('Solicitud de patrocinio', s.nombre+' · '+s.id, {nombre:s.nombre+' (empresa)', role:''}); save(); S.route={name:'become', done:{n:s.nombre, ref:s.id}}; render(); window.scrollTo(0,0);
+  }
+  if(k==='pay'){ payDone(sub && sub.value==='1', v); }
+  if(k==='upload'){
+    const st=Object.assign({}, S.route.st); const box=fm.querySelector('[data-drop]');
+    const fi=st.file?{name:st.file, size:st.fsize}:fileInfo(box);
+    st.act=v.act; st.serv=v.serv;
+    if(!v.act||!v.serv||!fi.name){ st.err='Elige la actividad y el servicio contratado y adjunta la factura en PDF.'; S.route.st=st; render(); return; }
+    if(!/\.pdf$/i.test(fi.name)){ st.err=`«${fi.name}» no es un PDF. La factura debe subirse en formato PDF.`; S.route.st=st; render(); return; }
+    if(fi.size>MAX_PDF_MB*1048576){ st.err=`El archivo pesa ${(fi.size/1048576).toFixed(1)} MB y el máximo es ${MAX_PDF_MB} MB. Reduce su tamaño o escanéalo con menos resolución.`; S.route.st=st; render(); return; }
+    const sv=S.servicios.find(x=>x.id===v.serv);
+    const orig=S.facturas.find(f=>f.servId===sv.id && f.id==='F1');
+    const t0=performance.now();
+    const f = orig ? {...orig, id:nid('F')} : {id:nid('F'), servId:sv.id, concepto:sv.concepto, num:sv.pref+String(S.seq).padStart(4,'0'), fecha:new Date().toISOString().slice(0,10), cif:sv.cif, proveedor:sv.proveedor, iva:sv.iva, total:sv.total, estado:'PENDIENTE', subidaPor:u.id, conf:{}};
+    f.drive=`Tesorería/2026/${new Date().toLocaleDateString('es-ES',{month:'long'}).replace(/^./,c=>c.toUpperCase())}/${f.num}.pdf`;
+    S.route.st={phase:'proc', act:v.act, serv:v.serv}; render();
+    const here=()=>S.route.name==='upload' && S.route.st && S.route.st.phase==='proc';
+    setTimeout(()=>{ if(here()){ S.route.st.s1=true; render(); } },600);
+    setTimeout(()=>{ if(here()){ S.route.st.s2=true; render(); } },1600);
+    setTimeout(()=>{ if(here()){ S.route.st.s3=true; render(); } },2200);
+    setTimeout(()=>{ const dup=duplicada(f); f.tiempo=Math.round((performance.now()-t0)/100)/10;
+      if(!dup){ f.estado='PENDIENTE'; S.facturas.push(f); logOp('Subir factura', `${f.num} · ${f.proveedor} → Google Drive`); }
+      else logOp('Factura bloqueada', `${f.num} · duplicada (REGN-013)`);
+      if(here()){ S.route.st= dup?{phase:'dup', f}:{phase:'ok', f}; } save(); render(); },2700);
+  }
+  if(k==='newact'){
+    const errs=[], bad=[];
+    ['nombre','fecha','lugar','duracion','precio','aforo'].forEach(kk=>{ if(!String(v[kk]??'').trim()) bad.push(kk); });
+    if(bad.length) errs.push('Rellena los campos marcados con *.');
+    if(v.fecha && new Date(v.fecha)<=new Date()){ errs.push('La fecha de inicio debe ser futura.'); bad.push('fecha'); }
+    if(v.duracion && (+v.duracion<1||+v.duracion>72)){ errs.push('La duración debe estar entre 1 y 72 horas.'); bad.push('duracion'); }
+    if(v.precio!=='' && (isNaN(+v.precio)||+v.precio<0)){ errs.push('El precio no puede ser negativo (pon 0 si la actividad es gratuita).'); bad.push('precio'); }
+    if(v.aforo && (!Number.isInteger(+v.aforo)||+v.aforo<1||+v.aforo>500)){ errs.push('El aforo debe ser un número entero entre 1 y 500.'); bad.push('aforo'); }
+    if(v.nombre && S.acts.some(a=>a.nombre.trim().toLowerCase()===v.nombre.trim().toLowerCase() && a.fecha.slice(0,10)===new Date(v.fecha).toISOString().slice(0,10))){ errs.push('Ya existe una actividad con ese nombre el mismo día.'); bad.push('nombre'); }
+    if(errs.length){ S.route={name:'newact', v, errs, bad}; render(); window.scrollTo(0,0); return; }
+    const a={id:nid('A'), nombre:v.nombre.trim(), tipo:v.tipo, fecha:new Date(v.fecha).toISOString(), lugar:v.lugar.trim(), duracion:+v.duracion, precio:+v.precio, aforo:+v.aforo, estado:'PENDIENTE', desc:(v.desc||'').trim()||'Actividad organizada por ESN Sevilla.'};
+    S.acts.push(a); logOp('Crear actividad', `${a.nombre} · ${fd(a.fecha,true)} · ${a.aforo} plazas · ${a.precio?eur(a.precio):'gratuita'}`);
+    save(); go('panel'); toast(`Actividad «${a.nombre}» publicada en el catálogo.`); return;
+  }
+  if(k==='newbuddy'){
+    v.idiomas=fd_.getAll('idiomas'); const errs=[], bad=[];
+    ['nombre','email','telefono','edad','documento'].forEach(kk=>{ if(!String(v[kk]||'').trim()) bad.push(kk); });
+    if(bad.length) errs.push('Rellena los campos marcados con *.');
+    const mail=(v.email||'').trim().toLowerCase();
+    if(mail && !/^\S+@\S+\.\S+$/.test(mail)){ errs.push('El correo electrónico no tiene un formato válido (ejemplo: nombre@dominio.es).'); bad.push('email'); }
+    else if(mail && (S.users.some(x=>x.email.toLowerCase()===mail) || S.buddies.some(x=>(x.email||'').toLowerCase()===mail))){ errs.push('Ya existe un usuario o buddy con ese correo electrónico.'); bad.push('email'); }
+    if(v.telefono && v.telefono.replace(/\D/g,'').length<9){ errs.push('El teléfono debe tener al menos 9 cifras.'); bad.push('telefono'); }
+    if(v.edad && (+v.edad<18 || +v.edad>99)){ errs.push('Un buddy debe ser mayor de edad (entre 18 y 99 años).'); bad.push('edad'); }
+    if(v.documento){ const dn=dniOk(v.documento);
+      if(!dn.ok){ errs.push('El DNI/NIE no tiene un formato válido: 8 cifras y una letra (12345678A) o, si es NIE, X, Y o Z seguida de 7 cifras y una letra (X1234567A).'); bad.push('documento'); }
+      else if(S.buddies.some(x=>(x.documento||'').toUpperCase()===dn.limpio) || S.users.some(x=>(x.documento||'').toUpperCase()===dn.limpio)){ errs.push('Ya existe una persona registrada con ese DNI/NIE.'); bad.push('documento'); } }
+    if(!v.idiomas.length){ errs.push('Indica al menos un idioma: es necesario para emparejarlo con estudiantes (REGN-016).'); bad.push('idiomas'); }
+    if(errs.length){ S.route.nb={v, errs, bad}; S.route.st={}; render(); return; }
+    const b={id:nid('B'), nombre:v.nombre.trim(), email:mail, telefono:v.telefono.trim(), edad:+v.edad, documento:dniOk(v.documento).limpio, idiomas:v.idiomas, alta:new Date().toISOString()};
+    S.buddies.push(b); logOp('Alta de buddy', `${b.nombre} · ${b.idiomas.join(', ')}`); S.route.nb=null; S.route.st={}; save(); render(); toast(`${b.nombre} dado/a de alta como buddy.`); return;
+  }
+  if(k==='buddy'){
+    const st={est:v.est}; if(!v.est||!v.bud){ st.err='Elige un estudiante y un buddy.'; S.route.st=st; render(); return; }
+    const b=S.buddies.find(x=>x.id===v.bud), s=S.users.find(x=>x.id===v.est);
+    if(buddyLoad(b.id)>=MAX_BUDDY){ S.route.st={est:v.est, err:`${b.nombre} ya acompaña a ${MAX_BUDDY} estudiantes, que es el máximo permitido. Elige otro buddy. (REGN-012)`}; render(); return; }
+    if(!comunes(s,b).length){ S.route.st={est:v.est, err:`${s.nombre} (${s.idiomas.join(', ')}) y ${b.nombre} (${b.idiomas.join(', ')}) no hablan ningún idioma en común, así que no se pueden emparejar. Elige otro buddy. (REGN-016)`}; render(); return; }
+    s.buddyId=b.id; notify(s.id, `Ya tienes buddy: ${b.nombre}. Te escribirá pronto.`, `You now have a buddy: ${b.nombre}. They will contact you soon.`);
+    logOp('Asignar buddy', `${s.nombre} → ${b.nombre} · idioma común: ${comunes(s,b).join(', ')}`); S.route.st={}; save(); render(); toast(`${s.nombre} asignado/a a ${b.nombre}.`);
+  }
+  if(k==='invoice'){
+    const f=S.facturas.find(x=>x.id===S.route.id); const action=sub&&sub.value;
+    const nf={...f, concepto:v.concepto.trim(), num:v.num.trim(), fecha:v.fecha, cif:v.cif.trim().toUpperCase(), iva:+v.iva, total:+v.total};
+    if(!nf.concepto||!nf.num||!nf.fecha||!nf.cif||!(nf.total>0)){ S.route.err='Faltan datos: rellena concepto, número, fecha y CIF, y comprueba que el total es mayor que 0.'; render(); return; }
+    if(!/^[A-Z]\d{7}[A-Z0-9]$/.test(nf.cif)){ S.route.err='El CIF debe tener una letra y 8 caracteres (ejemplo: B41234567).'; render(); return; }
+    if(![0,4,10,21].includes(nf.iva)){ S.route.err='El tipo de IVA debe ser 0, 4, 10 o 21 %.'; render(); return; }
+    const dup=duplicada(nf, f.id); if(dup){ S.route.err=`Ya existe la factura ${dup.num} del CIF ${dup.cif} con la misma fecha: no se puede registrar dos veces (REGN-013).`; render(); return; }
+    Object.assign(f, nf); f.conf={};
+    if(action==='validate'){ f.estado='VALIDADA'; logOp('Validar factura', `${f.num} · ${f.proveedor} · ${eur(f.total)}`); save(); toast(`Factura ${f.num} validada y registrada.`); go('treasury'); }
+    else { S.route.err=''; logOp('Corregir datos de factura', f.num); save(); render(); toast('Correcciones guardadas.'); }
+  }
+  if(k==='reply'){ const c=S.convs.find(x=>x.id===S.route.sel)||S.convs.filter(x=>x.estado===(S.route.f||'DERIVADA')).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha))[0]; if(!c||!v.txt.trim()) return;
+    c.msgs.push({de:'vol', txt:v.txt.trim(), t:new Date().toISOString()}); c.estado='RESPONDIDA'; S.route.sel=c.id; S.route.f='RESPONDIDA'; logOp('Responder conversación', c.code); save(); render(); toast('Respuesta enviada al chat del estudiante.'); }
+  if(k==='incident'){
+    const detalle=(v.detalle||'').trim(); if(detalle.length<10){ S.route.st={err:'Describe qué ha pasado (al menos 10 caracteres).', detalle, fecha:v.fecha}; render(); return; }
+    if(!v.fecha || new Date(v.fecha)>new Date()){ S.route.st={err:'La fecha del suceso no puede estar vacía ni ser futura.', detalle, fecha:v.fecha}; render(); return; }
+    let impl=null; if(v.impl){ const [tt,iid]=v.impl.split('|'); const o=S.users.find(x=>x.id===iid)||S.buddies.find(x=>x.id===iid)||S.partners.find(x=>x.id===iid); impl={t:tt, id:iid, nombre:o?o.nombre:iid}; }
+    const num='INC-'+String(S.incidencias.length+1).padStart(4,'0');
+    S.incidencias.push({id:num, tipo:v.tipo, detalle, implicado:impl, fecha:new Date(v.fecha).toISOString(), estado:'ABIERTA', solucion:'', autor:u.nombre});
+    logOp('Registrar incidencia', `${num} · ${INC_T[v.tipo]}`); S.route={name:'incidents', f:'ACTIVAS', sel:num}; save(); render(); toast(`Incidencia ${num} registrada.`);
+  }
+  if(k==='post'){ const pls=[...fm.querySelectorAll('[name=pl]:checked')].map(x=>x.value);
+    let err=''; if(!v.texto.trim()) err='Escribe el texto de la publicación.'; else if(!pls.length) err='Elige al menos una plataforma.'; else if(!v.fecha||new Date(v.fecha)<=new Date()) err='Elige una fecha y hora futuras para la publicación.';
+    if(err){ S.route.err=err; render(); return; }
+    S.social.posts.push({id:nid('PO'), texto:v.texto.trim(), plats:pls, fecha:new Date(v.fecha).toISOString(), actId:v.act||null}); S.route.err=''; logOp('Programar publicación', pls.join(', ')+' · '+fd(new Date(v.fecha).toISOString(),true)); save(); render(); toast(`Publicación programada en ${pls.join(', ')}.`); }
+  if(k==='neso'){ const q=(v.txt||'').trim(); if(q) nesoAsk(q); }
+});
+
+document.getElementById('neso-btn').addEventListener('click',()=>{ const n=document.getElementById('neso'); n.classList.toggle('open'); renderNeso(); });
+document.getElementById('demo-btn').addEventListener('click',()=>document.getElementById('demo').classList.toggle('open'));
+
+window.addEventListener('storage', e=>{ // otra pestaña de este navegador ha guardado cambios
+  if(e.key!==STORE || !e.newValue) return;
+  try{ const d=JSON.parse(e.newValue); if(d && d.v===3){ applyData(d); const a=document.activeElement; if(!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) render(); } }catch(_){}
+});
+boot();
+</script>
+</body>
+
+</html>
