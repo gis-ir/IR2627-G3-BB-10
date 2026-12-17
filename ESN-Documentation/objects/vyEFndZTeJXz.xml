@@ -10,7 +10,7 @@
     <markdownProperty name="description" category="detail"><![CDATA[]]></markdownProperty>
     <stringProperty name="phone-number" category="detail"><![CDATA[+34 680 737 979]]></stringProperty>
     <stringProperty name="email" category="detail"><![CDATA[junta@esnsevilla.org (gestión general) o info@esnsevilla.org]]></stringProperty>
-    <urlProperty name="web" category="detail"><![CDATA[https://www.esn-spain.org]]></urlProperty>
+    <urlProperty name="web" category="detail"><![CDATA[https://esnsevilla.org]]></urlProperty>
     <fileProperty name="logo" category="detail" tooltip="file-info"><![CDATA[images.jpg]]></fileProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

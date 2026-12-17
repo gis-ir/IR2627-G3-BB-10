@@ -11,7 +11,7 @@
     <fileProperty name="file" category="detail" tooltip="file-info"><![CDATA[arquitectura_SIGESN.png]]></fileProperty>
     <urlProperty name="url" category="detail"><![CDATA[]]></urlProperty>
     <integerProperty name="width" category="detail" tooltip="width-info">100</integerProperty>
-    <markdownProperty name="description" category="detail"><![CDATA[Arquitectura lógica en tres capas de SIGESN y sistemas externos con los que se integra.]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Arquitectura lógica en tres capas de SIGESN, desplegada sobre el entorno LAMP, y sistemas externos con los que se integra.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

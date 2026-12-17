@@ -12,8 +12,8 @@
     <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author"/>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="result-type" category="detail" tooltip="result-type"><![CDATA[]]></markdownProperty>
-    <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema permite a un voluntario encargado de gestionar las actividades, eliminar una actividad del sistema, borrandola del registro e impidiendo que otros usuarios puedan verla]]></markdownProperty>
-    <markdownProperty name="precondition" category="pre-post"><![CDATA[La actividad que se desea borrar debe existir dentro del sistema y debe estar abierta a inscripciones]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema permite a un coordinador de actividades cancelar una actividad que todavía no ha empezado. La actividad no se borra del registro: pasa al estado cancelada, deja de admitir inscripciones y se notifica a todos los inscritos]]></markdownProperty>
+    <markdownProperty name="precondition" category="pre-post"><![CDATA[La actividad debe existir dentro del sistema y encontrarse en estado pendiente]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[La actividad queda registrada como cancelada dentro del sistema. Los pagos relacionados con las inscripciones, si es que los hubo, son reembolsados automáticamente]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>

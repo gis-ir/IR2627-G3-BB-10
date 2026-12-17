@@ -6,7 +6,7 @@
     <traceProperty name="actor" category="general" acceptedTargets="system-actor" traceType=":Proteus-dependency" maxTargetsNumber="1">
       <trace target="k5nwGNxRHuw4" traceType=":Proteus-dependency"/>
     </traceProperty>
-    <markdownProperty name="description" category="general" tooltip="actor-action-description"><![CDATA[cobra el importe.]]></markdownProperty>
+    <markdownProperty name="description" category="general" tooltip="actor-action-description"><![CDATA[confirma el pago en la pasarela externa.]]></markdownProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children/>

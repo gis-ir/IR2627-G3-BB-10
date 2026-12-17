@@ -13,7 +13,7 @@
       <trace target="UCQb9gvj6rH8" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <markdownProperty name="description" category="detail" tooltip="use-case-description"><![CDATA[El sistema se comportará como se describe en el siguiente caso de uso cuando un estudiante internacional quira cancelar una de sus inscripciones.]]></markdownProperty>
+    <markdownProperty name="description" category="detail" tooltip="use-case-description"><![CDATA[El sistema se comportará como se describe en el siguiente caso de uso cuando un estudiante internacional quiera cancelar una de sus inscripciones.]]></markdownProperty>
     <booleanProperty name="is-abstract" category="detail" tooltip="is-abstract-use-case">false</booleanProperty>
     <unitProperty name="frequency" category="detail" tooltip="frequency" units="year month week day hour minute second millisecond">
       <value>0.0</value>

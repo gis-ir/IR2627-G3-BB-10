@@ -7,7 +7,7 @@
     <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author"/>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="text" category="detail"><![CDATA[La interfaz de usuario de SIGESN se ha diseñado bajo un enfoque web adaptativo (responsive), permitiendo su uso fluido tanto desde ordenadores de escritorio en las oficinas de ESN Sevilla como desde dispositivos móviles durante el desarrollo de las actividades.
-Para facilitar la curva de aprendizaje ante la alta rotación semestral de voluntarios, la navegación se estructura mediante menús laterales claros y una separación estricta de vistas según el rol autenticado (EstudianteInternacional, Voluntario, Tesorero, GestorPatrocinios). Asimismo, el widget del asistente virtual permanece accesible de forma persistente en la zona pública para resolver dudas inmediatas en español e inglés.]]></markdownProperty>
+Para facilitar la curva de aprendizaje ante la alta rotación semestral de voluntarios, la navegación se estructura mediante menús laterales claros y una separación estricta de vistas según el rol autenticado (EstudianteInternacional, CoordinadorActividades, Tesorero, GestorPatrocinios y social media manager). Asimismo, el widget del asistente virtual permanece accesible de forma persistente en la zona pública para resolver dudas inmediatas en español e inglés.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

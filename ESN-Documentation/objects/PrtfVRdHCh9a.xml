@@ -6,50 +6,55 @@
     <stringProperty name="version" category="general"><![CDATA[1.0]]></stringProperty>
     <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author"/>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <markdownProperty name="text" category="detail"><![CDATA[- **Portal Público y *Widget* *Bot*:**
-    - *Actor principal:* Estudiante / Visitante.
-    - *Subsistema:* Soporte Automatizado (*SUBS-005*).
-    - *Trazabilidad:* RQG-005, RQG-009, CU-010, CU-011.
+    <markdownProperty name="text" category="detail"><![CDATA[- **Portal público y asistente virtual:**
+    - *Actor principal:* Visitante / Estudiante Internacional.
+    - *Subsistema:* Soporte al estudiante.
+    - *Trazabilidad:* <a href="#tgALSo4HDADY" onclick="selectAndNavigate('tgALSo4HDADY', event)">RQG-005</a>, <a href="#zusf39YFW6hy" onclick="selectAndNavigate('zusf39YFW6hy', event)">REGCS-003</a>, <a href="#4ViJ7mHHLc2F" onclick="selectAndNavigate('4ViJ7mHHLc2F', event)">CU-008</a>, <a href="#TvoBBugHHMEC" onclick="selectAndNavigate('TvoBBugHHMEC', event)">RQNF-005</a>.
 
-- **Formulario de Patrocinio:**
+- **Catálogo y detalle de actividad, inscripción y pasarela de pago:**
+    - *Actor principal:* Estudiante Internacional.
+    - *Subsistema:* Gestión de Actividades y Usuarios (<a href="#y9tn7js2yq6D" onclick="selectAndNavigate('y9tn7js2yq6D', event)">SUBS-001</a>).
+    - *Trazabilidad:* <a href="#UFgity5Fa4JS" onclick="selectAndNavigate('UFgity5Fa4JS', event)">RQG-001</a>, <a href="#6z36SDVfbhiq" onclick="selectAndNavigate('6z36SDVfbhiq', event)">CU-001</a>, <a href="#JozA25XGV2Fi" onclick="selectAndNavigate('JozA25XGV2Fi', event)">CU-003</a>, <a href="#3hhFUtWGsJRd" onclick="selectAndNavigate('3hhFUtWGsJRd', event)">REGN-001</a>, <a href="#viXYi92Unnam" onclick="selectAndNavigate('viXYi92Unnam', event)">REGN-003</a>, <a href="#aYcPhsGSBhTv" onclick="selectAndNavigate('aYcPhsGSBhTv', event)">REGN-006</a>, <a href="#invd63SUZZiX" onclick="selectAndNavigate('invd63SUZZiX', event)">REGN-007</a>, <a href="#a9Gb2mBQZABu" onclick="selectAndNavigate('a9Gb2mBQZABu', event)">REGN-015</a>, <a href="#CXfXp7P4qRGZ" onclick="selectAndNavigate('CXfXp7P4qRGZ', event)">RQIS-001</a>.
+
+- **Mi ESNCard y Mis actividades:**
+    - *Actor principal:* Estudiante Internacional.
+    - *Subsistema:* Gestión de Actividades y Usuarios (<a href="#y9tn7js2yq6D" onclick="selectAndNavigate('y9tn7js2yq6D', event)">SUBS-001</a>).
+    - *Trazabilidad:* <a href="#4ZBjiH6CFNCL" onclick="selectAndNavigate('4ZBjiH6CFNCL', event)">RQG-004</a>, <a href="#mnAnVA6Rbp5j" onclick="selectAndNavigate('mnAnVA6Rbp5j', event)">CU-002</a>, <a href="#yksqztWGMUTa" onclick="selectAndNavigate('yksqztWGMUTa', event)">CU-004</a>, <a href="#JgwY7sEsgwJq" onclick="selectAndNavigate('JgwY7sEsgwJq', event)">CU-005</a>, <a href="#qcS7fFAoSeX2" onclick="selectAndNavigate('qcS7fFAoSeX2', event)">REGN-002</a>, <a href="#fDUEdubvCKFD" onclick="selectAndNavigate('fDUEdubvCKFD', event)">REGN-004</a>, <a href="#paSKfunEpkpz" onclick="selectAndNavigate('paSKfunEpkpz', event)">REGN-005</a>, <a href="#MVVa4sgUBMmF" onclick="selectAndNavigate('MVVa4sgUBMmF', event)">REGN-009</a>.
+
+- **Formulario de solicitud de patrocinio:**
     - *Actor principal:* Empresa Patrocinadora.
-    - *Subsistema:* Gestión de Patrocinios (*SUBS-004*).
-    - *Trazabilidad:* RQG-003, RQG-008, CU-006, ENT-017.
+    - *Subsistema:* Gestión de Patrocinios (<a href="#RxyXkDiGX3oE" onclick="selectAndNavigate('RxyXkDiGX3oE', event)">SUBS-004</a>).
+    - *Trazabilidad:* <a href="#wCsNByUPVcAC" onclick="selectAndNavigate('wCsNByUPVcAC', event)">RQG-003</a>, <a href="#po7jFqtSfJyx" onclick="selectAndNavigate('po7jFqtSfJyx', event)">CU-006</a>, <a href="#zgrquV8ZZ6GL" onclick="selectAndNavigate('zgrquV8ZZ6GL', event)">REGCS-002</a>, <a href="#Ud4rTE4bxCUh" onclick="selectAndNavigate('Ud4rTE4bxCUh', event)">RQNF-019</a>.
 
-- **Catálogo y Detalle de Actividad:**
-    - *Actor principal:* Estudiante Internacional.
-    - *Subsistema:* Actividades y Usuarios (*SUBS-001*).
-    - *Trazabilidad:* RQG-001, REGN-001, REGN-003, ENT-004.
+- **Panel principal, nueva actividad y buddy system:**
+    - *Actor principal:* Coordinador de actividades.
+    - *Subsistema:* Gestión de Actividades y Usuarios (<a href="#y9tn7js2yq6D" onclick="selectAndNavigate('y9tn7js2yq6D', event)">SUBS-001</a>).
+    - *Trazabilidad:* <a href="#8KpiDvnvwSVo" onclick="selectAndNavigate('8KpiDvnvwSVo', event)">RQF-004</a>, <a href="#9t9nW8gYug6w" onclick="selectAndNavigate('9t9nW8gYug6w', event)">RQF-005</a>, <a href="#Bz8eFaw7TB4s" onclick="selectAndNavigate('Bz8eFaw7TB4s', event)">RQF-006</a>, <a href="#5yFtf8Bg6Pgm" onclick="selectAndNavigate('5yFtf8Bg6Pgm', event)">RQF-007</a>, <a href="#5ouxtFFYWWsi" onclick="selectAndNavigate('5ouxtFFYWWsi', event)">CU-009</a>, <a href="#quVYzygU3isB" onclick="selectAndNavigate('quVYzygU3isB', event)">CU-010</a>, <a href="#G7das77PKDZ3" onclick="selectAndNavigate('G7das77PKDZ3', event)">CU-011</a>, <a href="#cA4kTbk7BS5d" onclick="selectAndNavigate('cA4kTbk7BS5d', event)">REGN-008</a>, <a href="#kN6ZuqaTKwxx" onclick="selectAndNavigate('kN6ZuqaTKwxx', event)">REGN-012</a>, <a href="#nLMZ6nEeDg3u" onclick="selectAndNavigate('nLMZ6nEeDg3u', event)">REGN-016</a>.
 
-- **Perfil de Estudiante y ESNcard:**
-    - *Actor principal:* Estudiante Internacional.
-    - *Subsistema:* Actividades y Usuarios (*SUBS-001*).
-    - *Trazabilidad:* RQG-004, REGN-004, REGN-009, ENT-007.
+- **Subida de factura y revisión por tesorería:**
+    - *Actor principal:* Voluntario / Tesorero.
+    - *Subsistema:* Tesorería (<a href="#KJujuByauu6Q" onclick="selectAndNavigate('KJujuByauu6Q', event)">SUBS-003</a>).
+    - *Trazabilidad:* <a href="#CPafjqU5crk2" onclick="selectAndNavigate('CPafjqU5crk2', event)">RQG-002</a>, <a href="#NvviuKJsA4ZH" onclick="selectAndNavigate('NvviuKJsA4ZH', event)">CU-007</a>, <a href="#Bx9JVxnFddMW" onclick="selectAndNavigate('Bx9JVxnFddMW', event)">REGCS-001</a>, <a href="#utP7tt8aREnz" onclick="selectAndNavigate('utP7tt8aREnz', event)">RQF-003</a>, <a href="#bZREJAbs5GpR" onclick="selectAndNavigate('bZREJAbs5GpR', event)">REGN-013</a>, <a href="#w4EFAtB69eGY" onclick="selectAndNavigate('w4EFAtB69eGY', event)">RQNF-012</a>, <a href="#kP9jXXL4sjrq" onclick="selectAndNavigate('kP9jXXL4sjrq', event)">RQIS-002</a>, <a href="#5ZXk9FehN3h7" onclick="selectAndNavigate('5ZXk9FehN3h7', event)">RQIS-006</a>.
 
-- **Subida de Factura PDF:**
-    - *Actor principal:* Voluntario de Actividades.
-    - *Subsistema:* Tesorería (*SUBS-003*).
-    - *Trazabilidad:* RQG-002, RQG-007, CU-001, CU-002.
-
-- **Validación OCR de Facturas:**
-    - *Actor principal:* Tesorero.
-    - *Subsistema:* Tesorería (*SUBS-003*).
-    - *Trazabilidad:* OBJN-002, CU-003, CU-004, CU-005, ENT-014.
-
-- **Gestión de Solicitudes de *Partner*:**
+- **Gestión de solicitudes de patrocinio:**
     - *Actor principal:* Gestor de Patrocinios.
-    - *Subsistema:* Gestión de Patrocinios (*SUBS-004*).
-    - *Trazabilidad:* CU-007, CU-008, CU-009, REGN-010, REGN-011.
+    - *Subsistema:* Gestión de Patrocinios (<a href="#RxyXkDiGX3oE" onclick="selectAndNavigate('RxyXkDiGX3oE', event)">SUBS-004</a>).
+    - *Trazabilidad:* <a href="#ek5Tys4fRzR6" onclick="selectAndNavigate('ek5Tys4fRzR6', event)">RQF-001</a>, <a href="#2u3JJMHG6TCC" onclick="selectAndNavigate('2u3JJMHG6TCC', event)">REGN-010</a>, <a href="#yGbP95pwYxiJ" onclick="selectAndNavigate('yGbP95pwYxiJ', event)">REGN-011</a>.
 
-- **Bandeja de Soporte Humano:**
+- **Bandeja de soporte humano:**
     - *Actor principal:* Voluntario.
-    - *Subsistema:* Soporte Automatizado (*SUBS-005*).
-    - *Trazabilidad:* CU-012, CU-013, REGN-014.
+    - *Subsistema:* Soporte al estudiante.
+    - *Trazabilidad:* <a href="#4ViJ7mHHLc2F" onclick="selectAndNavigate('4ViJ7mHHLc2F', event)">CU-008</a>, <a href="#5DWrqmtBZAER" onclick="selectAndNavigate('5DWrqmtBZAER', event)">RQF-002</a>, <a href="#9X5eUQ7adxHZ" onclick="selectAndNavigate('9X5eUQ7adxHZ', event)">REGN-014</a>, <a href="#9CPVTjnhaJhn" onclick="selectAndNavigate('9CPVTjnhaJhn', event)">RQI-010</a>.
 
-- ***Dashboard* de Redes Sociales:**
+- **Dashboard de redes sociales:**
+    - *Actor principal:* Social media manager (<a href="#vnw5mEUfWUnw" onclick="selectAndNavigate('vnw5mEUfWUnw', event)">ACT-009</a>).
+    - *Subsistema:* Gestión de las Redes Sociales (<a href="#597Bwewu4PJF" onclick="selectAndNavigate('597Bwewu4PJF', event)">SUBS-002</a>).
+    - *Trazabilidad:* <a href="#PsTQxakNvhgF" onclick="selectAndNavigate('PsTQxakNvhgF', event)">RQG-006</a>, <a href="#EyP5nrTdRAJK" onclick="selectAndNavigate('EyP5nrTdRAJK', event)">RQIS-003</a>.
+
+- **Incidencias y registro de operaciones:**
     - *Actor principal:* Voluntario.
-    - *Subsistema:* Redes Sociales (*SUBS-002*).
-    - *Trazabilidad:* RQG-006.]]></markdownProperty>
+    - *Subsistema:* Transversal a los subsistemas.
+    - *Trazabilidad:* <a href="#j6ommGahSLNX" onclick="selectAndNavigate('j6ommGahSLNX', event)">RQI-011</a>, <a href="#2sS2ysDKPkPg" onclick="selectAndNavigate('2sS2ysDKPkPg', event)">RQF-008</a>, <a href="#4y7Pbk5zAyAi" onclick="selectAndNavigate('4y7Pbk5zAyAi', event)">RQNF-016</a>, <a href="#B26wAsDC4naj" onclick="selectAndNavigate('B26wAsDC4naj', event)">RQNF-015</a>.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

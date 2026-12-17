@@ -8,7 +8,7 @@
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="text" category="detail"><![CDATA[Como en cualquier otra organización o empresa, el entorno hardware se compone de los portátiles, ordenadores de sobremesa y dispositivos móviles, bien propiedad de los propios trabajadores de la organización, o bien provistos por parte de las universidades.
 
-En este sentido, aunque la organización utiliza almacenamiento en la nube, servicios de correo electrónico y demás, no posee ninguna infraestructura para ello, como un servidor, o una red interna, lo cuál es lógico, porque de momento la organización carece de la necesidad de montar algo de ese calibre.
+En este sentido, aunque la organización utiliza almacenamiento en la nube, servicios de correo electrónico y demás, no posee ninguna infraestructura para ello, como un servidor, o una red interna, lo cual es lógico, porque de momento la organización carece de la necesidad de montar algo de ese calibre.
 
 De tal manera, que con los dispositivos mencionados anteriormente, los voluntarios desarrollan su trabajo con normalidad, y no parecen tener la necesidad de empezar a usar infraestructura a mayores, con las molestias que eso conlleva.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>

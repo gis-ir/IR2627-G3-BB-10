@@ -20,21 +20,31 @@
 
 - **FAQ:** *Frequently Asked Questions* (Preguntas Frecuentes).
 
+- **HTTPS:** *Hypertext Transfer Protocol Secure* (protocolo seguro de transferencia de hipertexto).
+
 - **IA:** Inteligencia Artificial.
 
 - **IVA:** Impuesto sobre el Valor Añadido.
 
+- **JSON:** *JavaScript Object Notation*, formato de texto usado para exportar los registros del sistema.
+
 - **KPI:** *Key Performance Indicator* (Indicador Clave de Rendimiento).
 
-- **LAMP:** entorno de software y plataforma proporcionada por ESN Internacional para el registro de estudiantes.
+- **LAMP:** *Linux, Apache, MySQL y PHP*, conjunto de software libre sobre el que ESN Internacional ofrece a las secciones locales su plataforma de registro de estudiantes.
 
-- **MADEJA:** Metodología para el Análisis, Diseño y Evaluación de sistemas software con Justificación y Argumentación.
+- **MADEJA:** Marco de Desarrollo de la Junta de Andalucía, metodología en la que se basan las plantillas de Proteus usadas en este documento.
 
 - **NIE:** Número de Identidad de Extranjero.
+
+- **OAuth:** *Open Authorization*, protocolo de autorización usado para conectar con la API de Google Drive.
 
 - **OCR:** *Optical Character Recognition* (Reconocimiento Óptico de Caracteres).
 
 - **PDF:** *Portable Document Format*.
+
+- **REST:** *Representational State Transfer*, estilo de API web usado para comunicarse con el asistente virtual.
+
+- **RGPD:** Reglamento General de Protección de Datos.
 
 - **SIGESN:** Sistema Integral de Gestión para ESN Sevilla.
 

@@ -14,33 +14,37 @@ A partir de la arquitectura definida del sistema, las pantallas se organizan en 
 
 - **1. Zona Pública (sin inicio de sesión):**
 
-    - *Portal Web Público (Inicio):* pantalla principal de acceso abierto que integra de forma persistente el *widget* del asistente virtual / *bot* 24/7 (RQG-009).
+    - *Portal Web Público (Inicio):* pantalla principal de acceso abierto que integra de forma persistente el *widget* del asistente virtual / *bot* 24/7 (<a href="#zusf39YFW6hy" onclick="selectAndNavigate('zusf39YFW6hy', event)">REGCS-003</a>).
 
     - *Catálogo de Actividades → Detalle de Actividad:* consulta abierta de los eventos y viajes disponibles junto con su información detallada.
 
-    - *Directorio de Partners y Formulario de Solicitud de Patrocinio (RQG-008):* listado de establecimientos colaboradores y formulario público para empresas interesadas en colaborar.
+    - *Directorio de Partners y Formulario de Solicitud de Patrocinio (<a href="#zgrquV8ZZ6GL" onclick="selectAndNavigate('zgrquV8ZZ6GL', event)">REGCS-002</a>, <a href="#po7jFqtSfJyx" onclick="selectAndNavigate('po7jFqtSfJyx', event)">CU-006</a>):* listado de establecimientos colaboradores y formulario público para empresas interesadas en colaborar.
 
-    - *Login / Registro:* punto de autenticación y alta de usuarios en la plataforma.
+    - *Login / Registro:* punto de autenticación y alta de usuarios en la plataforma (<a href="#chcHFGFNEUag" onclick="selectAndNavigate('chcHFGFNEUag', event)">RQNF-017</a>).
 
-- **2. Área Privada — Estudiante Internacional (ENT-002):**
+- **2. Área Privada — Estudiante Internacional (<a href="#9WEgVohYLWoG" onclick="selectAndNavigate('9WEgVohYLWoG', event)">ENT-002</a>):**
 
-    - *Perfil / Mi ESNCard (ENT-007):* solicitud de la tarjeta, consulta de su estado y control de la fecha de caducidad.
+    - *Perfil / Mi ESNCard (<a href="#JnjWpNSwMwrL" onclick="selectAndNavigate('JnjWpNSwMwrL', event)">ENT-007</a>, <a href="#mnAnVA6Rbp5j" onclick="selectAndNavigate('mnAnVA6Rbp5j', event)">CU-002</a>):* solicitud de la tarjeta, consulta de su estado y control de la fecha de caducidad.
 
-    - *Inscripción y Pasarela de Pago (ENT-005, ENT-008):* formalización de plazas en actividades y abono de cuotas o membresías.
+    - *Inscripción y Pasarela de Pago (<a href="#Q49dgf3rbsBp" onclick="selectAndNavigate('Q49dgf3rbsBp', event)">ENT-005</a>, <a href="#Zfr7qE4f79Ck" onclick="selectAndNavigate('Zfr7qE4f79Ck', event)">ENT-008</a>, <a href="#6z36SDVfbhiq" onclick="selectAndNavigate('6z36SDVfbhiq', event)">CU-001</a>, <a href="#JozA25XGV2Fi" onclick="selectAndNavigate('JozA25XGV2Fi', event)">CU-003</a>):* formalización de plazas en actividades y abono de cuotas o membresías.
 
-    - *Mis Actividades y Valoraciones (ENT-006):* historial de participación y publicación de puntuaciones y comentarios una vez finalizada cada actividad.
+    - *Mis Actividades y Valoraciones (<a href="#dydcgCY5pezV" onclick="selectAndNavigate('dydcgCY5pezV', event)">ENT-006</a>, <a href="#yksqztWGMUTa" onclick="selectAndNavigate('yksqztWGMUTa', event)">CU-004</a>, <a href="#JgwY7sEsgwJq" onclick="selectAndNavigate('JgwY7sEsgwJq', event)">CU-005</a>):* historial de participación y publicación de puntuaciones y comentarios una vez finalizada cada actividad.
 
-- **3. Área Privada y Panel de Gestión — Voluntarios (ENT-003):**
+- **3. Área Privada y Panel de Gestión — Voluntarios (<a href="#skoNvdzYkkWL" onclick="selectAndNavigate('skoNvdzYkkWL', event)">ENT-003</a>):**
 
-    - *Subida de Facturas PDF (RQG-007):* interfaz para que los voluntarios de actividades adjunten los justificantes de gasto.
+    - *Panel del Coordinador de Actividades (<a href="#tbYwy2F4xysv" onclick="selectAndNavigate('tbYwy2F4xysv', event)">ENT-010</a>):* indicadores del día, creación y cancelación de actividades, listado de inscritos, registro de asistencia, valoraciones y *buddy system* (<a href="#5yFtf8Bg6Pgm" onclick="selectAndNavigate('5yFtf8Bg6Pgm', event)">RQF-007</a>, <a href="#5ouxtFFYWWsi" onclick="selectAndNavigate('5ouxtFFYWWsi', event)">CU-009</a>, <a href="#quVYzygU3isB" onclick="selectAndNavigate('quVYzygU3isB', event)">CU-010</a>, <a href="#G7das77PKDZ3" onclick="selectAndNavigate('G7das77PKDZ3', event)">CU-011</a>).
 
-    - *Panel de Tesorería (ENT-013):* listado de facturas recibidas y vista para revisar, corregir y validar los datos extraídos mediante OCR (CU-004, CU-005).
+    - *Subida de Facturas PDF (<a href="#Bx9JVxnFddMW" onclick="selectAndNavigate('Bx9JVxnFddMW', event)">REGCS-001</a>, <a href="#NvviuKJsA4ZH" onclick="selectAndNavigate('NvviuKJsA4ZH', event)">CU-007</a>):* interfaz para que los voluntarios de actividades adjunten los justificantes de gasto.
 
-    - *Panel de Gestión de Patrocinios (ENT-015):* evaluación, solicitud de subsanación y aprobación o rechazo de solicitudes de colaboración (CU-007 a CU-009).
+    - *Panel de Tesorería (<a href="#i7SqQPbYfNWL" onclick="selectAndNavigate('i7SqQPbYfNWL', event)">ENT-013</a>):* listado de facturas recibidas y vista para revisar, corregir y validar los datos extraídos mediante OCR (<a href="#NvviuKJsA4ZH" onclick="selectAndNavigate('NvviuKJsA4ZH', event)">CU-007</a>).
 
-    - *Bandeja de Soporte Humano:* gestión de conversaciones derivadas desde el asistente virtual cuando requieren atención personalizada (CU-012, CU-013).
+    - *Panel de Gestión de Patrocinios (<a href="#ydct6F9LB2zk" onclick="selectAndNavigate('ydct6F9LB2zk', event)">ENT-015</a>):* evaluación, solicitud de subsanación y aprobación o rechazo de solicitudes de colaboración (<a href="#ek5Tys4fRzR6" onclick="selectAndNavigate('ek5Tys4fRzR6', event)">RQF-001</a>, <a href="#yGbP95pwYxiJ" onclick="selectAndNavigate('yGbP95pwYxiJ', event)">REGN-011</a>).
 
-    - *Dashboard de Redes Sociales (RQG-006):* planificación de publicaciones multiplataforma y seguimiento de estadísticas de interacción.]]></markdownProperty>
+    - *Bandeja de Soporte Humano:* gestión de conversaciones derivadas desde el asistente virtual cuando requieren atención personalizada (<a href="#4ViJ7mHHLc2F" onclick="selectAndNavigate('4ViJ7mHHLc2F', event)">CU-008</a>, <a href="#9X5eUQ7adxHZ" onclick="selectAndNavigate('9X5eUQ7adxHZ', event)">REGN-014</a>).
+
+    - *Incidencias y Registro de Operaciones:* comunes a todos los voluntarios (<a href="#j6ommGahSLNX" onclick="selectAndNavigate('j6ommGahSLNX', event)">RQI-011</a>, <a href="#2sS2ysDKPkPg" onclick="selectAndNavigate('2sS2ysDKPkPg', event)">RQF-008</a>).
+
+    - *Dashboard de Redes Sociales (<a href="#PsTQxakNvhgF" onclick="selectAndNavigate('PsTQxakNvhgF', event)">RQG-006</a>, <a href="#vnw5mEUfWUnw" onclick="selectAndNavigate('vnw5mEUfWUnw', event)">ACT-009</a>):* planificación de publicaciones multiplataforma y seguimiento de estadísticas de interacción, solo para el social media manager.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

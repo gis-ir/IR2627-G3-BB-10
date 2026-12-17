@@ -8,12 +8,12 @@
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="text" category="detail"><![CDATA[| Requisito | Servicio | Proyecto | Organismo | Documentación |
 | --- | --- | --- | --- | --- |
-| RQF-004 | Cobro y devolución de pagos | Mangopay | Mangopay | <https://docs.mangopay.com/> |
-| RQF-005 | Gestión y almacenamiento en la nube | Google Drive | Google LLC | <https://developers.google.com/workspace/drive/api/guides/about-sdk> |
-| RQF-006 | Publicación automática de contenidos en redes sociales | API de Instagram | Meta Platforms Inc | <https://developers.facebook.com/documentation/instagram-platform> |
-| RQF-006 | Publicación automática de contenidos en redes sociales | API de TikTok | ByteDance Ltd | <https://developers.tiktok.com/products/content-posting-api/> |
-| RQF-006 | Publicación automática de contenidos en redes sociales | API de Twitter | X Corp | <https://docs.x.com/x-api/overview> |
-| RQF-007 | Envío de notificaciones por correo electrónico | Gmail | Google LLC | <https://developers.google.com/workspace/gmail/api/guides> |]]></markdownProperty>
+| RQIS-001 | Cobro y devolución de pagos | Mangopay | Mangopay | <https://docs.mangopay.com/> |
+| RQIS-002 | Gestión y almacenamiento en la nube | Google Drive | Google LLC | <https://developers.google.com/workspace/drive/api/guides/about-sdk> |
+| RQIS-003 | Publicación automática de contenidos en redes sociales | API de Instagram | Meta Platforms Inc | <https://developers.facebook.com/documentation/instagram-platform> |
+| RQIS-003 | Publicación automática de contenidos en redes sociales | API de TikTok | ByteDance Ltd | <https://developers.tiktok.com/products/content-posting-api/> |
+| RQIS-003 | Publicación automática de contenidos en redes sociales | API de X (antes Twitter) | X Corp | <https://docs.x.com/x-api/overview> |
+| RQIS-004 | Envío de notificaciones por correo electrónico | Gmail | Google LLC | <https://developers.google.com/workspace/gmail/api/guides> |]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

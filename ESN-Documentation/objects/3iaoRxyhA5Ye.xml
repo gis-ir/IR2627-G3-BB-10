@@ -1,15 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<object id="3iaoRxyhA5Ye" classes="traceable-object figure" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-any">
+<object id="3iaoRxyhA5Ye" classes="traceable-object paragraph" acceptedChildren=":Proteus-none" acceptedParents=":Proteus-document section" selectedCategory="detail">
   <properties>
-    <stringProperty name=":Proteus-name" category="general"><![CDATA[3. Figura 3: Catálogo y Detalle de Actividad / Inscripción]]></stringProperty>
-    <dateProperty name=":Proteus-date" category="general">2026-11-22</dateProperty>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[Párrafo]]></stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-17</dateProperty>
     <stringProperty name="version" category="general"><![CDATA[1.0]]></stringProperty>
-    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author"/>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author">
+      <trace target="R3mZZ4EkmxTa" traceType=":Proteus-author"/>
+    </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <fileProperty name="file" category="detail" tooltip="file-info"><![CDATA[Gemini_Generated_Image_lla585lla585lla5 (2).jpg]]></fileProperty>
-    <urlProperty name="url" category="detail"><![CDATA[]]></urlProperty>
-    <integerProperty name="width" category="detail" tooltip="width-info">80</integerProperty>
-    <markdownProperty name="description" category="detail"><![CDATA[Catálogo y Detalle de Actividad / Inscripción]]></markdownProperty>
+    <markdownProperty name="text" category="detail"><![CDATA[Área privada del estudiante con su ESNCard. Se muestra el estado de la tarjeta (solicitada, pagada o emitida, <a href="#CyaXLvqGD7sS" onclick="selectAndNavigate('CyaXLvqGD7sS', event)">ENUM-004</a>), su número y las fechas de expedición y de caducidad, que llega a los 12 meses de la emisión (<a href="#fDUEdubvCKFD" onclick="selectAndNavigate('fDUEdubvCKFD', event)">REGN-004</a>). Un voluntario solo puede emitirla cuando ya está pagada (<a href="#paSKfunEpkpz" onclick="selectAndNavigate('paSKfunEpkpz', event)">REGN-005</a>). A la derecha aparecen los datos personales del estudiante y el buddy que tiene asignado. Corresponde al caso de uso <a href="#mnAnVA6Rbp5j" onclick="selectAndNavigate('mnAnVA6Rbp5j', event)">CU-002</a>.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

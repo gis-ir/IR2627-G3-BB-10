@@ -10,7 +10,9 @@
 
 - **Interacciones y comunicaciones con ESN Sevilla:** información obtenida directamente a través de las reuniones mantenidas con la organización y del canal de comunicación por WhatsApp, donde se detallaron los procesos, roles y necesidades de la asociación.
 
-- **Proyectos de ejemplo y documentación de referencia:** ejemplos de referencia consultados por el equipo y materiales de apoyo de la asignatura, entre ellos los documentos del proyecto de ejemplo del Centro Deportivo Municipal (`ERS_centro_deportivo_IR.pdf` y `DAS_centro_deportivo_IR.pdf`) y la guía de la metodología **MADEJA**.]]></markdownProperty>
+- **Proyectos de ejemplo y documentación de referencia:** ejemplos de referencia consultados por el equipo y materiales de apoyo de la asignatura, entre ellos los documentos del proyecto de ejemplo del Centro Deportivo Municipal (`ERS_centro_deportivo_IR.pdf` y `DAS_centro_deportivo_IR.pdf`) y la guía de la metodología **MADEJA**.
+
+- **Prototipo funcional de SIGESN:** aplicación web de un solo archivo, guardada en la carpeta `Prototipo` del repositorio, con la que se validaron los requisitos con el cliente en la última reunión. Las capturas del apartado 5 del DAS proceden de este prototipo.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

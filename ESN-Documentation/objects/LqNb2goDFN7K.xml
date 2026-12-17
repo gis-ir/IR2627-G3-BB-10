@@ -3,7 +3,7 @@
   <properties>
     <stringProperty name=":Proteus-name" category="general"><![CDATA[idEstudiante]]></stringProperty>
     <stringProperty name="type" category="general"><![CDATA[integer]]></stringProperty>
-    <markdownProperty name="description" category="detail"><![CDATA[Identificador asignado por el sistema para el estudiante que está buscando las activdades en las que esta inscrito]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Identificador asignado por el sistema para el estudiante que está buscando las actividades en las que está inscrito]]></markdownProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children/>
