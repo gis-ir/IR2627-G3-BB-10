@@ -19,7 +19,7 @@
       <value>0.0</value>
       <unit>day</unit>
     </unitProperty>
-    <markdownProperty name="precondition" category="pre-post"><![CDATA[El usuario debe haber iniciado sesión como coordinador de actividades y debe haber algún estudiante internacional sin buddy asignado.]]></markdownProperty>
+    <markdownProperty name="precondition" category="pre-post"><![CDATA[El usuario debe haber iniciado sesión como coordinador de actividades, debe haber al menos un buddy y debe haber algún estudiante internacional sin buddy asignado.]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[La asignación del buddy al estudiante internacional queda registrada en el sistema y es visible en su perfil personal.]]></markdownProperty>
     <enumProperty name="importance" category="priority" tooltip="importance" choices="tbd critical high medium low optional">critical</enumProperty>
     <enumProperty name="urgency" category="priority" tooltip="urgency" choices="tbd high medium low">high</enumProperty>
