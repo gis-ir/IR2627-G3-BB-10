@@ -15,7 +15,9 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema registra la aprobación de una solicitud consultada, y envía una notificación informando de esta aprobación a la entidad interesada.]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[La solicitud debe estar guardada en el sistema y estar pendiente de ser aprobada o rechazada.]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se registra la solicitud como aprobada dentro del sistema, y se genera una notificación que informa de la decisión tomada (esta notificación se enviará a través del servicio de notificaciones).]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="ek5Tys4fRzR6" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children>

@@ -21,6 +21,11 @@
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement" traceType=":Proteus-dependency">
       <trace target="UFgity5Fa4JS" traceType=":Proteus-dependency"/>
       <trace target="PsTQxakNvhgF" traceType=":Proteus-dependency"/>
+      <trace target="6z36SDVfbhiq" traceType=":Proteus-dependency"/>
+      <trace target="yksqztWGMUTa" traceType=":Proteus-dependency"/>
+      <trace target="JgwY7sEsgwJq" traceType=":Proteus-dependency"/>
+      <trace target="5ouxtFFYWWsi" traceType=":Proteus-dependency"/>
+      <trace target="quVYzygU3isB" traceType=":Proteus-dependency"/>
     </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

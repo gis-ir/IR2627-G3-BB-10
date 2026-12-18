@@ -1,0 +1,25 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+title Asignar buddy [CU-011]
+actor "Coordinador de\nactividades" as coo
+participant "Panel de gestión\ninterna" as panel
+participant "Servicio de actividades\ny usuarios" as act
+participant "Servicio de\nnotificaciones" as noti
+database "Repositorio\nde datos" as repo
+coo -> panel : abre el buddy system y elige un estudiante sin buddy
+coo -> panel : elige un buddy disponible
+panel -> act : asignarBuddy(idEstudiante, idBuddy)
+act -> repo : leer estudiantes asignados e idiomas
+act -> act : comprobar REGN-012 (máx. 3 estudiantes)\ny REGN-016 (idioma común)
+alt no se cumple alguna regla
+  act --> panel : motivo del rechazo
+  panel --> coo : pide elegir otro buddy
+else reglas cumplidas
+  act -> repo : guardar la asignación
+  act -> noti : enviarNotificación(estudiante, buddy asignado)
+  act --> panel : panel y perfil del estudiante actualizados
+end
+@enduml

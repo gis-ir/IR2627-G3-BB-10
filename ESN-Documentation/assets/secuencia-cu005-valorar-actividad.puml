@@ -1,0 +1,27 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+title Valorar actividad [CU-005]
+actor "Estudiante\ninternacional" as est
+participant "Área privada\ndel estudiante" as area
+participant "Servicio de actividades\ny usuarios" as act
+database "Repositorio\nde datos" as repo
+est -> area : consulta sus actividades
+area -> act : consultarParticipaciónActividades(idEstudiante)
+act -> repo : leer inscripciones y asistencia
+act --> area : actividades finalizadas
+est -> area : puntúa de 1 a 5 estrellas y comenta (opcional)
+area -> act : valorarActividad(idActividad, númeroEstrellas, comentario)
+act -> act : comprobar REGN-009\n(asistencia registrada, una sola valoración)
+alt no se cumple REGN-009
+  act --> area : valoración no permitida
+  area --> est : informa del motivo
+else
+  act -> repo : guardar valoración
+  act -> repo : recalcular la media de la actividad
+  act --> area : valoración registrada
+  area --> est : confirmación
+end
+@enduml

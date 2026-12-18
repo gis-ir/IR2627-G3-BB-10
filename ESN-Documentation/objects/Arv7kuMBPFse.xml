@@ -15,7 +15,9 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema busca en cada una de las redes sociales de ESN, e introduce en una lista el número de interacciones que tiene cada cuenta en ese momento, para después, guardar dicha lista en el sistema. Esta operación se ejecuta automáticamente de forma periódica, manteniendo actualizados los datos dentro del sistema.]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[Las cuentas de las que se extraen el número de interacciones deben existir y ser de ESN]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se crea la lista con el número de interacciones que tiene ESN en cada red social, y se guarda en el sistema]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="PsTQxakNvhgF" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children/>

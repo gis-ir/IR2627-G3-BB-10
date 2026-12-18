@@ -1,0 +1,30 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+title Cancelar actividad [CU-010]
+actor "Coordinador de\nactividades" as coo
+participant "Panel de gestión\ninterna" as panel
+participant "Servicio de actividades\ny usuarios" as act
+participant "Pasarela\nde pago" as pago
+participant "Servicio de\nnotificaciones" as noti
+database "Repositorio\nde datos" as repo
+coo -> panel : selecciona una actividad para cancelarla
+panel -> act : consultarInscripcionesActividad(idActividad)
+act -> repo : leer inscripciones y pagos
+act --> panel : inscritos y reembolsos necesarios
+panel --> coo : pide confirmación
+coo -> panel : confirma la cancelación
+panel -> act : cancelarActividad(idActividad)
+act -> repo : actividad CANCELADA, sin nuevas inscripciones
+opt la inscripción tenía precio mayor que cero (REGN-008)
+  loop cada inscripción pagada
+    act -> pago : solicitar reembolso(pago)
+    pago --> act : reembolso realizado
+    act -> repo : pago REEMBOLSADO
+  end
+end
+act -> noti : enviarNotificación(inscritos, actividad cancelada)
+act --> panel : actividad cancelada
+@enduml

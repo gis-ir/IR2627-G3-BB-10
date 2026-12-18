@@ -15,7 +15,9 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema registra una incidencia resuelta como archivada dentro del sistema]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[La incidencia en cuestión debe existir dentro del sistema y debe encontrarse resuelta]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[La incidencia queda registrada como archivada dentro del sistema]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="j6ommGahSLNX" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children>

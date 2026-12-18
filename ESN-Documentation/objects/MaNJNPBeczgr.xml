@@ -15,7 +15,9 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema permite a un voluntario encargado de gestionar las actividades, crear una actividad. La actividad se guarda automáticamente en el sistema y queda visible para los demás usuarios de la página, ya sean estudiantes o voluntarios]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[Todos los parámetros para crear una nueva actividad son obligatorios, a excepción de la descripción]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se crea una nueva actividad y se guarda automáticamente en el sistema, quedando visible al público ]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="5ouxtFFYWWsi" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children>
