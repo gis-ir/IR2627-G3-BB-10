@@ -7,52 +7,7 @@
     <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author"/>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="text" category="detail"><![CDATA[A continuación se recogen los acrónimos y abreviaturas utilizados a lo largo del documento para facilitar su lectura e interpretación:
-
-- **API:** *Application Programming Interface* (Interfaz de Programación de Aplicaciones).
-
-- **CIF:** Código de Identificación Fiscal.
-
-- **CRM:** *Customer Relationship Management* (Gestión de Relaciones con Clientes).
-
-- **DNI:** Documento Nacional de Identidad.
-
-- **ESN:** *Erasmus Student Network*.
-
-- **FAQ:** *Frequently Asked Questions* (Preguntas Frecuentes).
-
-- **HTTPS:** *Hypertext Transfer Protocol Secure* (protocolo seguro de transferencia de hipertexto).
-
-- **IA:** Inteligencia Artificial.
-
-- **IVA:** Impuesto sobre el Valor Añadido.
-
-- **JSON:** *JavaScript Object Notation*, formato de texto usado para exportar los registros del sistema.
-
-- **KPI:** *Key Performance Indicator* (Indicador Clave de Rendimiento).
-
-- **LAMP:** *Linux, Apache, MySQL y PHP*, conjunto de software libre sobre el que ESN Internacional ofrece a las secciones locales su plataforma de registro de estudiantes.
-
-- **MADEJA:** Marco de Desarrollo de la Junta de Andalucía, metodología en la que se basan las plantillas de Proteus usadas en este documento.
-
-- **NIE:** Número de Identidad de Extranjero.
-
-- **OAuth:** *Open Authorization*, protocolo de autorización usado para conectar con la API de Google Drive.
-
-- **OCR:** *Optical Character Recognition* (Reconocimiento Óptico de Caracteres).
-
-- **PDF:** *Portable Document Format*.
-
-- **REST:** *Representational State Transfer*, estilo de API web usado para comunicarse con el asistente virtual.
-
-- **RGPD:** Reglamento General de Protección de Datos.
-
-- **SIGESN:** Sistema Integral de Gestión para ESN Sevilla.
-
-- **UPO:** Universidad Pablo de Olavide.
-
-- **URL:** *Uniform Resource Locator*.
-
-- **US:** Universidad de Sevilla.]]></markdownProperty>
+]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
