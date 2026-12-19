@@ -17,8 +17,8 @@
       <value>0.0</value>
       <unit>day</unit>
     </unitProperty>
-    <markdownProperty name="precondition" category="pre-post"><![CDATA[]]></markdownProperty>
-    <markdownProperty name="postcondition" category="pre-post"><![CDATA[]]></markdownProperty>
+    <markdownProperty name="precondition" category="pre-post"><![CDATA[El widget del asistente virtual está disponible.]]></markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post"><![CDATA[La conversación queda registrada en el sistema junto a su marca de tiempo y estado.]]></markdownProperty>
     <enumProperty name="importance" category="priority" tooltip="importance" choices="tbd critical high medium low optional">high</enumProperty>
     <enumProperty name="urgency" category="priority" tooltip="urgency" choices="tbd high medium low">high</enumProperty>
     <enumProperty name="status" category="priority" tooltip="status" choices="tbd draft awaiting-qa awaiting-validation validated">validated</enumProperty>
@@ -31,7 +31,9 @@
     <child id="MpNeUNHzJnsC"/>
     <child id="SRHPPFfxNgmG"/>
     <child id="NXTaMMs9Y3hw"/>
+    <child id="turShRM8SNfA"/>
     <child id="acypbeieVHrS"/>
     <child id="svKh9Gtqr2fe"/>
+    <child id="X99Z8ViCQP3k"/>
   </children>
 </object>

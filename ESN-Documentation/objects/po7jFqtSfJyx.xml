@@ -11,20 +11,30 @@
     <stringProperty name="version" category="general"><![CDATA[1.0]]></stringProperty>
     <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author"/>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <markdownProperty name="description" category="detail" tooltip="use-case-description"><![CDATA[El sistema se comportará como se describe en el siguiente caso de uso cuando _[evento disparador]_.]]></markdownProperty>
+    <markdownProperty name="description" category="detail" tooltip="use-case-description"><![CDATA[El sistema se comportará como se describe en el siguiente caso de uso cuando una entidad solicite ser partner de ESN Sevilla.]]></markdownProperty>
     <booleanProperty name="is-abstract" category="detail" tooltip="is-abstract-use-case">false</booleanProperty>
     <unitProperty name="frequency" category="detail" tooltip="frequency" units="year month week day hour minute second millisecond">
       <value>0.0</value>
       <unit>day</unit>
     </unitProperty>
-    <markdownProperty name="precondition" category="pre-post"><![CDATA[]]></markdownProperty>
-    <markdownProperty name="postcondition" category="pre-post"><![CDATA[]]></markdownProperty>
-    <enumProperty name="importance" category="priority" tooltip="importance" choices="tbd critical high medium low optional">tbd</enumProperty>
-    <enumProperty name="urgency" category="priority" tooltip="urgency" choices="tbd high medium low">tbd</enumProperty>
-    <enumProperty name="status" category="priority" tooltip="status" choices="tbd draft awaiting-qa awaiting-validation validated">tbd</enumProperty>
-    <enumProperty name="stability" category="priority" tooltip="stability" choices="tbd low medium high">tbd</enumProperty>
+    <markdownProperty name="precondition" category="pre-post"><![CDATA[La entidad debe ser válida (empresa, institución o universidad) y debe ofrecer valor a los estudiantes; el voluntario involucrado debe haber iniciado sesión como gestor de patrocinios.]]></markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post"><![CDATA[La solicitud de patrocinio será resuelta positivamente o negativamente y quedará registro en el sistema.]]></markdownProperty>
+    <enumProperty name="importance" category="priority" tooltip="importance" choices="tbd critical high medium low optional">critical</enumProperty>
+    <enumProperty name="urgency" category="priority" tooltip="urgency" choices="tbd high medium low">high</enumProperty>
+    <enumProperty name="status" category="priority" tooltip="status" choices="tbd draft awaiting-qa awaiting-validation validated">validated</enumProperty>
+    <enumProperty name="stability" category="priority" tooltip="stability" choices="tbd low medium high">high</enumProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
-  <children numbered="true"/>
+  <children numbered="true">
+    <child id="onC2HRss4B8H"/>
+    <child id="SduvsRjnTkgK"/>
+    <child id="yTiXDiRgVuyt"/>
+    <child id="YcCHVMJA8Fis"/>
+    <child id="MVPhwh6myYK5"/>
+    <child id="vJTgmzVt8jzi"/>
+    <child id="o56SqRcfM8cj"/>
+    <child id="f7LgpbtJbuSv"/>
+    <child id="A2VnNyyBXHdr"/>
+  </children>
 </object>
