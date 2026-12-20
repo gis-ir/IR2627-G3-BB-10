@@ -8,7 +8,7 @@
       <trace target="R3mZZ4EkmxTa" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <fileProperty name="file" category="detail" tooltip="file-info"><![CDATA[secuencia-cu008-preguntar-duda.png]]></fileProperty>
+    <fileProperty name="file" category="detail" tooltip="file-info"><![CDATA[secuencia-CU8-bot.jpeg]]></fileProperty>
     <urlProperty name="url" category="detail"><![CDATA[]]></urlProperty>
     <integerProperty name="width" category="detail" tooltip="width-info">90</integerProperty>
     <markdownProperty name="description" category="detail"><![CDATA[Interacción entre los componentes del sistema en el caso de uso <a href="#4ViJ7mHHLc2F" onclick="selectAndNavigate('4ViJ7mHHLc2F', event)">CU-008</a> Preguntar duda al Chatbot.]]></markdownProperty>
