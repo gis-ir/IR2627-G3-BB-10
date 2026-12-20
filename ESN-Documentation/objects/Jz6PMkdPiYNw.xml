@@ -34,7 +34,7 @@ A partir de la arquitectura definida del sistema, las pantallas se organizan en 
 
     - *Panel del Coordinador de Actividades (<a href="#tbYwy2F4xysv" onclick="selectAndNavigate('tbYwy2F4xysv', event)">ENT-010</a>):* indicadores del día, creación y cancelación de actividades, listado de inscritos, registro de asistencia, valoraciones y *buddy system* (<a href="#5yFtf8Bg6Pgm" onclick="selectAndNavigate('5yFtf8Bg6Pgm', event)">RQF-007</a>, <a href="#5ouxtFFYWWsi" onclick="selectAndNavigate('5ouxtFFYWWsi', event)">CU-009</a>, <a href="#quVYzygU3isB" onclick="selectAndNavigate('quVYzygU3isB', event)">CU-010</a>, <a href="#G7das77PKDZ3" onclick="selectAndNavigate('G7das77PKDZ3', event)">CU-011</a>).
 
-    - *Subida de Facturas PDF (<a href="#Bx9JVxnFddMW" onclick="selectAndNavigate('Bx9JVxnFddMW', event)">REGCS-001</a>, <a href="#NvviuKJsA4ZH" onclick="selectAndNavigate('NvviuKJsA4ZH', event)">CU-007</a>):* interfaz para que los voluntarios de actividades adjunten los justificantes de gasto.
+    - *Subida de Facturas PDF (<a href="#Bx9JVxnFddMW" onclick="selectAndNavigate('Bx9JVxnFddMW', event)">REGCS-001</a>, <a href="#NvviuKJsA4ZH" onclick="selectAndNavigate('NvviuKJsA4ZH', event)">CU-007</a>):* interfaz para que los voluntarios adjunten los justificantes de gasto.
 
     - *Panel de Tesorería (<a href="#i7SqQPbYfNWL" onclick="selectAndNavigate('i7SqQPbYfNWL', event)">ENT-013</a>):* listado de facturas recibidas y vista para revisar, corregir y validar los datos extraídos mediante OCR (<a href="#NvviuKJsA4ZH" onclick="selectAndNavigate('NvviuKJsA4ZH', event)">CU-007</a>).
 

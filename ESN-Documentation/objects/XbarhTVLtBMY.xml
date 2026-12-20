@@ -8,7 +8,7 @@
       <trace target="UCQb9gvj6rH8" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <fileProperty name="file" category="detail" tooltip="file-info"><![CDATA[estados_servicios.svg]]></fileProperty>
+    <fileProperty name="file" category="detail" tooltip="file-info"><![CDATA[estados_servicios.png]]></fileProperty>
     <urlProperty name="url" category="detail"><![CDATA[]]></urlProperty>
     <integerProperty name="width" category="detail" tooltip="width-info">75</integerProperty>
     <markdownProperty name="description" category="detail"><![CDATA[Diagrama de Estado de la clase ServicioContratado]]></markdownProperty>

@@ -6,7 +6,7 @@
     <traceProperty name="actor" category="general" acceptedTargets="system-actor" traceType=":Proteus-dependency" maxTargetsNumber="1">
       <trace target="ka9DnqZDBRNh" traceType=":Proteus-dependency"/>
     </traceProperty>
-    <markdownProperty name="description" category="general" tooltip="actor-action-description"><![CDATA[proporciona información sobre el tipo de incidencia, los individuos implicados, una descripción y la fecha y hora del suceso.]]></markdownProperty>
+    <markdownProperty name="description" category="general" tooltip="actor-action-description"><![CDATA[proporciona información sobre el tipo de incidencia, los individuos implicados (opcionalmente), una descripción y la fecha y hora del suceso.]]></markdownProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children>

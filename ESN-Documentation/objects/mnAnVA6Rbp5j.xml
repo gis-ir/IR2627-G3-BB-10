@@ -19,7 +19,7 @@
       <value>0.0</value>
       <unit>day</unit>
     </unitProperty>
-    <markdownProperty name="precondition" category="pre-post"><![CDATA[El estudiante debe haber iniciado sesión en el sistema y no debe disponer de una ESNCard.]]></markdownProperty>
+    <markdownProperty name="precondition" category="pre-post"><![CDATA[El estudiante debe haber iniciado sesión en el sistema y no debe disponer de una ESNCard en vigor.]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[La ESNCard del estudiante queda registrada y el sistema la emite para su uso.]]></markdownProperty>
     <enumProperty name="importance" category="priority" tooltip="importance" choices="tbd critical high medium low optional">critical</enumProperty>
     <enumProperty name="urgency" category="priority" tooltip="urgency" choices="tbd high medium low">high</enumProperty>

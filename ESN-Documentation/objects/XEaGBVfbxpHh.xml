@@ -3,7 +3,7 @@
   <properties>
     <stringProperty name=":Proteus-name" category="general"><![CDATA[númeroEstrellas]]></stringProperty>
     <stringProperty name="type" category="general"><![CDATA[integer]]></stringProperty>
-    <markdownProperty name="description" category="detail"><![CDATA[Número de estrellas con las que el estudiante desea puntuar la actividad ( de 0-5 estrellas )]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Número de estrellas con las que el estudiante desea puntuar la actividad ( de 1-5 estrellas )]]></markdownProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children/>
