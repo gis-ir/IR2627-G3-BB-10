@@ -59,6 +59,7 @@ expanded_objects:
   4VgQCfp8bxWg: true
   4ViJ7mHHLc2F: false
   4X2JWCmeNbaL: true
+  4XrhggXUUSHt: false
   4ZBjiH6CFNCL: true
   4cizAFfs3oo7: true
   4cwPMJunHkqC: true
@@ -82,7 +83,6 @@ expanded_objects:
   5DWrqmtBZAER: true
   5DiogTajmtni: true
   5F9FQTaC6GKa: true
-  5Jo3Vrh6CfxZ: true
   5Lpv67ehBPTR: false
   5M7xW9nhn9ii: true
   5MsD9q2amqtK: true
@@ -145,7 +145,6 @@ expanded_objects:
   7cG5ZYHAgU5n: true
   7dpBEKxqquNt: true
   7gLV26P88ahR: false
-  7huATEUgvTz8: true
   7ohqwNt5ELFj: false
   7pkNqu3jWao8: true
   7vBiDNUrXfLL: true
@@ -785,7 +784,7 @@ expanded_objects:
   pcY6x9kaJ6Dt: true
   pd2MLbSkiDPF: true
   pgkCR7AmghWA: true
-  po7jFqtSfJyx: true
+  po7jFqtSfJyx: false
   pr2z3orJonnu: true
   pydHSimXFSgw: true
   q7XQWpKbuygN: true
@@ -831,6 +830,7 @@ expanded_objects:
   sywsXGMxZhS2: true
   t5zaFfTQV1KJ: true
   t6dRLuPySnwn: true
+  t6dwaunKxv4F: false
   tOaCnEAXz28E: true
   tQHETeEGdahw: true
   tZ83ObQF1hlA: true
@@ -883,6 +883,7 @@ expanded_objects:
   wqkNt7wkUHrT: true
   wvZchnptHmN5: false
   wy8sN8qy2oMr: true
+  x3Cjs8izTzn2: false
   x9Tkqdro5BTW: true
   xA3jf4EK3AFg: true
   xC33yeyi4r9p: true
@@ -938,6 +939,6 @@ opened_views:
 - default
 selected_document: ers
 selected_objects:
-  das: pEHnNoY7r27k
-  ers: k5nwGNxRHuw4
+  das: null
+  ers: A4iygQHv66Vq
 selected_view: default
