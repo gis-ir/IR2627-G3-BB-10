@@ -2,7 +2,7 @@
 
 Prototipo de la interfaz de usuario de SIGESN (Sistema Integral de Gestión para ESN Sevilla), hecho para el proyecto de Ingeniería de Requisitos 2026-27 del grupo IR-G3-BB-10.
 
-Autor del prototipo: Simone Sanasi.
+Autores del prototipo: Simone Sanasi, Pedro Pérez González, Ricardo Lissen Lopez, Luis Miguel Camacho Chura.
 
 ## Cómo abrirlo
 
