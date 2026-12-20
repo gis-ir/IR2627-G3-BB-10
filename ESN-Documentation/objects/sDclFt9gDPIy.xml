@@ -17,7 +17,22 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta operación del sistema permite a un usuario registrado identificarse en el sistema. Según su rol, el sistema le muestra el área privada del estudiante o el panel de gestión correspondiente.]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[El usuario está registrado en el sistema]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[El usuario queda autenticado y accede a las funciones permitidas para su rol]]></markdownProperty>
-    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="6z36SDVfbhiq" traceType=":Proteus-dependency"/>
+      <trace target="mnAnVA6Rbp5j" traceType=":Proteus-dependency"/>
+      <trace target="JozA25XGV2Fi" traceType=":Proteus-dependency"/>
+      <trace target="yksqztWGMUTa" traceType=":Proteus-dependency"/>
+      <trace target="JgwY7sEsgwJq" traceType=":Proteus-dependency"/>
+      <trace target="po7jFqtSfJyx" traceType=":Proteus-dependency"/>
+      <trace target="NvviuKJsA4ZH" traceType=":Proteus-dependency"/>
+      <trace target="4ViJ7mHHLc2F" traceType=":Proteus-dependency"/>
+      <trace target="5ouxtFFYWWsi" traceType=":Proteus-dependency"/>
+      <trace target="quVYzygU3isB" traceType=":Proteus-dependency"/>
+      <trace target="G7das77PKDZ3" traceType=":Proteus-dependency"/>
+      <trace target="MMYfuLDpYW7K" traceType=":Proteus-dependency"/>
+      <trace target="njN5Z7kn3Do3" traceType=":Proteus-dependency"/>
+      <trace target="Bz69HWBKgvrY" traceType=":Proteus-dependency"/>
+    </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
   <children>
