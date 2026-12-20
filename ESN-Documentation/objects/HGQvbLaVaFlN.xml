@@ -8,7 +8,7 @@
       <trace target="R3mZZ4EkmxTa" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <markdownProperty name="text" category="detail"><![CDATA[Al abrir el chat, el servicio de soporte ofrece las preguntas frecuentes como accesos rápidos. Si el estudiante elige una, la respuesta es automática; si escribe su propia pregunta, el servicio la envía al asistente virtual por su API REST (<a href="#nTCgnrnjBmVc" onclick="selectAndNavigate('nTCgnrnjBmVc', event)">RQIS-005</a>) y, si este no la entiende, pide al estudiante que la reformule. Los mensajes se guardan en la conversación, que queda resuelta cuando el estudiante lo indica.]]></markdownProperty>
+    <markdownProperty name="text" category="detail"><![CDATA[Al abrir el chat, el servicio de soporte ofrece las preguntas frecuentes como accesos rápidos. Si el estudiante elige una, la respuesta es automática; si escribe su propia pregunta, el servicio la envía al asistente virtual por su API REST (<a href="#nTCgnrnjBmVc" onclick="selectAndNavigate('nTCgnrnjBmVc', event)">RQIS-005</a>) y, si este no la entiende, pide al estudiante que la reformule. En el caso de que no consiga comprender la pregunta dos veces seguidas, la conversación se derivará a un voluntario, el cual se encargará de resolver la duda. Los mensajes se guardan en la conversación, que queda resuelta cuando el estudiante lo indica.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
       <trace target="4ViJ7mHHLc2F" traceType=":Proteus-dependency"/>
     </traceProperty>

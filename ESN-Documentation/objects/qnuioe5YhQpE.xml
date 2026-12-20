@@ -12,5 +12,7 @@
     </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
-  <children/>
+  <children>
+    <child id="bY7hr2absJdK"/>
+  </children>
 </object>

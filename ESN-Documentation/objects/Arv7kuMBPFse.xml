@@ -17,6 +17,7 @@
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se crea la lista con el número de interacciones que tiene ESN en cada red social, y se guarda en el sistema]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
       <trace target="PsTQxakNvhgF" traceType=":Proteus-dependency"/>
+      <trace target="njN5Z7kn3Do3" traceType=":Proteus-dependency"/>
     </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
