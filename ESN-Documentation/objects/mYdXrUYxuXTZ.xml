@@ -18,6 +18,7 @@
     <markdownProperty name="description" category="detail"><![CDATA[Esta clase entidad representa a las notificaciones que el sistema envía a los usuarios sobre eventos importantes.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
       <trace target="VwComRKDgB5r" traceType=":Proteus-dependency"/>
+      <trace target="sheuHs2r3ucq" traceType=":Proteus-dependency"/>
     </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>
