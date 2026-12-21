@@ -66,3 +66,9 @@ La carpeta `pruebas` contiene dos comprobaciones automáticas:
   ```
   python3 Prototipo/pruebas/comprobar_codigos.py
   ```
+
+## Video tutorial
+
+A continuación, dejamos un enlace a un video tutorial en el que se explican y se muestran las distintas partes del prototipo, y su funcionamiento:
+
+https://drive.google.com/file/d/11zdkg25Uk0i2l1A1bnUG_ueTxBiALhHz/view?usp=sharing
